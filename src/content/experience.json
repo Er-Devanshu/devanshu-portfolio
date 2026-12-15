@@ -1,0 +1,111 @@
+{
+  "title": "Experience",
+  "intro": "{years}+ years, {companies} companies, from fraud analyst to {role}.",
+  "roles": [
+    {
+      "role": "Senior Tech Lead – Data & AI",
+      "company": "Aegis Soft Tech Pvt. Ltd.",
+      "period": "Feb 2026 – Present",
+      "summary": "I lead a team of 10+ across data engineering, BI, machine learning and generative AI, and own architecture and delivery for our clients.",
+      "highlights": [
+        "Own client engagements end to end, from scoping and architecture to delivery.",
+        "Architected a Microsoft Fabric platform that brings two client environments together, with self-recovering pipelines and a Fabric Data Agent for plain-language questions.",
+        "Built Power BI and Tableau finance dashboards (EBITDA, AR ageing, business performance) and automated the reporting behind them.",
+        "Added row-, column- and object-level security (RLS, CLS, OLS) to those dashboards and tuned them to load faster.",
+        "Deployed machine learning for forecasting, anomaly detection and decision optimisation.",
+        "Built LLM, RAG and automation apps for business teams."
+      ],
+      "impact": [
+        {
+          "value": "600+",
+          "label": "Hours saved a month",
+          "note": "through Fabric data automation",
+          "cv": "Saved 600+ hours of manual work a month with the Fabric platform."
+        },
+        {
+          "value": "50%",
+          "label": "Less manual reporting effort",
+          "note": "from automated reporting workflows",
+          "cv": "Cut manual reporting effort by 50%."
+        }
+      ]
+    },
+    {
+      "role": "Sr. BI Solution Analyst / AI Engineer",
+      "company": "Analytix Business Solutions Pvt. Ltd.",
+      "period": "Jan 2022 – Jan 2026",
+      "highlights": [
+        "Architected AI analytics platforms on Microsoft Fabric, with near real-time pipelines and alerting over structured and semi-structured data.",
+        "Built workforce forecasting models with PyTorch, TensorFlow and Greykite and plugged them into automated decision-support pipelines.",
+        "Built a real-time Microsoft Fabric monitoring and alerting platform for mission-critical apps, saving $200K a year and cutting issue resolution time by 80%.",
+        "Mentored junior engineers."
+      ],
+      "impact": [
+        {
+          "value": "35%+",
+          "label": "Faster alert response",
+          "note": "from near real-time pipelines and alerting",
+          "cv": "Made alert response 35%+ faster."
+        },
+        {
+          "value": "20%",
+          "label": "Better workforce forecasting accuracy",
+          "note": "from PyTorch, TensorFlow and Greykite models in decision-support pipelines",
+          "cv": "Improved workforce forecasting accuracy by 20%."
+        },
+        {
+          "value": "30%",
+          "label": "Less manual effort",
+          "note": "by automating workflows with AI and Copilot",
+          "cv": "Cut manual effort by 30%."
+        }
+      ],
+      "summary": "Built AI and analytics systems on Microsoft Fabric that ran in production, from real-time pipelines to forecasting models."
+    },
+    {
+      "role": "Fraud Analyst",
+      "company": "AIS Business Solutions Pvt. Ltd.",
+      "period": "Apr 2021 – Jan 2022",
+      "highlights": [
+        "Built fraud detection models in Python and Spark, working with the client-side team.",
+        "Built the dashboards and automation the fraud team used to spot and act on suspicious activity.",
+        "Automated parts of the forecasting pipeline in Python for better planning accuracy.",
+        "Led secure cloud database migrations with Azure tools."
+      ],
+      "impact": [
+        {
+          "value": "23%",
+          "label": "Lower fraud rate",
+          "note": "after new detection models in Python and Spark",
+          "cv": "Reduced the fraud rate by 23%."
+        }
+      ],
+      "summary": "Built the ML models, dashboards and automation behind fraud detection with the client's team, and moved databases securely to Azure."
+    },
+    {
+      "role": "Fraud Analyst",
+      "company": "TTEC",
+      "period": "Feb 2018 – Mar 2021",
+      "highlights": [
+        "Built machine learning models and automation that detect fraud in transactions, working with the client-side team.",
+        "Built dashboards that made fraud patterns visible to analysts and the client.",
+        "Applied anomaly detection to catch and prevent internal security threats.",
+        "Led the process-improvement team and improved around 35 processes, so fraud was caught faster and daily work got easier for employees and the client."
+      ],
+      "impact": [
+        {
+          "value": "30%",
+          "label": "Less financial risk from fraud",
+          "note": "with ML fraud detection models",
+          "cv": "Reduced financial risk from fraud by 30%."
+        },
+        {
+          "value": "35",
+          "label": "Processes improved",
+          "note": "as lead of the process-improvement team"
+        }
+      ],
+      "summary": "Built ML models, dashboards and automation that caught fraud for the client, and led the process-improvement team."
+    }
+  ]
+}

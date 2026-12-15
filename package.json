@@ -1,0 +1,36 @@
+{
+  "name": "devanshu-portfolio",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check:content": "node scripts/validate-content.mjs",
+    "prebuild": "npm run check:content",
+    "build": "vite build --manifest",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "postbuild": "node scripts/build-cv.mjs && node scripts/prerender.mjs",
+    "build:cv": "node scripts/build-cv.mjs"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "lucide-react": "^1.79.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.6"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@fontsource/charis-sil": "^5.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "eslint": "^10.14.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.7",
+    "globals": "^17.13.0",
+    "pdf-lib": "^1.17.1",
+    "vite": "^8.3.6"
+  }
+}

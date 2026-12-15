@@ -1,0 +1,8 @@
+/* The one section heading of the site: a small label with an orange rule, then the serif heading (--section-title). */
+.section-title p { display: flex; align-items: center; gap: 14px; margin: 0 0 12px; font-size: 1rem; font-weight: 500; line-height: 1.5; color: var(--text-primary); }
+.section-title p::before { content: ""; width: 30px; height: 2px; border-radius: 2px; background: var(--accent-color); flex: none; }
+.section-title h2 { margin: 0; font-size: var(--section-title); line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+.section-title em { color: var(--accent-color); }
+.surface-ivory .section-title p { color: var(--ivory-text); }
+.surface-ivory .section-title p::before { background: var(--accent-dark); }
+.surface-ivory .section-title em { color: var(--accent-dark); }

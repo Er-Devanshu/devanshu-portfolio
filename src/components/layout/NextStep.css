@@ -1,0 +1,5 @@
+.next-step { margin-top: auto; border-top: 1px solid var(--border-color); background: radial-gradient(ellipse 50% 120% at 85% 100%, rgba(239, 145, 72, 0.12), transparent 70%); }
+.next-step-inner { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px 48px; padding-block: clamp(52px, 6vw, 88px); }
+.next-step .section-title { margin-bottom: 16px; }
+.next-step p { max-width: 46ch; color: var(--text-secondary); font-size: 1.05rem; line-height: 1.6; }
+.next-step .section-title p { color: var(--text-primary); font-size: 1rem; }

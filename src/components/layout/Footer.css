@@ -1,0 +1,23 @@
+.site-footer { background: var(--page-background); }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-block: 14px; }
+.footer-brand { display: inline-flex; min-height: 44px; align-items: center; }
+.footer-brand img { height: 22px; width: auto; }
+.site-footer p { color: var(--text-muted); font-size: 0.9rem; margin: 0; }
+.footer-social { display: flex; gap: 4px; }
+.footer-social a {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  color: var(--text-secondary); transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+.footer-social a:hover { color: var(--accent-color); background: var(--surface-primary); }
+/* Each social lights up in its own brand colour on hover/focus. GitHub and Medium are monochrome brands,
+   so they go to their on-dark white; the others use their recognisable brand hue. */
+.footer-social a.footer-soc--linkedin:hover, .footer-social a.footer-soc--linkedin:focus-visible { color: #0a66c2; }
+.footer-social a.footer-soc--github:hover, .footer-social a.footer-soc--github:focus-visible { color: #ffffff; }
+.footer-social a.footer-soc--medium:hover, .footer-social a.footer-soc--medium:focus-visible { color: #00ab6c; }
+.footer-social a.footer-soc--tableau:hover, .footer-social a.footer-soc--tableau:focus-visible { color: #4e79a7; }
+@media (prefers-reduced-motion: reduce) { .footer-social a { transition: none; } }
+@media (max-width: 560px) { .footer-inner { flex-direction: column; text-align: center; } }
+@media (min-width: 561px) {
+  .footer-inner { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .footer-social { justify-self: end; margin-right: -13px; }
+}

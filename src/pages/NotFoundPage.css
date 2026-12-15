@@ -1,0 +1,18 @@
+.nf {
+  display: grid; gap: clamp(32px, 5vw, 72px); align-items: center; min-height: 60vh;
+  padding-block: clamp(48px, 7vw, 88px);
+}
+.nf h1 { margin: 0 0 20px; }
+.nf-lead { max-width: 42ch; margin: 0 0 32px; color: var(--text-secondary); font-size: clamp(1.1rem, 1.6vw, 1.3rem); }
+.nf-links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 32px; }
+.nf-links .text-link { min-height: 44px; gap: 6px; }
+
+.nf-art { width: min(100%, 520px); justify-self: center; height: auto; overflow: visible; }
+.nf-grid line { stroke: var(--border-color); stroke-width: 1; }
+.nf-num { font-family: var(--font-display); font-size: 200px; letter-spacing: -0.04em; fill: rgba(241, 235, 226, 0.08); }
+.nf-line { fill: none; stroke: var(--accent-color); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.nf-gap { fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-dasharray: 4 8; stroke-linecap: round; }
+.nf-dot { fill: var(--color-ivory); stroke: var(--accent-color); stroke-width: 4; }
+
+@media (min-width: 900px) { .nf { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } .nf-art { justify-self: end; } }
+@media (max-width: 599px) { .nf-art { width: min(100%, 320px); } }

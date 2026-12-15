@@ -1,0 +1,54 @@
+
+:root {
+  color-scheme: dark;
+
+  /* Main backgrounds */
+  --page-background: #101415;
+  --surface-primary: #171d1e;
+
+  /* Typography */
+  --text-primary: #f4f0e9;
+  --text-secondary: #c5c1b9;
+  --text-muted: #a09f98;
+
+  /* Brand */
+  --accent-color: #ef9148;
+  --accent-hover: #f6a35f;
+  --accent-dark: #a4501a; /* orange that passes 4.5:1 on ivory */
+
+  /* Borders */
+  --border-color: #303738;
+
+  /* Cards */
+  --card-surface: #171d1e;
+  --card-border: #2a3132;
+  --card-border-hover: rgba(239, 145, 72, 0.55);
+
+  /* Ivory editorial surfaces */
+  --ivory-background: #f1ebe2;
+  --ivory-surface: #faf7f1;
+  --ivory-text: #20211e;
+  --ivory-muted: #5f5d57;
+  --ivory-border: #d8d0c4;
+}
+
+.surface-ivory {
+  background: var(--ivory-background);
+  color: var(--ivory-text);
+}
+
+/* An ivory band whose children use the normal text tokens: inside it they switch to the ivory values,
+   and orange text uses --accent-dark (4.5:1 on ivory). Use with .surface-ivory on a full-width <section>. */
+.section-ivory {
+  --text-primary: var(--ivory-text);
+  --text-secondary: #4a4843;
+  --text-muted: var(--ivory-muted);
+  --border-color: var(--ivory-border);
+  --surface-primary: var(--ivory-surface);
+  --accent-color: var(--accent-dark);
+  --accent-hover: #8a4214;
+  --card-surface: var(--ivory-surface);
+  --card-border: var(--ivory-border);
+  --card-border-hover: var(--accent-dark);
+  color-scheme: light;
+}

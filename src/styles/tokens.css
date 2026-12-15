@@ -1,0 +1,50 @@
+
+:root {
+  /* Type scale: three serif sizes used everywhere. */
+  --page-title: clamp(3rem, 8.5vw, 6rem);         /* the one H1 of every page (Contact included) */
+  --section-title: clamp(2.25rem, 4.2vw, 3.5rem); /* every h2 section heading (SectionTitle) */
+  --entry-title: clamp(1.7rem, 2.6vw, 2.25rem);   /* serif titles of roles, degrees, honours, communities */
+  /* Brand palette */
+  --color-ink: #101415;
+  --color-ink-soft: #171d1e;
+  --color-ink-raised: #202728;
+
+  --color-ivory: #f1ebe2;
+
+  --color-orange: #ef9148;
+  --color-orange-light: #f6a35f;
+
+
+  /* Typography */
+  --font-display: "DT Hyphen", "Instrument Serif", Georgia, serif;
+  --font-body: "Inter", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  /* Layout */
+  --container-width: 1440px;
+  --page-gutter: clamp(20px, 5vw, 76px);
+  --header-height: 82px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-9: 88px;
+  --space-10: 112px;
+
+  /* Borders */
+  --radius-pill: 999px;
+
+  /* Cards: one family for every card on the site (see .card in global.css). */
+  --card-radius: 20px;
+  --card-radius-inner: 12px; /* images and panels inside a card */
+  --card-pad: clamp(22px, 2.4vw, 32px);
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0.65, 0.3, 1);
+  --transition-fast: 180ms var(--ease-standard);
+  --transition-normal: 280ms var(--ease-standard);
+  --transition-slow: 500ms var(--ease-standard);
+
+  /* Layering */
+  --z-header: 100;
+  --z-overlay: 200;
+}

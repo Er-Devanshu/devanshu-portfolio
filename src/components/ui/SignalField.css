@@ -1,0 +1,22 @@
+.signal-field { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+
+/* Keep the signal behind the portrait, quiet behind the copy so text stays readable. */
+@media (min-width: 761px) {
+  .signal-field {
+    -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.12) 0%, rgba(0,0,0,.18) 38%, #000 58%);
+            mask-image: linear-gradient(90deg, rgba(0,0,0,.12) 0%, rgba(0,0,0,.18) 38%, #000 58%);
+  }
+}
+/* Tablets: the copy takes more of the width, so the signal starts further right. */
+@media (min-width: 761px) and (max-width: 1023px) {
+  .signal-field {
+    -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.1) 0%, rgba(0,0,0,.14) 52%, #000 72%);
+            mask-image: linear-gradient(90deg, rgba(0,0,0,.1) 0%, rgba(0,0,0,.14) 52%, #000 72%);
+  }
+}
+@media (max-width: 760px) {
+  .signal-field {
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, rgba(0,0,0,.15) 62%);
+            mask-image: linear-gradient(180deg, #000 0%, #000 45%, rgba(0,0,0,.15) 62%);
+  }
+}

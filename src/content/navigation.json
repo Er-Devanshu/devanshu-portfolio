@@ -1,0 +1,28 @@
+{
+  "primary": [
+    {
+      "label": "About",
+      "path": "/about"
+    },
+    {
+      "label": "Experience",
+      "path": "/experience"
+    },
+    {
+      "label": "Projects",
+      "path": "/projects"
+    },
+    {
+      "label": "Beyond Code",
+      "path": "/beyond"
+    },
+    {
+      "label": "Credentials",
+      "path": "/credentials"
+    }
+  ],
+  "cta": {
+    "label": "Contact",
+    "path": "/contact"
+  }
+}

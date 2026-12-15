@@ -1,0 +1,247 @@
+{
+  "title": "About",
+  "intro": "I lead data and AI work at {company}, teach at BITS Pilani and run {communities} tech communities.",
+  "bio": [
+    "I'm {role} at {company}. I set the data and AI direction for our clients and build the platforms behind it.",
+    "With {years}+ years in travel, banking, finance and e-commerce, I've shipped BI, data pipelines, machine learning, LLM apps and real-time systems on Microsoft Fabric, Azure and Databricks. I like owning a problem from the first conversation to the version running in production.",
+    "I did my M.Tech at BITS Pilani and now teach Data Visualisation, Machine Learning and NLP there as Guest Faculty. I'm certified in {certifications}.",
+    "I'm a Tableau Ambassador (2025 and 2026), and I run {communities} data and AI communities for Tableau, AWS, Microsoft Fabric, Databricks and IBM users.",
+    "How I work: understand the problem properly, build only what solves it, and keep the engineering simple."
+  ],
+  "skills": {
+    "groups": [
+      {
+        "group": "AI, LLMs & NLP",
+        "short": "AI & LLMs",
+        "descriptor": "Language models and agents, wired into business data.",
+        "items": [
+          {
+            "name": "OpenAI API",
+            "use": "LLM apps for business teams."
+          },
+          {
+            "name": "Prompt engineering",
+            "use": "Instructions that keep LLM output reliable."
+          },
+          {
+            "name": "RAG",
+            "use": "LLM answers grounded in a client's own documents and data."
+          },
+          {
+            "name": "Agent workflows",
+            "use": "Multi-step LLM tasks that call tools."
+          },
+          {
+            "name": "Fabric Data Agent",
+            "use": "Plain-language questions over a client's Fabric data."
+          },
+          {
+            "name": "NLP",
+            "use": "Text classification and extraction."
+          },
+          {
+            "name": "Document intelligence",
+            "use": "OCR on PDFs and scans, turned into data."
+          }
+        ]
+      },
+      {
+        "group": "Data science & ML",
+        "short": "ML",
+        "descriptor": "Models that predict, forecast and flag what's unusual.",
+        "items": [
+          {
+            "name": "Scikit-learn",
+            "use": "Classical machine learning in Python."
+          },
+          {
+            "name": "PyTorch",
+            "use": "Workforce forecasting models at Analytix."
+          },
+          {
+            "name": "TensorFlow / Keras",
+            "use": "Workforce forecasting models at Analytix."
+          },
+          {
+            "name": "Forecasting",
+            "use": "Time-series models with Prophet and Greykite, including workforce forecasting."
+          },
+          {
+            "name": "Anomaly detection",
+            "use": "Catching fraud and internal security threats."
+          },
+          {
+            "name": "Model deployment",
+            "use": "Forecasting, anomaly detection and optimisation models in production."
+          }
+        ]
+      },
+      {
+        "group": "Data engineering",
+        "short": "Data eng.",
+        "descriptor": "Getting data clean, modelled and moving on time.",
+        "items": [
+          {
+            "name": "Python",
+            "use": "Pipelines, models and reporting automation."
+          },
+          {
+            "name": "SQL",
+            "use": "Querying and shaping data for reports and models."
+          },
+          {
+            "name": "Data modelling",
+            "use": "The models behind the finance dashboards."
+          },
+          {
+            "name": "ETL / ELT pipelines",
+            "use": "Self-recovering Fabric pipelines across two client environments."
+          },
+          {
+            "name": "Real-time processing",
+            "use": "Near real-time pipelines and alerting for mission-critical apps."
+          }
+        ]
+      },
+      {
+        "group": "APIs & backend",
+        "short": "APIs",
+        "descriptor": "Serving models and data to the apps that need them.",
+        "items": [
+          {
+            "name": "FastAPI",
+            "use": "APIs that serve models and data."
+          },
+          {
+            "name": "REST APIs",
+            "use": "Connecting models and data to other systems."
+          },
+          {
+            "name": "Microservices",
+            "use": "Small services that plug into larger platforms."
+          }
+        ]
+      },
+      {
+        "group": "Cloud & data platforms",
+        "short": "Cloud",
+        "descriptor": "Where the data lives and the AI runs.",
+        "items": [
+          {
+            "name": "Microsoft Fabric",
+            "use": "Client platforms with self-recovering pipelines, real-time alerting and a Data Agent."
+          },
+          {
+            "name": "Azure ML",
+            "use": "Training and deploying models on Azure."
+          },
+          {
+            "name": "Azure data services",
+            "use": "Secure cloud database migrations at AIS."
+          },
+          {
+            "name": "Databricks",
+            "use": "Spark and Lakehouse work; I also run the Gujarat Databricks User Group."
+          },
+          {
+            "name": "Copilot Studio",
+            "use": "Custom Microsoft copilots and agents."
+          },
+          {
+            "name": "Power Automate",
+            "use": "Automating workflows across Microsoft apps."
+          }
+        ]
+      },
+      {
+        "group": "Business intelligence",
+        "short": "BI",
+        "descriptor": "Dashboards that people make decisions from.",
+        "items": [
+          {
+            "name": "Power BI",
+            "use": "Finance dashboards with RLS / CLS / OLS security, tuned to load faster."
+          },
+          {
+            "name": "Tableau",
+            "use": "Finance dashboards at work and 50+ public vizzes."
+          },
+          {
+            "name": "Data storytelling",
+            "use": "Explaining what the numbers mean and what to do next."
+          }
+        ]
+      }
+    ]
+  },
+  "softSkills": {
+    "title": "Professional skills",
+    "intro": "The other half of the job: how I lead people, work with clients and get things shipped.",
+    "items": [
+      {
+        "name": "Team leadership and mentoring",
+        "use": "I set direction, unblock people and help engineers grow.",
+        "proof": "Team of 10+ at {company}",
+        "icon": "users"
+      },
+      {
+        "name": "Stakeholder and client management",
+        "use": "I turn what clients ask for into work the team can build and ship.",
+        "proof": "Worked with client-side fraud teams at TTEC and AIS",
+        "icon": "handshake"
+      },
+      {
+        "name": "Data strategy and solution architecture",
+        "use": "I design data and AI platforms around the business problem.",
+        "proof": "Fabric platform joining two client environments",
+        "icon": "layers"
+      },
+      {
+        "name": "Project ownership and delivery",
+        "use": "I own client engagements from scoping and architecture to delivery.",
+        "proof": "Client engagements at {company}",
+        "icon": "rocket"
+      },
+      {
+        "name": "Process improvement",
+        "use": "I find the slow, manual steps in a workflow and fix them.",
+        "proof": "Around 35 processes improved at TTEC",
+        "icon": "gear"
+      },
+      {
+        "name": "Teaching and communication",
+        "use": "I explain technical work clearly to clients, teams and students.",
+        "proof": "Guest Faculty, BITS Pilani",
+        "icon": "graduation"
+      }
+    ],
+    "heading": "How I *work with people*"
+  },
+  "journey": {
+    "title": "Career",
+    "heading": "How I *got here*",
+    "intro": "In order: first job, data science degree, the role I hold now, and the teaching and community work beside it.",
+    "items": [
+      {
+        "title": "First role, 2018",
+        "text": "Fraud analytics at TTEC, while finishing a B.Tech in Mechanical Engineering",
+        "icon": "laptop"
+      },
+      {
+        "title": "M.Tech, BITS Pilani",
+        "text": "Data Science & Engineering, completed in 2022 while working",
+        "icon": "graduation"
+      },
+      {
+        "title": "Team lead, 2026",
+        "text": "{role} at {company}, leading a team of 10+",
+        "icon": "users"
+      },
+      {
+        "title": "Teaching and community",
+        "text": "Guest Faculty at BITS Pilani and leader of {communities} data and AI user groups",
+        "icon": "presentation"
+      }
+    ]
+  }
+}

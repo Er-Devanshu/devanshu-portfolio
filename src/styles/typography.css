@@ -1,0 +1,76 @@
+
+body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+/* One H1 size on every page, one section-heading size, one entry-title size (tokens.css). */
+h1 {
+  font-size: var(--page-title);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--section-title);
+}
+
+h3 {
+  font-size: var(--entry-title);
+}
+
+h4 {
+  font-size: 1.5rem;
+}
+
+/* Instrument Serif draws its hyphen with wide side bearings, so "Real-time" reads as "Real - time".
+   The display stack (tokens.css) starts with "DT Hyphen": Inter's tighter hyphen, used for hyphens only.
+   It is the same Inter file the body text already loads, so nothing extra is downloaded. */
+@font-face {
+  font-family: "DT Hyphen";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+002D, U+2010, U+2011;
+  size-adjust: 80%;
+}
+@font-face {
+  font-family: "DT Hyphen";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+002D, U+2010, U+2011;
+  size-adjust: 80%;
+}
+:is(h1, h2, h3, h4, h5, h6) { hyphens: manual; }
+
+p {
+  margin: 0;
+}
+
+
+/* Small titles inside cards and list rows read better in the sans face. */
+:is(article, li) :is(h2, h3, h4) {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.35;
+}

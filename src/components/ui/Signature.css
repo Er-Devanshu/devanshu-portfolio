@@ -1,0 +1,14 @@
+.signature { width: 100%; height: auto; overflow: visible; transform: rotate(-7deg); }
+.signature path { fill: var(--color-ivory); }
+/* The glyph outlines are a thin cursive, which reads faint on the dark page. A stroke of the same ivory,
+   painted under the fill, thickens the letterforms so the name resolves cleanly without redrawing them. */
+.signature-first, .signature-last { stroke: var(--color-ivory); stroke-width: 1.6; stroke-linejoin: round; paint-order: stroke; }
+.signature .signature-line { fill: none; stroke: var(--accent-color); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; }
+/* Written once when the page opens: each name is uncovered from left to right, then underlined. */
+@media (prefers-reduced-motion: no-preference) {
+  .signature-first { animation: sign 900ms 500ms cubic-bezier(0.4, 0, 0.4, 1) backwards; }
+  .signature-last { animation: sign 700ms 1300ms cubic-bezier(0.4, 0, 0.4, 1) backwards; }
+  .signature-line { animation: sign-line 500ms 1950ms ease-out backwards; }
+}
+@keyframes sign { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% 0); } }
+@keyframes sign-line { from { stroke-dashoffset: 1; opacity: 0; } }

@@ -1,0 +1,82 @@
+/* Client case studies (Projects): a dark screen with a before/after scene, then the story. */
+.cs-cards { display: grid; gap: clamp(20px, 2.4vw, 32px); }
+.cs-card {
+  display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+  border-radius: 24px; background: var(--ivory-surface); border: 1px solid var(--ivory-border); color: var(--ivory-text);
+}
+@media (min-width: 900px) { .cs-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.cs-card { scroll-margin-top: 100px; }
+.cs-card:target, .cs-card:focus { outline: 3px solid var(--accent-color); outline-offset: 4px; }
+
+/* ---------- Screen ---------- */
+.cs-visual {
+  position: relative; margin: 8px 8px 0; border-radius: 17px; overflow: hidden; color: var(--text-primary);
+  background: radial-gradient(ellipse 70% 90% at 75% 20%, rgba(239, 145, 72, 0.13), transparent 70%), var(--page-background);
+}
+.sc { width: 100%; height: auto; }
+.cs-caption {
+  margin: 0; padding: 0 clamp(16px, 2vw, 24px); min-height: 1.5em;
+  font-size: 0.95rem; line-height: 1.5; color: var(--text-secondary);
+}
+.cs-caption::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; background: #e5694f; }
+.cs-caption[data-after]::before { background: var(--accent-color); }
+
+.cs-scrub {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px;
+  padding: 4px clamp(16px, 2vw, 24px) 10px; font-size: 0.85rem; color: var(--text-muted);
+}
+.cs-scrub input { appearance: none; -webkit-appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: ew-resize; touch-action: pan-y; }
+.cs-scrub input::-webkit-slider-runnable-track { height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent-color) var(--p), #6b7172 var(--p)); }
+.cs-scrub input::-moz-range-track { height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent-color) var(--p), #6b7172 var(--p)); }
+.cs-scrub input::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 26px; height: 26px; margin-top: -12px; border-radius: 50%;
+  background: var(--accent-color); border: 6px solid var(--page-background); box-shadow: 0 0 0 2px var(--accent-color); transition: transform 200ms var(--ease-standard);
+}
+.cs-scrub input::-moz-range-thumb {
+  box-sizing: border-box; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--accent-color); border: 6px solid var(--page-background); box-shadow: 0 0 0 2px var(--accent-color);
+}
+.cs-scrub input:hover::-webkit-slider-thumb { transform: scale(1.12); }
+.surface-ivory .cs-scrub input:focus-visible { outline: 2px solid var(--accent-color); outline-offset: -2px; border-radius: 8px; }
+
+/* ---------- Scenes ---------- */
+.sc-line { fill: none; stroke: var(--accent-color); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.sc-area { fill: url(#sc-fade); }
+.sc-limit { fill: none; stroke: #8b918f; stroke-width: 1.5; stroke-dasharray: 5 7; }
+.sc-good { fill: var(--accent-color); }
+.sc-bad { fill: #e5694f; }
+.sc-ring { fill: none; stroke: var(--accent-color); stroke-width: 1.5; opacity: 0.5; }
+.sc-ring-bad { stroke: #e5694f; }
+.sc-dot { fill: var(--accent-color); }
+.sc-dot-b { fill: var(--color-ivory); }
+.sc-thread { stroke: #8b918f; stroke-width: 1.2; stroke-dasharray: 3 5; }
+.sc-frame { fill: rgba(241, 235, 226, 0.04); stroke: rgba(241, 235, 226, 0.35); stroke-width: 1.5; }
+.sc-cell { fill: #2b3435; stroke: #4b5556; }
+.sc-cell-head { fill: var(--accent-color); stroke: none; }
+.sc-lock { fill: rgba(239, 145, 72, 0.1); stroke: var(--accent-color); stroke-dasharray: 3 4; }
+.sc-lock-icon { fill: none; stroke: var(--accent-color); stroke-width: 2; }
+.sc-lock-body { fill: var(--accent-color); }
+.sc-ok { fill: #7d8785; }
+.sc-gate { stroke: var(--accent-color); stroke-width: 3; stroke-linecap: round; }
+.sc-miss { stroke: #e5694f; stroke-width: 2; opacity: 0.6; }
+.sc-actual { fill: none; stroke: var(--color-ivory); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+
+/* ---------- Story ---------- */
+.cs-body { flex: 1; display: grid; grid-template-rows: 1fr auto; gap: 22px clamp(20px, 2.4vw, 36px); padding: clamp(22px, 2.4vw, 32px); }
+.cs-copy { display: grid; gap: 10px; align-content: start; }
+.cs-meta { margin: 0; font-size: 0.9rem; font-weight: 500; color: var(--ivory-muted); line-height: 1.5; }
+.cs-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.75rem, 2.5vw, 2.3rem); line-height: 1.06; letter-spacing: -0.01em; text-wrap: balance; }
+.cs-problem { margin: 0; color: var(--ivory-muted); line-height: 1.55; text-wrap: pretty; }
+.cs-result { margin: 0; display: grid; gap: 6px; align-content: start; }
+.cs-result-value { font-family: var(--font-display); font-size: clamp(2.6rem, 3.4vw, 3.4rem); line-height: 0.86; letter-spacing: -0.02em; color: var(--accent-dark); }
+.cs-result-value .count-up-suffix { color: inherit; }
+.cs-result-label { font-weight: 600; line-height: 1.4; }
+.cs-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.cs-tags li { padding: 4px 12px; border: 1px solid var(--ivory-border); border-radius: var(--radius-pill); font-size: 0.85rem; line-height: 1.5; }
+@media (min-width: 560px) and (max-width: 899px), (min-width: 1120px) {
+  .cs-body { grid-template-columns: minmax(0, 1fr) minmax(0, 11.5rem); }
+  .cs-tags { grid-column: 1 / -1; }
+}
+@media (max-width: 559px) { .cs-body { grid-template-rows: none; } }
+@media (forced-colors: active) { .cs-scrub input { appearance: auto; } }

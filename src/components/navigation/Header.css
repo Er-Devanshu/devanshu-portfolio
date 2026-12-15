@@ -1,0 +1,70 @@
+.site-header {
+  position: sticky; top: 0; z-index: var(--z-header);
+  height: var(--header-height);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--transition-normal), border-color var(--transition-normal);
+}
+.site-header.is-scrolled, .site-header.menu-open {
+  background: rgba(16, 20, 21, 0.92);
+  border-bottom-color: var(--border-color);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+
+/* The logo is the home button: underlined like a menu item on Home, and on hover elsewhere. */
+.brand { position: relative; flex: none; min-width: 44px; min-height: 48px; display: inline-flex; align-items: center; border-radius: 4px; }
+.brand img { height: 30px; width: auto; transition: transform var(--transition-fast); }
+.brand::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px;
+  background: var(--accent-color); transform: scaleX(0); transform-origin: left; transition: transform var(--transition-normal);
+}
+.brand[aria-current="page"]::after { transform: scaleX(1); }
+@media (hover: hover) {
+  .brand:hover img { transform: translateY(-2px); }
+  .brand:hover::after { transform: scaleX(1); }
+}
+
+.main-nav { display: flex; align-items: center; gap: clamp(24px, 4vw, 64px); }
+.nav-list { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 36px); }
+
+.nav-link {
+  position: relative; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer;
+  font-size: 0.96rem; color: var(--text-secondary); transition: color var(--transition-fast);
+}
+.nav-link:hover, .nav-link.active { color: var(--text-primary); }
+.nav-link.active::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px;
+  border-radius: 2px; background: var(--accent-color);
+}
+
+.nav-contact {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 18px;
+  border-radius: 8px; background: var(--ivory-surface); color: #171918; font-weight: 500; font-size: 0.94rem;
+  transition: background-color var(--transition-fast);
+}
+.nav-contact:hover, .nav-contact.active { background: #fff; }
+
+.mobile-toggle {
+  display: none; width: 44px; height: 44px; place-items: center;
+  background: none; border: 0; cursor: pointer; color: var(--text-primary);
+}
+
+@media (max-width: 860px) {
+  .mobile-toggle { margin-right: -10px; display: grid; }
+  .main-nav {
+    position: fixed; inset: var(--header-height) 0 0 0; z-index: var(--z-overlay);
+    flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 24px;
+    padding: 24px var(--page-gutter) 40px; background: var(--page-background); overflow-y: auto;
+    visibility: hidden; opacity: 0; transition: opacity var(--transition-normal), visibility var(--transition-normal);
+  }
+  /* Visible at once when opening (no delay), so focus can move into the menu straight away. */
+  .menu-open .main-nav { visibility: visible; opacity: 1; transition: opacity var(--transition-normal), visibility 0s; }
+  .nav-list { flex-direction: column; align-items: stretch; gap: 0; }
+  .nav-list > li { border-bottom: 1px solid var(--border-color); }
+  .nav-link { width: 100%; min-height: 56px; font-family: var(--font-display); font-size: 1.7rem; color: var(--text-primary); }
+  .nav-link.active { color: var(--accent-color); }
+  .nav-link.active::after { display: none; }
+  .nav-contact { justify-content: center; min-height: 52px; border-radius: var(--radius-pill); font-size: 1rem; }
+}

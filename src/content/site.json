@@ -1,0 +1,171 @@
+{
+  "name": "Er. Devanshu Tayal",
+  "firstName": "Er. Devanshu",
+  "lastName": "Tayal",
+  "role": "auto:role",
+  "tagline": "I build Microsoft Fabric platforms, dashboards and AI agents for business teams, and lead the team that ships them.",
+  "photo": "/images/portrait-home.webp",
+  "photoAlt": "Devanshu Tayal smiling, arms crossed",
+  "careerStart": "2018-02-09",
+  "location": "Ahmedabad, India",
+  "email": "tayaldevanshu0502@gmail.com",
+  "seo": {
+    "title": "Devanshu Tayal — Senior Tech Lead, Data & AI",
+    "description": "Senior Tech Lead – Data & AI at Aegis Soft Tech, Ahmedabad: Microsoft Fabric platforms, Power BI and Tableau reporting, machine learning and GenAI.",
+    "pages": {
+      "/": {
+        "title": "Devanshu Tayal — Senior Tech Lead, Data & AI",
+        "description": "Senior Tech Lead – Data & AI at Aegis Soft Tech, Ahmedabad: Microsoft Fabric platforms, Power BI and Tableau reporting, machine learning and GenAI."
+      },
+      "/about": {
+        "title": "About Devanshu Tayal, Senior Tech Lead – Data & AI",
+        "description": "Data scientist and AI lead Devanshu Tayal: LLMs, RAG, machine learning, Microsoft Fabric, Databricks, Power BI and Tableau. M.Tech, BITS Pilani."
+      },
+      "/experience": {
+        "title": "Experience — Devanshu Tayal, Senior Tech Lead",
+        "description": "Data and AI roles at Aegis Soft Tech, Analytix, AIS and TTEC: Fabric platforms, GenAI, forecasting and fraud detection, 600+ hours saved a month."
+      },
+      "/projects": {
+        "title": "Data Science & AI Projects — Devanshu Tayal",
+        "description": "Client work, AI tools, machine learning, NLP, forecasting and Tableau projects by Devanshu Tayal. Public projects link to the code or live dashboard."
+      },
+      "/beyond": {
+        "title": "Tableau Ambassador & Community Leader — Devanshu Tayal",
+        "description": "2× Tableau Ambassador and Guest Faculty at BITS Pilani, leading {communities} data and AI user groups across India, from AWS to Microsoft Fabric."
+      },
+      "/credentials": {
+        "title": "Certified in Fabric, AWS & Salesforce — Devanshu Tayal",
+        "description": "M.Tech from BITS Pilani, plus Microsoft DP-600, DP-700 and DP-800, Salesforce Agentforce and AWS AI Practitioner certifications."
+      },
+      "/contact": {
+        "title": "Data & AI and Microsoft Fabric Consultant — Devanshu Tayal",
+        "description": "Open to full-time, part-time, freelance and consulting work. Microsoft Fabric, Power BI, machine learning and GenAI, from Ahmedabad (IST)."
+      }
+    },
+    "googleVerification": "",
+    "bingVerification": ""
+  },
+  "socials": [
+    {
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/er-devanshut"
+    },
+    {
+      "label": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/Er-Devanshu"
+    },
+    {
+      "label": "Medium",
+      "icon": "medium",
+      "url": "https://medium.com/@Er.Devanshu"
+    },
+    {
+      "label": "Tableau Public",
+      "icon": "tableau",
+      "url": "https://public.tableau.com/app/profile/devanshu.tayal/vizzes"
+    }
+  ],
+  "contact": {
+    "title": "Let's talk",
+    "text": "Tell me what you're working on, what data and tools you have, and what needs to change.",
+    "note": "Open to full-time, part-time, freelance and consulting work. Based in Ahmedabad, India (IST). Remote, hybrid or on-site, and open to relocating for the right role.",
+    "help": {
+      "label": "How I can help",
+      "heading": "Data & AI work I *take on*",
+      "items": [
+        {
+          "title": "Microsoft Fabric platforms and data engineering",
+          "text": "Platforms that bring separate data environments together, with self-recovering pipelines and near real-time alerting. Certified in DP-600 and DP-700.",
+          "icon": "layers"
+        },
+        {
+          "title": "Power BI and Tableau reporting",
+          "text": "Finance and performance dashboards, the automated reporting behind them, row-, column- and object-level security, and tuning so they load faster.",
+          "icon": "chart"
+        },
+        {
+          "title": "Machine learning and forecasting",
+          "text": "Forecasting, anomaly and fraud detection models in Python, PyTorch, TensorFlow and Greykite, built into decision-support pipelines.",
+          "icon": "workflow"
+        },
+        {
+          "title": "GenAI apps for business teams",
+          "text": "LLM, RAG and automation apps for business teams, and Fabric Data Agents that answer questions about your data in plain language.",
+          "icon": "rocket"
+        },
+        {
+          "title": "Talks, workshops and teaching",
+          "text": "Hands-on sessions on data visualisation, machine learning and NLP. I teach these at BITS Pilani and run data and AI user groups for Tableau, Databricks, AWS, IBM and Microsoft Fabric users.",
+          "icon": "mic"
+        }
+      ]
+    },
+    "steps": {
+      "label": "How we start",
+      "heading": "From first message to *a clear scope*",
+      "items": [
+        {
+          "title": "Send a short note",
+          "text": "By email or LinkedIn: what you're working on, the data and tools you have, and the kind of work (full-time, part-time, freelance or consulting)."
+        },
+        {
+          "title": "First call",
+          "text": "We go through the problem together and check whether I'm the right person for it."
+        },
+        {
+          "title": "Agree the scope",
+          "text": "We write down what gets built, in what order, and how we'll work together, before anything starts."
+        }
+      ]
+    }
+  },
+  "aboutPhoto": "/images/portrait-about.webp",
+  "aboutPhotoAlt": "Devanshu Tayal speaking into a microphone at a community event",
+  "logo": "/images/logo-dt.svg",
+  "stats": [
+    {
+      "value": "auto:years",
+      "label": "Years of experience",
+      "url": "/experience",
+      "icon": "briefcase"
+    },
+    {
+      "value": "10+",
+      "label": "Team members I lead",
+      "url": "/experience",
+      "icon": "users"
+    },
+    {
+      "value": "35",
+      "label": "Processes improved at TTEC",
+      "url": "/experience",
+      "icon": "workflow"
+    },
+    {
+      "value": "80+",
+      "label": "GitHub repositories",
+      "url": "https://github.com/Er-Devanshu",
+      "icon": "github"
+    },
+    {
+      "value": "50+",
+      "label": "Tableau vizzes",
+      "url": "https://public.tableau.com/app/profile/devanshu.tayal/vizzes",
+      "icon": "chart"
+    },
+    {
+      "value": "auto:certifications",
+      "label": "Certifications",
+      "url": "/credentials",
+      "icon": "award"
+    }
+  ],
+  "cv": "/cv/Devanshu-Tayal-CV.pdf",
+  "contactPhoto": "/images/portrait-contact.webp",
+  "contactPhotoAlt": "Devanshu Tayal in a linen shirt, looking to the side",
+  "photoSmall": "/images/portrait-home-640.webp",
+  "aboutPhotoSmall": "/images/portrait-about-640.webp",
+  "contactPhotoSmall": "/images/portrait-contact-640.webp"
+}

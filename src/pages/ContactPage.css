@@ -1,0 +1,79 @@
+.contact-page {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column; justify-content: center; flex: 1;
+  gap: clamp(36px, 5vw, 64px);
+  background:
+    radial-gradient(ellipse 50% 60% at 85% 20%, rgba(239,145,72,.14), transparent 70%),
+    linear-gradient(180deg, #121718, #0d1011);
+  padding-block: clamp(48px, 7vw, 96px);
+}
+.contact-page .signal-field { z-index: 0; opacity: .9; }
+.contact-page .contact-grid { position: relative; z-index: 1; }
+
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+
+/* Capability strip under the intro */
+.contact-caps { list-style: none; margin: 22px 0 30px; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.contact-caps li { display: inline-flex; align-items: center; gap: 9px; color: #cfc9bf; font-size: .95rem; font-weight: 500; }
+.contact-caps li + li { padding-left: 20px; border-left: 1px solid rgba(241, 235, 226, .16); }
+.contact-caps svg { color: var(--color-orange); flex: none; }
+@media (max-width: 520px) { .contact-caps li + li { padding-left: 0; border-left: 0; } }
+
+.contact-status {
+  display: inline-flex; align-items: center; gap: 9px; margin: 0 0 20px; padding: 7px 15px 7px 13px;
+  border: 1px solid rgba(90, 210, 150, .34); border-radius: var(--radius-pill);
+  background: rgba(60, 200, 130, .08); color: #8fe3b4;
+  font-size: .82rem; font-weight: 600; letter-spacing: .02em; text-transform: uppercase;
+}
+.contact-status-dot { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #34d27f; flex: none; }
+.contact-status-dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: #34d27f;
+  animation: contact-ping 2.2s cubic-bezier(0, 0, .2, 1) infinite;
+}
+@keyframes contact-ping { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .contact-status-dot::after { animation: none; } }
+
+.contact-copy h1 { font-family: var(--font-display); font-weight: 400; line-height: .92; letter-spacing: -.025em; color: var(--color-ivory); margin: 0 0 24px; text-wrap: balance; }
+.contact-copy h1 em { color: var(--color-orange); font-style: italic; }
+.contact-lead { font-size: clamp(1.15rem, 1.8vw, 1.45rem); line-height: 1.5; color: #cfc9bf; max-width: 32ch; margin: 0 0 14px; text-wrap: balance; }
+.contact-note { margin: 0 0 36px; max-width: 46ch; color: var(--text-muted); font-size: 0.95rem; line-height: 1.55; }
+
+.contact-socials { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.contact-social { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #cfc9bf; text-decoration: none; font-size: .95rem; transition: color var(--transition-fast); }
+.contact-social:hover { color: var(--color-orange-light); }
+/* Each profile lights up in its own brand colour on hover, matching the footer. */
+.contact-social--github:hover, .contact-social--github:focus-visible { color: #ffffff; }
+.contact-social--medium:hover, .contact-social--medium:focus-visible { color: #00ab6c; }
+.contact-social--tableau:hover, .contact-social--tableau:focus-visible { color: #4e79a7; }
+
+/* Portrait with an orange arch + dotted accent behind it */
+.contact-media { position: relative; isolation: isolate; justify-self: end; width: min(100%, 460px); margin: 0; }
+.contact-media.portrait-card img { position: relative; z-index: 2; -webkit-mask-image: none; mask-image: none; filter: drop-shadow(0 34px 40px rgba(0, 0, 0, .45)); }
+.contact-arch {
+  position: absolute; z-index: 0; left: 50%; bottom: 6%; width: 86%; aspect-ratio: 1 / 1.08; transform: translateX(-46%);
+  border-radius: 48% 48% 44% 44% / 56% 56% 44% 44%;
+  background: radial-gradient(ellipse at 50% 38%, rgba(239, 145, 72, .9), rgba(214, 110, 40, .5) 46%, rgba(180, 86, 28, 0) 72%);
+  filter: blur(2px);
+}
+.contact-dots {
+  position: absolute; z-index: 1; top: 8%; right: -4%; width: 92px; height: 108px;
+  background-image: radial-gradient(rgba(241, 235, 226, .34) 1.4px, transparent 1.6px);
+  background-size: 15px 15px;
+}
+@media (max-width: 899px) { .contact-dots { display: none; } .contact-arch { width: 78%; } }
+
+.contact-social:focus-visible, .contact-page .btn:focus-visible { outline: 2px solid var(--color-orange); outline-offset: 3px; }
+
+@media (max-width: 899px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .contact-media { justify-self: center; width: min(100%, 320px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-social { transition: none; }
+}
+
+/* Phones: the main button takes the row, the other two share the next one, as on Home. */
+@media (max-width: 600px) {
+  .contact-page .btn-row .btn { flex: 1 1 auto; padding-inline: 16px; }
+  .contact-page .btn-row .btn-primary { flex-basis: 100%; }
+}
