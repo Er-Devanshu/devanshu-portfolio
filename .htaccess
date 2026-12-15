@@ -1,4 +1,18 @@
-# Apache config for the static portfolio (Hostinger)
+# Web server rules for the static portfolio on Hostinger.
+# Hostinger runs LiteSpeed, which reads Apache .htaccess files but not every Apache feature. The rules below use
+# plain directives where possible (no <If>/expr blocks), so they work on both. Upload this file with dist/:
+# it is hidden (starts with a dot), so turn on "show hidden files" when zipping or uploading.
+#
+# CHECK AFTER EVERY UPLOAD (see README, "Publishing"):
+#   curl -sI http://devanshutayal.com/about   -> one 301 straight to https://www.devanshutayal.com/about
+#   curl -sI https://www.devanshutayal.com/about/   -> 301 to /about
+#   curl -sI https://www.devanshutayal.com/about    -> 200, with Content-Security-Policy and Strict-Transport-Security
+#   curl -sI https://www.devanshutayal.com/nope     -> 404 (the branded page)
+#   curl -sI https://www.devanshutayal.com/assets/<any file>  -> Cache-Control: public, max-age=31536000, immutable
+#   curl -sI https://www.devanshutayal.com/llms.txt  -> Content-Type: text/plain; charset=utf-8
+#   curl -sI https://www.devanshutayal.com/.htaccess -> 403 or 404
+# Then purge the Hostinger CDN / LiteSpeed cache (hPanel) so the new files are served.
+# The address https://www.devanshutayal.com is also typed in src/content/seo.json (siteUrl); keep both the same.
 
 Options -Indexes
 DirectoryIndex index.html
@@ -7,20 +21,41 @@ DirectorySlash Off
 ErrorDocument 404 /404.html
 ErrorDocument 403 /404.html
 
+# Text files are UTF-8 (llms.txt, robots.txt and the pages use dashes and other non-ASCII characters).
+AddDefaultCharset UTF-8
+<IfModule mod_mime.c>
+  AddCharset UTF-8 .html .txt .xml .css .js .json .webmanifest .svg
+  AddType application/manifest+json .webmanifest
+  AddType font/woff2 .woff2
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
 
-  # 1. One canonical address: https://www.devanshutayal.com
-  RewriteCond %{HTTP_HOST} ^devanshutayal\.com$ [NC]
-  RewriteRule ^ https://www.devanshutayal.com%{REQUEST_URI} [L,R=301]
-  RewriteCond %{HTTPS} off
-  RewriteCond %{HTTP:X-Forwarded-Proto} !https
-  RewriteRule ^ https://www.devanshutayal.com%{REQUEST_URI} [L,R=301]
+  # 0. Never serve hidden files or folders (a Git deployment can leave .git here)
+  RewriteRule "(^|/)\.(?!well-known(/|$))" - [F]
+
+  # 1. One canonical address, in ONE redirect: http://, the bare domain or both go straight to
+  #    https://www.devanshutayal.com (the fixed name, so a forged Host header can't redirect elsewhere).
+  #    The bare-domain rule comes first and already goes to https, so http://devanshutayal.com is one hop.
+  #    X-Forwarded-Proto covers Hostinger's CDN/proxy, which may talk to the server over http.
+  #    If curl still shows two hops, hPanel's own "Force HTTPS" switch is adding one: turn it off, these rules cover it.
+  RewriteCond %{HTTP_HOST} !^www\.devanshutayal\.com$ [NC]
+  RewriteRule ^ https://www.devanshutayal.com%{REQUEST_URI} [L,R=301,NE]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://www.devanshutayal.com%{REQUEST_URI} [L,R=301,NE]
 
   # 2. Drop trailing slashes (/about/ -> /about), except the home page
   RewriteCond %{REQUEST_URI} !^/$
   RewriteRule ^(.+)/$ https://www.devanshutayal.com/$1 [L,R=301]
+
+  # /index.html and /about/index.html are the same pages as / and /about
+  RewriteCond %{THE_REQUEST} \s/+(?:[^\s?]*/)?index\.html[\s?]
+  RewriteRule ^(?:(.+)/)?index\.html$ https://www.devanshutayal.com/$1 [L,R=301]
 
   # 3. Pages are prebuilt folders: /about -> /about/index.html
   RewriteCond %{REQUEST_FILENAME} -d
@@ -30,25 +65,36 @@ ErrorDocument 403 /404.html
   # Anything else that isn't a real file falls through to ErrorDocument 404 (a real 404 status).
 </IfModule>
 
-# Compression
+# Compression (LiteSpeed also compresses on its own; this is for Apache)
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/manifest+json image/svg+xml application/xml text/xml
 </IfModule>
 
-<IfModule mod_mime.c>
-  AddType application/manifest+json .webmanifest
-  AddType font/woff2 .woff2
+# Caching, by file type (plain directives that LiteSpeed understands).
+#  - /assets/*: built files whose names change on every build -> one year, immutable (assets/.htaccess is not
+#    needed: hashed names are js, css and woff2, and nothing else of those types is published).
+#  - Images, favicon, apple-touch-icon, og-image, manifest, robots.txt, llms.txt, sitemap -> one week.
+#  - HTML pages and the CV -> always re-checked, so a new upload shows at once.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 week"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/pdf "access plus 0 seconds"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
-
 <IfModule mod_headers.c>
-  # Caching: hashed build files never change; HTML (every page) is always re-checked so new deploys show at once
-  <If "%{REQUEST_URI} =~ m#^/assets/#">
+  <FilesMatch "\.(js|css|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
-  </If>
-  <ElseIf "%{REQUEST_URI} =~ m#^/images/#">
+  </FilesMatch>
+  <FilesMatch "\.(webp|png|jpe?g|svg|ico|webmanifest|txt|xml)$">
     Header set Cache-Control "public, max-age=604800"
-  </ElseIf>
-  Header set Cache-Control "no-cache" "expr=%{CONTENT_TYPE} =~ m#text/html#"
+  </FilesMatch>
+  <FilesMatch "\.(html|pdf)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
 
   # Security headers
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
@@ -56,5 +102,6 @@ ErrorDocument 403 /404.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Self-only: no outside scripts, fonts or images. Adding Google Analytics needs changes here (see README, "Analytics").
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'self'; upgrade-insecure-requests"
 </IfModule>
