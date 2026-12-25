@@ -1,78 +1,45 @@
-.xp-hero { padding-block: clamp(48px, 7vw, 88px) clamp(40px, 5vw, 64px); }
-.xp-hero h1 { margin: 0 0 20px; }
-.xp-intro { font-size: clamp(1.1rem, 1.6vw, 1.3rem); max-width: 46ch; margin: 0; color: var(--text-secondary); }
+.xp-hero { padding-block: clamp(40px, 5vw, 72px) clamp(56px, 7vw, 96px); }
+.xp-hero h1 { margin: 0 0 clamp(20px, 3.6vw, 56px); font-size: clamp(4.4rem, min(20vw, 30svh), 17rem); line-height: 0.9; letter-spacing: -0.035em; }
+.xp-intro { margin: 0; max-width: 46ch; font-size: clamp(1.1rem, 1.6vw, 1.35rem); color: var(--text-secondary); }
 
-/* Two bands: the current role on ivory, earlier roles on the dark page. */
-.xp-band .section-title { margin-bottom: clamp(28px, 4vw, 48px); }
-.xp-band + .xp-band { padding-top: clamp(56px, 8vw, 104px); }
-
-/* One role: years and company | story | results. Wide screens use all three columns. */
-.xp-list { list-style: none; margin: 0; padding: 0; }
-.xp-entry { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: clamp(32px, 4vw, 52px); }
-.xp-entry + .xp-entry { border-top: 1px solid var(--border-color); }
-.xp-entry:first-child { padding-top: 0; }
-.xp-entry:last-child { padding-bottom: 0; }
-
-.xp-side { display: none; }
-.xp-years {
-  margin: 0; font-family: var(--font-display); font-weight: 400; line-height: 0.9;
-  font-size: clamp(2.4rem, 4.4vw, 3.8rem); letter-spacing: -0.03em; white-space: nowrap;
-  color: var(--text-muted); font-variant-numeric: lining-nums;
+/* The career line: blocks as long as the jobs were. */
+.xp-line { display: grid; gap: 18px; margin-top: clamp(36px, 5vw, 72px); }
+.xp-line a { display: block; min-height: 44px; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.4; }
+.xp-line strong { display: block; color: var(--text-primary); font-weight: 600; }
+.xp-line-bar { display: block; height: clamp(36px, 5vw, 72px); width: max(12%, calc(var(--months) * 2%)); margin-bottom: 12px; border-radius: 10px; background: #39413f; transform-origin: left; transition: background-color 250ms; }
+.is-latest .xp-line-bar { background: var(--accent-color); }
+.xp-line a:hover .xp-line-bar { background: var(--color-ivory); }
+@media (min-width: 760px) {
+  .xp-line { display: flex; gap: 8px; }
+  .xp-line li { flex: var(--months) 1 0; min-width: 0; }
+  .xp-line-bar { width: 100%; }
 }
-.xp-years-dash { margin-inline: 0.06em; }
-.xp-entry.is-latest .xp-years { color: var(--accent-color); }
 
-.xp-title {
-  margin: 0; font-family: var(--font-display); font-weight: 400;
-  font-size: var(--entry-title); line-height: 1.08; letter-spacing: -0.01em;
-  color: var(--text-primary); text-wrap: balance; scroll-margin-top: calc(var(--header-height) + 24px);
-}
+/* One job: the years stay in view on the left while its story scrolls on the right. */
+.xp-role { padding-block: clamp(56px, 8vw, 112px); }
+.xp-role + .xp-role:not(.surface-ivory) + .xp-role { border-top: 1px solid var(--border-color); }
+.xp-grid { display: grid; gap: 28px; }
+.xp-side p { margin: 0; }
+.xp-years { font-family: var(--font-display); font-size: clamp(4rem, 9.5vw, 9rem); line-height: 0.86; letter-spacing: -0.04em; white-space: nowrap; color: var(--accent-color); font-variant-numeric: lining-nums; }
+.xp-side .xp-company { margin-top: 18px; font-weight: 600; color: var(--text-primary); }
+.xp-period { color: var(--text-muted); }
+.xp-title { margin: 0; font-size: clamp(2.1rem, 4.4vw, 4rem); line-height: 1.02; letter-spacing: -0.02em; color: var(--text-primary); text-wrap: balance; scroll-margin-top: calc(var(--header-height) + 48px); }
 .xp-title:focus { outline: none; }
 .xp-title:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 6px; }
+.xp-lede { margin: 18px 0 0; max-width: 52ch; font-size: clamp(1.12rem, 1.5vw, 1.3rem); line-height: 1.5; color: var(--text-primary); text-wrap: pretty; }
 
-.xp-meta { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 4px 10px; color: var(--text-muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
-.xp-company { color: var(--text-primary); font-weight: 600; }
-.xp-sep { color: var(--border-color); }
+.xp-outcomes { display: grid; gap: 24px 32px; margin: clamp(28px, 3.4vw, 48px) 0; }
+.xp-outcomes > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 10px; padding-top: 18px; border-top: 2px solid var(--accent-color); }
+.xp-outcomes dt { max-width: 22ch; color: var(--text-secondary); line-height: 1.4; }
+.xp-outcomes dd { margin: 0; font-family: var(--font-display); font-size: clamp(3.4rem, 6vw, 5.6rem); line-height: 0.9; letter-spacing: -0.03em; color: var(--text-primary); font-variant-numeric: lining-nums; }
 
-.xp-lede { margin: 18px 0 0; max-width: 60ch; font-size: clamp(1.08rem, 1.4vw, 1.2rem); line-height: 1.55; color: var(--text-primary); text-wrap: pretty; }
+.xp-points { display: grid; gap: 14px; max-width: 72ch; color: var(--text-secondary); line-height: 1.65; }
+.xp-points li { position: relative; padding-left: 24px; }
+.xp-points li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-color); }
 
-.xp-points { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 8px; max-width: 68ch; color: var(--text-secondary); font-size: 1rem; line-height: 1.65; }
-.xp-points li { position: relative; padding-left: 20px; }
-.xp-points li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 8px; height: 1px; background: currentColor; opacity: 0.6; }
-
-/* Results: a card beside the story on wide screens, a row under the title on smaller ones. */
-.xp-results { padding: clamp(20px, 2vw, 28px); }
-.xp-results-label { margin: 0 0 14px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
-.xp-outcomes { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px 28px; }
-.xp-outcome { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; }
-.xp-outcome dd { margin: 0; }
-.xp-outcome-value {
-  display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-display); font-weight: 400;
-  font-size: clamp(2.2rem, 3vw, 2.7rem); line-height: 1; letter-spacing: -0.01em;
-  color: var(--accent-color); font-variant-numeric: lining-nums;
+@media (min-width: 560px) { .xp-outcomes { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); } }
+@media (min-width: 960px) {
+  .xp-grid { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 88px); }
+  .xp-side { position: sticky; top: calc(var(--header-height) + 40px); align-self: start; }
 }
-.xp-outcome-value .count-up-suffix { color: var(--accent-color); }
-.xp-outcome-value svg { width: 22px; height: 22px; stroke-width: 1.8; flex: none; }
-.xp-outcome-label { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.4; }
-
-/* Tablet and small laptop: story with the results under it. */
-@media (min-width: 760px) and (max-width: 1099px) {
-  .xp-entry { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* Wide: three columns, years and company on the left, results on the right. */
-@media (min-width: 1100px) {
-  .xp-entry { grid-template-columns: minmax(200px, 0.7fr) minmax(0, 2fr) minmax(240px, 0.95fr); gap: clamp(32px, 3.5vw, 56px); align-items: start; }
-  .xp-side { display: grid; gap: 16px; position: sticky; top: calc(var(--header-height) + 32px); align-self: start; }
-  .xp-side .xp-meta { flex-direction: column; gap: 2px; margin: 0; }
-  .xp-meta-inline { display: none; }
-  .xp-outcomes { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .xp-outcome + .xp-outcome { padding-top: 20px; border-top: 1px solid var(--border-color); }
-}
-
-/* Phones: company on its own line, no dangling separator. */
-@media (max-width: 599px) {
-  .xp-company { flex-basis: 100%; }
-  .xp-sep-first { display: none; }
-  .xp-outcomes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; }
-}
+@media (prefers-reduced-motion: no-preference) { .xp-line-bar { animation: fill 900ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 220ms + 500ms) both; } }

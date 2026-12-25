@@ -1,40 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { caseId } from "../../lib/derive";
+import useScene from "../../hooks/useScene";
 import CaseScene from "./CaseScenes";
 import CountUp from "./CountUp";
 import "./CaseStudies.css";
-
-const PLAY_MS = 2000;
-
-// How far a scene is between before (0) and after (1). It plays once when it scrolls into view; from then on the
-// slider decides. Without JavaScript, IntersectionObserver or motion, the scene simply shows "after".
-function useScene(ref) {
-  const [t, setT] = useState(1);
-  const stop = useRef(() => {});
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    let raf = 0;
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) { setT(0); return; }
-      io.disconnect();
-      let t0;
-      const tick = (now) => {
-        t0 ??= now + 350; // a moment to see the "before"
-        const p = Math.min(1, Math.max(0, (now - t0) / PLAY_MS));
-        setT(p);
-        if (p < 1) raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-    }, { threshold: 0.6 });
-    io.observe(el);
-    stop.current = () => { io.disconnect(); cancelAnimationFrame(raf); };
-    return () => stop.current();
-  }, [ref]);
-
-  return [t, (value) => { stop.current(); setT(value); }];
-}
 
 function CaseVisual({ item }) {
   const ref = useRef(null);

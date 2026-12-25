@@ -83,7 +83,7 @@ const unique = (file, items, key, where) => {
 const isText = (x) => typeof x === "string";
 const site = load("site.json");
 if (site) {
-  ["name", "firstName", "lastName", "role", "tagline", "email", "careerStart", "location"].forEach((k) => str("site.json", site, k));
+  ["name", "firstName", "lastName", "role", "tagline", "statement", "email", "careerStart", "location"].forEach((k) => str("site.json", site, k));
   if (site.careerStart) {
     const d = new Date(`${site.careerStart}T00:00:00Z`);
     const real = /^\d{4}-\d{2}-\d{2}$/.test(site.careerStart) && !Number.isNaN(+d) && d.toISOString().startsWith(site.careerStart);
@@ -144,7 +144,7 @@ if (about) {
   }
   if (about.journey !== undefined) {
     str("about.json", about.journey, "title", " journey");
-    arr("about.json", about.journey, "items", " journey").forEach((j, i) => ["title", "text", "icon"].forEach((k) => str("about.json", j, k, ` journey.items[${i}]`)));
+    arr("about.json", about.journey, "items", " journey").forEach((j, i) => ["year", "title", "text", "icon"].forEach((k) => str("about.json", j, k, ` journey.items[${i}]`)));
     unique("about.json", about.journey?.items, "title", "journey");
   }
   const sk = about.skills;

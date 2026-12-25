@@ -67,7 +67,8 @@
       "url": "https://usergroups.tableau.com/gujarat-tableau-user-group/",
       "text": "Monthly meetups and hands-on Tableau workshops for analysts across Gujarat.",
       "scope": "Gujarat",
-      "cover": "/images/covers/gujarat-tableau-user-group-800.webp"
+      "cover": "/images/covers/gujarat-tableau-user-group-800.webp",
+      "coverPosition": "44% center"
     },
     {
       "name": "Gujarat Databricks User Group",

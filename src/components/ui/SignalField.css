@@ -1,22 +1,16 @@
 .signal-field { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
-
-/* Keep the signal behind the portrait, quiet behind the copy so text stays readable. */
+/* Quiet behind the copy, full strength on the right and along the bottom. */
 @media (min-width: 761px) {
-  .signal-field {
-    -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.12) 0%, rgba(0,0,0,.18) 38%, #000 58%);
-            mask-image: linear-gradient(90deg, rgba(0,0,0,.12) 0%, rgba(0,0,0,.18) 38%, #000 58%);
-  }
+  .signal-field { -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.34) 40%, #000 62%); mask-image: linear-gradient(90deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.34) 40%, #000 62%); }
 }
-/* Tablets: the copy takes more of the width, so the signal starts further right. */
-@media (min-width: 761px) and (max-width: 1023px) {
-  .signal-field {
-    -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.1) 0%, rgba(0,0,0,.14) 52%, #000 72%);
-            mask-image: linear-gradient(90deg, rgba(0,0,0,.1) 0%, rgba(0,0,0,.14) 52%, #000 72%);
-  }
+.signal-toggle {
+  position: absolute; right: 16px; bottom: 16px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px;
+  border: 1px solid rgba(241, 235, 226, 0.25); border-radius: 50%; background: rgba(13, 16, 17, 0.6); color: var(--color-ivory); cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
 }
+.signal-toggle:hover { border-color: var(--accent-color); color: var(--accent-color); }
+@media (prefers-reduced-motion: reduce), (scripting: none) { .signal-toggle { display: none; } }
+/* Phones: only around the portrait, clear of the text. */
 @media (max-width: 760px) {
-  .signal-field {
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, rgba(0,0,0,.15) 62%);
-            mask-image: linear-gradient(180deg, #000 0%, #000 45%, rgba(0,0,0,.15) 62%);
-  }
+  .signal-field { -webkit-mask-image: linear-gradient(180deg, transparent 54%, #000 74%); mask-image: linear-gradient(180deg, transparent 54%, #000 74%); }
 }

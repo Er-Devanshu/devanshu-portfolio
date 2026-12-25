@@ -1,0 +1,67 @@
+/* The site's motion, in one place. Everything here is decoration: the pages are complete without it, it is off for
+   people who prefer reduced motion, and scroll effects simply don't run in browsers that lack them. */
+.letters { display: inline-block; white-space: nowrap; }
+.letters > span { display: inline-block; }
+/* A thin line at the top that fills as you read. */
+.read-bar { position: fixed; inset: 0 0 auto; z-index: calc(var(--z-header) + 1); height: 3px; background: var(--accent-color); transform-origin: left; transform: scaleX(0); pointer-events: none; }
+.curtain { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Opening: titles rise letter by letter, then the text under them. */
+  .letters { overflow: clip; padding: 0.12em 0.09em 0.24em; margin: -0.12em -0.09em -0.24em; }
+  .letters > span { animation: letter-up 1000ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 38ms + 80ms) both; }
+  .page-hero .lead, .xp-intro, .ab-intro, .contact-copy, .contact-actions, .home-name, .home-role, .home-tagline, .home-hero .btn-row { animation: rise 900ms cubic-bezier(0.16, 1, 0.3, 1) 480ms both; }
+  .home-name, .home-role { animation-delay: 60ms; }
+  .home-statement span { animation: lit 900ms ease-out calc(var(--i) * 85ms + 350ms) both; }
+  .home-tagline { animation-delay: 1200ms; }
+  .home-hero .btn-row { animation-delay: 1350ms; }
+  .home-hero-media img, .contact-figure img { animation: figure-in 1300ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both; }
+
+  /* Contact: the sun comes up and sends out rings, like a voice. They stop after a few beats. */
+  .contact-sun { animation: sun-up 1400ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .contact-sun i { animation: ring 3600ms cubic-bezier(0.2, 0.6, 0.4, 1) 1100ms 4 backwards; }
+  .contact-sun i:nth-child(2) { animation-delay: 2300ms; }
+  .contact-sun i:nth-child(3) { animation-delay: 3500ms; }
+
+  /* Moving to another page: a panel with an orange edge lifts away and uncovers it. */
+  .curtain { display: block; position: fixed; inset: 0; z-index: 500; background: #0d1011; border-bottom: 5px solid var(--accent-color); pointer-events: none; animation: curtain-up 750ms cubic-bezier(0.76, 0, 0.24, 1) both; }
+
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    .read-bar { animation: fill linear both; animation-timeline: scroll(root block); }
+
+    /* Leaving the hero: the words and the portrait move at different speeds. */
+    .home-hero { view-timeline: --hero block; }
+    .home-hero-copy { animation: hero-copy linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+    .home-hero-media { animation: hero-figure linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+
+    /* Leaving Contact: the title spreads apart, the sun sets, the portrait stays a little longer. */
+    .contact-hero { view-timeline: --contact block; }
+    .contact-hero h1 > span { animation: spread-left linear both; animation-timeline: --contact; animation-range: exit 0% exit 100%; }
+    .contact-hero h1 > span:last-child { animation-name: spread-right; }
+    .contact-figure { animation: hero-figure linear both; animation-timeline: --contact; animation-range: exit 0% exit 100%; }
+
+    /* Headings are uncovered from below; blocks rise into place. */
+    .section-title h2, .voices-title { animation: uncover linear both; animation-timeline: view(); animation-range: entry 0px entry 240px; }
+    .proof-item, .ab-column > p, .ab-first, .xp-points li, .xp-outcomes > div, .honour, .xp-lede, .voices-quote, .voices-person, .project-card, .cs-card, .site-footer .container > * {
+      animation: rise-far linear both; animation-timeline: view(); animation-range: entry 0px entry 220px;
+    }
+    /* Years on Experience slide in from the side. */
+    .xp-years { animation: from-left linear both; animation-timeline: view(); animation-range: entry 0px entry 340px; }
+  }
+}
+
+@keyframes sun-up { from { opacity: 0; transform: translateY(45%) scale(0.6); } }
+@keyframes ring { from { opacity: 0.8; transform: none; } to { opacity: 0; transform: scale(2.1); } }
+@keyframes spread-left { to { transform: translateX(-14vw); } }
+@keyframes spread-right { to { transform: translateX(14vw); } }
+@keyframes letter-up { from { transform: translateY(115%) rotate(7deg); } to { transform: none; } }
+@keyframes lit { from { opacity: 0.08; color: var(--color-orange); } 55% { opacity: 1; color: var(--color-orange); } }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes rise-far { from { opacity: 0; transform: translateY(64px); } to { opacity: 1; transform: none; } }
+@keyframes figure-in { from { opacity: 0; transform: translateY(9%) scale(1.05); } to { opacity: 1; transform: none; } }
+@keyframes curtain-up { from { transform: none; } to { transform: translateY(-102%); } }
+@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes hero-copy { to { transform: translateY(-90px); opacity: 0; } }
+@keyframes hero-figure { to { transform: translateY(70px) scale(1.06); } }
+@keyframes uncover { from { clip-path: inset(0 0 100% 0); transform: translateY(70px); } to { clip-path: inset(-20% -5% -30% -5%); transform: none; } }
+@keyframes from-left { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }

@@ -5,6 +5,7 @@ import SectionTitle from "../components/ui/SectionTitle";
 import CaseStudies from "../components/ui/CaseStudies";
 import Icon from "../components/ui/Icon";
 import useHydrated from "../hooks/useHydrated";
+import Letters from "../components/ui/Letters";
 import usePageTitle from "../hooks/usePageTitle";
 import "./ProjectsPage.css";
 
@@ -88,7 +89,7 @@ export default function ProjectsPage() {
     <>
       <div className="container projects-page">
         <header className="page-hero">
-          <h1>{projects.title}</h1>
+          <h1 aria-label={projects.title}><Letters text={projects.title} /></h1>
           <p className="lead">{projects.intro}</p>
         </header>
 

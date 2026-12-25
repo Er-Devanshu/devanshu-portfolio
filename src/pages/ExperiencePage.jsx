@@ -1,6 +1,6 @@
 import { experience, fill, buildDate } from "../lib/content";
 import CountUp from "../components/ui/CountUp";
-import SectionTitle from "../components/ui/SectionTitle";
+import Letters from "../components/ui/Letters";
 import usePageTitle from "../hooks/usePageTitle";
 import "./ExperiencePage.css";
 
@@ -40,94 +40,66 @@ const roles = experience.roles.map((r, i) => {
 });
 const latest = roles.reduce((a, b) => (b.start > a.start ? b : a));
 
-// Outcomes: the number leads and its label sits under it (the label comes first in the HTML for screen readers).
-function Results({ items }) {
+const shortName = (name) => name.replace(/[\s,]+(Pvt\.?\s*Ltd\.?|Ltd\.?|Inc\.?|LLC|LLP)$/i, "");
+const years = (r) => {
+  const a = Math.floor(r.start / 12);
+  const b = Math.floor((r.end - 1) / 12);
+  return a === b ? String(a) : `${a}–${String(b).slice(2)}`;
+};
+
+// The career as one line, oldest job first: every block is as long as the job was, and links to it.
+function CareerLine() {
   return (
-    <dl className="xp-outcomes" aria-label="Results">
-      {items.map((m) => (
-        <div key={m.value + m.label} className="xp-outcome">
-          <dt className="xp-outcome-label">{m.label}</dt>
-          <dd className="xp-outcome-value"><CountUp value={m.value} /></dd>
-        </div>
+    <ol className="xp-line">
+      {[...roles].sort((a, b) => a.start - b.start).map((r, i) => (
+        <li key={r.id} style={{ "--months": r.months, "--i": i }} className={r === latest ? "is-latest" : undefined}>
+          <a href={`#${r.id}`}>
+            <span className="xp-line-bar" aria-hidden="true" />
+            <strong>{shortName(r.company)}</strong>{" "}
+            <span>{duration(r.months)}</span>
+          </a>
+        </li>
       ))}
-    </dl>
+    </ol>
   );
 }
 
-// "Jan 2022 – Jan 2026" -> ["2022", "26"]; same year -> ["2021"]
-function yearSpan(r) {
-  const a = Math.floor(r.start / 12);
-  const b = Math.floor((r.end - 1) / 12);
-  return a === b ? [String(a)] : [String(a), String(b).slice(2)];
-}
-
 function Role({ r }) {
-  const [from, to] = yearSpan(r);
   return (
-    <li className={`xp-entry${r === latest ? " is-latest" : ""}`}>
-      <div className="xp-side">
-        <p className="xp-years" aria-hidden="true">
-          {from}{to && <><span className="xp-years-dash">–</span>{to}</>}
-        </p>
-        <p className="xp-meta">
-          <span className="xp-company">{r.company}</span>
-          <span>{r.period}</span>
-          <span className="xp-duration">{duration(r.months)}</span>
-        </p>
-      </div>
-      <div className="xp-body">
-        <h3 id={r.id} tabIndex={-1} className="xp-title">{r.role}</h3>
-        <p className="xp-meta xp-meta-inline">
-          <span className="xp-company">{r.company}</span>
-          <span className="xp-sep xp-sep-first" aria-hidden="true">/</span>
-          <span>{r.period}</span>
-          <span className="xp-sep" aria-hidden="true">/</span>
-          <span>{duration(r.months)}</span>
-        </p>
-        {r.summary && <p className="xp-lede">{r.summary}</p>}
-        <ul className="xp-points">
-          {r.highlights.map((h, i) => <li key={i}>{h}</li>)}
-        </ul>
-      </div>
-      {r.impact?.length > 0 && (
-        <div className="xp-results card">
-          <p className="xp-results-label" aria-hidden="true">Results</p>
-          <Results items={r.impact} />
+    <section className={`xp-role${r === latest ? " surface-ivory section-ivory" : ""}`} aria-labelledby={r.id}>
+      <div className="container xp-grid">
+        <div className="xp-side">
+          <p className="xp-years" aria-hidden="true">{years(r)}</p>
+          <p className="xp-company">{r.company}</p>
+          <p className="xp-period">{r.period} ({duration(r.months)})</p>
         </div>
-      )}
-    </li>
+        <div className="xp-body">
+          <h2 id={r.id} tabIndex={-1} className="xp-title">{r.role}</h2>
+          {r.summary && <p className="xp-lede">{r.summary}</p>}
+          {r.impact?.length > 0 && (
+            <dl className="xp-outcomes" aria-label="Results">
+              {r.impact.map((m) => (
+                <div key={m.value + m.label}><dt>{m.label}</dt><dd><CountUp value={m.value} /></dd></div>
+              ))}
+            </dl>
+          )}
+          <ul className="xp-points">{r.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+        </div>
+      </div>
+    </section>
   );
 }
 
 export default function ExperiencePage() {
   usePageTitle(experience.title);
-  const earlier = roles.filter((r) => r !== latest);
   return (
     <>
       <header className="xp-hero container">
-        <h1>{experience.title}</h1>
+        <h1 aria-label={experience.title}><Letters text={experience.title} /></h1>
         <p className="xp-intro">{fill(experience.intro)}</p>
+        <CareerLine />
       </header>
-
-      <section className="surface-ivory section-ivory band xp-band" aria-labelledby="xp-now">
-        <div className="container">
-          <SectionTitle id="xp-now" heading="Current *role*" />
-          <ol className="xp-list">
-            <Role r={latest} />
-          </ol>
-        </div>
-      </section>
-
-      {earlier.length > 0 && (
-        <section className="band xp-band" aria-labelledby="xp-before">
-          <div className="container">
-            <SectionTitle id="xp-before" heading="Earlier *roles*" />
-            <ol className="xp-list">
-              {earlier.map((r) => <Role key={r.id} r={r} />)}
-            </ol>
-          </div>
-        </section>
-      )}
+      {[latest, ...roles.filter((r) => r !== latest)].map((r) => <Role key={r.id} r={r} />)}
     </>
   );
 }

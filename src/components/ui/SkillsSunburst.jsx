@@ -1,17 +1,12 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import "./SkillsSunburst.css";
 
 const SIZE = 520;
 const C = SIZE / 2;
 const R = { core: 66, g0: 72, g1: 146, i0: 150, i1: 252 };
-// Muted charcoal -> warm grey, one tone per group. Never rainbow.
-const TONES = ["#262a2b", "#2e3132", "#363736", "#3f3d3a", "#47433f", "#504a45"];
-const SHORT = {
-  "Machine learning": "ML",
-  "Data engineering & cloud": "Data & cloud",
-  "Analytics & visualisation": "Analytics",
-};
-const shortName = (g) => g.short || SHORT[g.group] || g.group;
+// One tone per group from the site's own palette: [fill, text].
+const TONES = [["#ef9148", "#14100b"], ["#f1ebe2", "#14100b"], ["#8f4d1e", "#fff6ea"], ["#c9b8a3", "#14100b"], ["#3b4748", "#f1ebe2"], ["#ffc48f", "#14100b"]];
+const shortName = (g) => g.short || g.group;
 
 const polar = (r, a) => [C + r * Math.sin(a), C - r * Math.cos(a)];
 function arcPath(r0, r1, a0, a1) {
@@ -29,16 +24,13 @@ function labelPath(r, a0, a1) {
   return `M${x0} ${y0}A${r} ${r} 0 0 ${flip ? 0 : 1} ${x1} ${y1}`;
 }
 
+// Starts from the prerendered layout (false) and then follows the screen, so hydration always matches.
 function useMedia(q) {
-  const get = () => typeof window !== "undefined" && window.matchMedia(q).matches;
-  const [m, setM] = useState(get);
-  useEffect(() => {
-    const mq = window.matchMedia(q);
-    const on = () => setM(mq.matches);
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, [q]);
-  return m;
+  return useSyncExternalStore(
+    (on) => { const mq = window.matchMedia(q); mq.addEventListener("change", on); return () => mq.removeEventListener("change", on); },
+    () => window.matchMedia(q).matches,
+    () => false,
+  );
 }
 
 function PhoneList({ groups }) {
@@ -77,7 +69,9 @@ export default function SkillsSunburst({ skills }) {
   const phone = useMedia("(max-width: 719px)");
   const reduced = useMedia("(prefers-reduced-motion: reduce)");
   const [hover, setHover] = useState(null); // { kind: "item"|"group", i }
+  // The panel always shows one tool; it opens on Microsoft Fabric.
   const [pinned, setPinned] = useState(null);
+  const first = Math.max(0, skills.groups.flatMap((g) => g.items).findIndex((s) => s.name === "Microsoft Fabric"));
   const [focusIdx, setFocusIdx] = useState(0);
   const [shown, setShown] = useState(false);
   const svgRef = useRef(null);
@@ -113,9 +107,9 @@ export default function SkillsSunburst({ skills }) {
     </div>
   );
 
-  const active = hover || pinned;
+  const active = hover || pinned || { kind: "item", i: first };
   const activeItem = active?.kind === "item" ? items[active.i] : null;
-  const activeGroup = active ? groups[active.kind === "item" ? items[active.i].gi : active.i] : null;
+  const activeGroup = groups[active.kind === "item" ? items[active.i].gi : active.i];
 
   const move = (i) => {
     const n = (i + items.length) % items.length;
@@ -146,8 +140,8 @@ export default function SkillsSunburst({ skills }) {
             return (
               <g key={g.group} className="sk-garc" data-on={on || undefined} style={{ "--d": `${g.gi * 60}ms` }}
                 onPointerEnter={() => setHover({ kind: "group", i: g.gi })}>
-                <path d={arcPath(R.g0, R.g1, g.a0, g.a1)} fill={g.tone} />
-                <text className="sk-glabel" dy="0.35em">
+                <path d={arcPath(R.g0, R.g1, g.a0, g.a1)} fill={g.tone[0]} />
+                <text className="sk-glabel" fill={g.tone[1]} dy="0.35em">
                   <textPath href={`#${panelId}-g${g.gi}`} startOffset="50%" textAnchor="middle">{shortName(g)}</textPath>
                 </text>
               </g>
@@ -161,23 +155,20 @@ export default function SkillsSunburst({ skills }) {
             const deg = (mid * 180) / Math.PI;
             const flip = deg > 180;
             const [lx, ly] = polar((R.i0 + R.i1) / 2, mid);
-            const fits = it.s.name.length <= 16;
             return (
               <g key={it.key} ref={(el) => { sliceRefs.current[it.idx] = el; }} className="sk-slice"
                 data-on={on || undefined} data-pinned={isPinned || undefined}
                 role="button" tabIndex={focusIdx === it.idx ? 0 : -1} aria-pressed={isPinned}
                 aria-label={`${it.s.name}, ${g.group}: ${it.s.use}`} aria-describedby={panelId}
-                style={{ "--d": `${120 + (it.idx / items.length) * 480}ms` }}
+                style={{ "--d": `${120 + Math.round((it.idx / items.length) * 480)}ms`, "--px": `${(Math.sin(mid) * 13).toFixed(1)}px`, "--py": `${(-Math.cos(mid) * 13).toFixed(1)}px` }}
                 onPointerEnter={() => setHover({ kind: "item", i: it.idx })}
                 onFocus={() => { setFocusIdx(it.idx); setHover({ kind: "item", i: it.idx }); }}
                 onBlur={() => setHover(null)}
                 onClick={() => { setFocusIdx(it.idx); setPinned((p) => (p?.kind === "item" && p.i === it.idx ? null : { kind: "item", i: it.idx })); }}
                 onKeyDown={(e) => onKey(e, it.idx)}>
-                <path d={arcPath(R.i0, R.i1, it.a0, it.a1)} fill={g.tone} className="sk-sfill" />
-                {fits && (
-                  <text className="sk-slabel" x={lx} y={ly} dy="0.35em" textAnchor="middle"
+                <path d={arcPath(R.i0, R.i1, it.a0, it.a1)} fill={g.tone[0]} className="sk-sfill" />
+                <text className="sk-slabel" data-long={it.s.name.length > 16 || undefined} fill={g.tone[1]} x={lx} y={ly} dy="0.35em" textAnchor="middle"
                     transform={`rotate(${flip ? deg + 90 : deg - 90} ${lx} ${ly})`}>{it.s.name}</text>
-                )}
               </g>
             );
           })}
@@ -187,31 +178,22 @@ export default function SkillsSunburst({ skills }) {
           </g>
         </svg>
 
-        <aside id={panelId} className="sk-panel" aria-live="polite">
-          {activeItem ? (
-            <>
-              <h3 className="sk-pname">{activeItem.s.name}</h3>
-              <p className="sk-pgroupname">{activeGroup.group}</p>
-              <p className="sk-puse">{activeItem.s.use}</p>
-              {pinned && <p className="sk-hint">Pinned. Press Escape or select it again to clear.</p>}
-            </>
-          ) : activeGroup ? (
-            <>
-              <h3 className="sk-pname">{activeGroup.group}</h3>
-              <p className="sk-pdesc">{activeGroup.descriptor}</p>
-              <ul className="sk-chips">{activeGroup.items.map((it) => <li key={it.key}>{it.s.name}</li>)}</ul>
-            </>
-          ) : (
-            <>
-              <p className="sk-hint">Tools and methods in one view. Hover or select a slice to see what it is for.</p>
-              <ul className="sk-legend">
-                {groups.map((g) => (
-                  <li key={g.group}><span className="sk-swatch" style={{ background: g.tone }} aria-hidden="true" />
-                    {g.group} <span className="sk-n">{g.items.length}</span></li>
-                ))}
-              </ul>
-            </>
-          )}
+        <aside className="sk-panel">
+          <div id={panelId} className="sk-now" aria-live="polite">
+            <p className="sk-pgroupname">{activeGroup.group}</p>
+            <h3 className="sk-pname">{activeItem ? activeItem.s.name : shortName(activeGroup)}</h3>
+            <p className="sk-puse">{activeItem ? activeItem.s.use : activeGroup.descriptor}</p>
+          </div>
+          <ul className="sk-legend">
+            {groups.map((g) => (
+              <li key={g.group}>
+                <button type="button" data-on={activeGroup.gi === g.gi || undefined} onPointerEnter={() => setHover({ kind: "group", i: g.gi })} onPointerLeave={() => setHover(null)}
+                  onClick={() => setPinned({ kind: "group", i: g.gi })}>
+                  <span className="sk-swatch" style={{ background: g.tone[0] }} aria-hidden="true" />{g.group}
+                </button>
+              </li>
+            ))}
+          </ul>
         </aside>
       </div>
 

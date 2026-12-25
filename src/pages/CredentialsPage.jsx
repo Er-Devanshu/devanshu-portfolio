@@ -1,4 +1,5 @@
 import { credentials } from "../lib/content";
+import Letters from "../components/ui/Letters";
 import usePageTitle from "../hooks/usePageTitle";
 import SectionTitle from "../components/ui/SectionTitle";
 import "./CredentialsPage.css";
@@ -32,7 +33,7 @@ export default function CredentialsPage() {
     <>
       <header className="cr-hero container">
         <div className="cr-hero-copy">
-          <h1>{credentials.title}</h1>
+          <h1 aria-label={credentials.title}><Letters text={credentials.title} /></h1>
           {credentials.intro && <p className="cr-intro">{credentials.intro}</p>}
         </div>
         {certs.length > 0 && (

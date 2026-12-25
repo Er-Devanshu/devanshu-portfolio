@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect, useRef } from "react";
-import { Routes, Route, matchPath, useLocation } from "react-router-dom";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { Routes, Route, matchPath, useLocation, useNavigationType } from "react-router-dom";
 import SiteLayout from "./layouts/SiteLayout";
 import ErrorBoundary from "./components/layout/ErrorBoundary";
 import HomePage from "./pages/HomePage";
@@ -33,7 +33,9 @@ const NotFoundPage = lazyPage(pageFile(NOT_FOUND_FILE));
 const PAGES = REGISTERED_PAGES.map(({ path, file }) => ({ path, Page: file === "HomePage" ? HomePage : lazyPage(pageFile(file)) }));
 
 function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
+  const goingBack = useNavigationType() === "POP";
+  const places = useRef(new Map()); // how far down each visited page was, for Back and Forward
   const shown = useRef(pathname);
   const part = useRef(hash);
   useEffect(() => { part.current = hash; }, [hash]);
@@ -41,7 +43,8 @@ function ScrollToTop() {
     // First page: leave the scroll position alone, the visitor may already be reading the prerendered HTML.
     if (shown.current === pathname) return undefined;
     shown.current = pathname;
-    window.scrollTo(0, 0);
+    const place = goingBack ? places.current.get(key) : undefined;
+    window.scrollTo(0, place ?? 0);
     // On in-app navigation: tell screen readers which page opened and move focus to its heading.
     // Pages load lazily, so wait briefly for the new <h1>.
     let tries = 0;
@@ -56,13 +59,29 @@ function ScrollToTop() {
       if (announcer) announcer.textContent = document.title;
       if (h1) {
         if (!h1.hasAttribute("tabindex")) h1.setAttribute("tabindex", "-1");
-        if (target) h1.scrollIntoView({ block: "center" });
+        if (place !== undefined) window.scrollTo(0, place);
+        else if (target) h1.scrollIntoView({ block: "center" });
         h1.focus({ preventScroll: true });
       }
     }, 50);
     return () => clearInterval(timer);
-  }, [pathname]);
+  }, [pathname]); // eslint-disable-line react-hooks/exhaustive-deps -- key and goingBack belong to this pathname
+  useEffect(() => {
+    const visited = places.current;
+    const note = () => visited.set(key, window.scrollY);
+    window.addEventListener("scroll", note, { passive: true });
+    return () => window.removeEventListener("scroll", note);
+  }, [key]);
   return null;
+}
+
+// The panel that lifts away when another page opens (motion.css). Not on the first page of a visit.
+function Curtain() {
+  const { pathname } = useLocation();
+  const [first] = useState(pathname);
+  const [moved, setMoved] = useState(false);
+  if (!moved && pathname !== first) setMoved(true);
+  return moved ? <div key={pathname} className="curtain" aria-hidden="true" /> : null;
 }
 
 // Prerendered pages show their scroll-reveal content straight away (html.prerendered, see scripts/prerender.mjs),
@@ -101,6 +120,8 @@ export default function App() {
     <>
       <ScrollToTop />
       <PreloadLinks />
+      <Curtain />
+      <div className="read-bar" aria-hidden="true" />
       <SiteLayout>
         <ErrorBoundary pathname={pathname}>
         <Suspense fallback={<div role="status" style={{ minHeight: "70vh" }}><span className="visually-hidden">Loading page…</span></div>}>

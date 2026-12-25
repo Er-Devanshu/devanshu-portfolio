@@ -3,7 +3,8 @@
   "firstName": "Er. Devanshu",
   "lastName": "Tayal",
   "role": "auto:role",
-  "tagline": "I build Microsoft Fabric platforms, dashboards and AI agents for business teams, and lead the team that ships them.",
+  "tagline": "I lead a team of 10+ building Microsoft Fabric platforms, dashboards and AI agents. Results so far include 600+ hours of manual work saved a month and $200K saved a year.",
+  "statement": "I understand the problem properly, build only what solves it, and keep the engineering simple.",
   "photo": "/images/portrait-home.webp",
   "photoAlt": "Devanshu Tayal smiling, arms crossed",
   "careerStart": "2018-02-09",
@@ -69,56 +70,96 @@
   ],
   "contact": {
     "title": "Let's talk",
-    "text": "Tell me what you're working on, what data and tools you have, and what needs to change.",
+    "text": "Tell me what needs to change, and what data and tools you have today.",
     "note": "Open to full-time, part-time, freelance and consulting work. Based in Ahmedabad, India (IST). Remote, hybrid or on-site, and open to relocating for the right role.",
     "help": {
       "label": "How I can help",
-      "heading": "Data & AI work I *take on*",
+      "heading": "What I build *and teach*",
       "items": [
         {
-          "title": "Microsoft Fabric platforms and data engineering",
-          "text": "Platforms that bring separate data environments together, with self-recovering pipelines and near real-time alerting. Certified in DP-600 and DP-700.",
-          "icon": "layers"
+          "title": "Data platforms on Microsoft Fabric",
+          "text": "I move data out of separate systems and into one Fabric platform. When a pipeline fails it recovers on its own, and alerts arrive in near real time.",
+          "icon": "layers",
+          "tools": [
+            "Microsoft Fabric",
+            "Data engineering",
+            "DP-600 certified",
+            "DP-700 certified"
+          ],
+          "word": "Data platforms",
+          "problem": "Our data sits in too many systems",
+          "answer": "I'd bring it into one platform.",
+          "proof": "One client had data in two separate environments, and every report meant stitching them together by hand. I moved both onto Microsoft Fabric, which saves 600+ hours of manual work a month."
         },
         {
-          "title": "Power BI and Tableau reporting",
-          "text": "Finance and performance dashboards, the automated reporting behind them, row-, column- and object-level security, and tuning so they load faster.",
-          "icon": "chart"
+          "title": "Power BI and Tableau dashboards",
+          "text": "Finance and performance dashboards: EBITDA, AR ageing, business performance. I automate the reporting behind them and tune them to load faster, and people see only the data they're allowed to see.",
+          "icon": "chart",
+          "tools": [
+            "Power BI",
+            "Tableau",
+            "Row-, column- and object-level security"
+          ],
+          "word": "Dashboards",
+          "problem": "Our reports take too long",
+          "answer": "Let's stop building them by hand.",
+          "proof": "Finance and operations teams I worked with put together their EBITDA, AR ageing and performance reports manually. Automating them cut that effort by 50%."
         },
         {
           "title": "Machine learning and forecasting",
-          "text": "Forecasting, anomaly and fraud detection models in Python, PyTorch, TensorFlow and Greykite, built into decision-support pipelines.",
-          "icon": "workflow"
+          "text": "I build models for forecasting, anomaly detection and fraud, and put them into the pipelines your team uses to make decisions.",
+          "icon": "workflow",
+          "tools": [
+            "Python",
+            "PyTorch",
+            "TensorFlow",
+            "Greykite"
+          ],
+          "word": "Forecasting",
+          "problem": "We find out about problems too late",
+          "answer": "A model can flag them sooner.",
+          "proof": "As a fraud analyst I saw fraud caught only after the money was lost. The detection models I built in Python and Spark with the client's team brought the fraud rate down by 23%."
         },
         {
-          "title": "GenAI apps for business teams",
-          "text": "LLM, RAG and automation apps for business teams, and Fabric Data Agents that answer questions about your data in plain language.",
-          "icon": "rocket"
+          "title": "GenAI apps and data agents",
+          "text": "LLM and RAG apps that take repeated work off business teams, and data agents that answer questions about your data in plain language.",
+          "icon": "rocket",
+          "tools": [
+            "LLMs",
+            "RAG",
+            "Automation",
+            "Fabric Data Agents"
+          ],
+          "word": "GenAI apps",
+          "problem": "We want to use GenAI but don't know where",
+          "answer": "Start with a task your team repeats.",
+          "proof": "That's where the LLM, RAG and automation apps I've built for business teams come in. For one client I also set up a Fabric Data Agent, so people can ask about their data in plain language."
         },
         {
           "title": "Talks, workshops and teaching",
-          "text": "Hands-on sessions on data visualisation, machine learning and NLP. I teach these at BITS Pilani and run data and AI user groups for Tableau, Databricks, AWS, IBM and Microsoft Fabric users.",
-          "icon": "mic"
+          "text": "I'm Guest Faculty at BITS Pilani for data visualisation, machine learning and NLP. I also run hands-on workshops for Tableau, AWS, Microsoft Fabric, Databricks and IBM user groups.",
+          "icon": "mic",
+          "tools": [
+            "Talks",
+            "Workshops",
+            "Teaching"
+          ],
+          "word": "Teaching",
+          "problem": "We need a speaker or a trainer",
+          "answer": "Tell me the topic and who's coming.",
+          "proof": "I've organised 50+ sessions, workshops and meetups for 1,000+ professionals and students."
         }
       ]
     },
-    "steps": {
-      "label": "How we start",
-      "heading": "From first message to *a clear scope*",
-      "items": [
-        {
-          "title": "Send a short note",
-          "text": "By email or LinkedIn: what you're working on, the data and tools you have, and the kind of work (full-time, part-time, freelance or consulting)."
-        },
-        {
-          "title": "First call",
-          "text": "We go through the problem together and check whether I'm the right person for it."
-        },
-        {
-          "title": "Agree the scope",
-          "text": "We write down what gets built, in what order, and how we'll work together, before anything starts."
-        }
-      ]
+    "chat": {
+      "heading": "What's going on with your *data?*",
+      "greeting": "Hi, I'm Devanshu. Which of these sounds familiar?",
+      "more": "Anything else? You can pick more than one.",
+      "all": "That's everything on my list. Send me the note and we'll talk.",
+      "note": "Pick a problem and I'll start the note for you.",
+      "action": "Send it to me",
+      "subject": "Let's talk",
+      "next": "After your note, we talk it through on a first call. Work starts once we've written down what gets built and in what order."
     }
   },
   "aboutPhoto": "/images/portrait-about.webp",
