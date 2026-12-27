@@ -1,0 +1,36 @@
+.help { padding-block: clamp(64px, 7.5vw, 116px); background: #fdfbf7; color: var(--ivory-text); }
+.help .section-title h2 { font-size: clamp(2.9rem, 6vw, 5.4rem); line-height: 0.98; letter-spacing: -0.03em; }
+
+/* Cards stretch to fill their row (3 + 2 on wide screens), so any number of them leaves no gap. */
+.help-cards { display: flex; flex-wrap: wrap; gap: clamp(12px, 1.4vw, 20px); margin-top: clamp(32px, 4vw, 60px); }
+.help-card {
+  --icon: 210px; position: relative; isolation: isolate; overflow: clip; flex: 1 1 100%; min-width: 0;
+  padding: clamp(26px, 2.5vw, 38px) clamp(24px, 2.5vw, 38px) calc(var(--icon) * 0.85); border-radius: var(--card-radius); background: #f3e8db;
+}
+.help-card h3 { margin: 0; max-width: 15ch; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.1rem, 2.75vw, 2.7rem); line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+.help-card p { margin: 16px 0 0; max-width: 44ch; color: #4a4843; font-size: 1.08rem; line-height: 1.55; text-wrap: pretty; transition: color 300ms; }
+.help-card svg { position: absolute; right: calc(var(--icon) * -0.15); bottom: calc(var(--icon) * -0.2); width: var(--icon); height: var(--icon); color: var(--color-orange); transition: color 300ms, transform 700ms cubic-bezier(0.16, 1, 0.3, 1); }
+/* On hover, orange spreads over the card from the icon's corner. */
+.help-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-orange); clip-path: circle(0 at 100% 100%); transition: clip-path 650ms cubic-bezier(0.3, 0.7, 0.2, 1); }
+
+@media (min-width: 640px) { .help-card { flex-basis: 40%; } }
+/* A last card alone on its row has room for the icon beside the text. */
+@media (min-width: 640px) and (max-width: 959px) { .help-card:last-child:nth-child(odd) { padding-bottom: 44px; } }
+@media (min-width: 960px) { .help-card { --icon: clamp(220px, 20vw, 290px); flex-basis: 30%; } }
+
+@media (hover: hover) {
+  .help-card:hover::before { clip-path: circle(150% at 100% 100%); }
+  .help-card:hover p { color: #2a1c10; }
+  .help-card:hover svg { color: #14100b; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .help-card:hover svg { transform: translate(-9%, -9%) rotate(-5deg); }
+}
+@media (prefers-reduced-motion: reduce) { .help-card::before, .help-card p, .help-card svg { transition: none; } }
+
+/* Entrance: the same rise as the site's other cards (keyframes in styles/motion.css). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+    .help-card { animation: rise-far linear both; animation-timeline: view(); animation-range: entry 0px entry 220px; }
+  }
+}

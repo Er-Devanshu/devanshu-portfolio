@@ -18,7 +18,7 @@ For the developer-level reference of every field, see [src/content/README.md](sr
 
 | File | What it controls |
 |---|---|
-| `site.json` | Your name, job title, tagline, photos, email (used by the Email buttons and printed in the CV; the website shows it only if a visitor's browser refuses to copy it), location, career start date, the Home stats (three show: years, team size, certifications), the CV file, each portrait (it also needs a 960 px copy named `…-960.webp`), the Contact text (also shown in the closing block on Home), social links, and Google titles/descriptions for every page |
+| `site.json` | Your name, job title, tagline, `statement` (the large sentence on Home), photos, email (used by the Email buttons and printed in the CV; the website shows it only if a visitor's browser refuses to copy it), location, career start date, the Home stats (three show: years, team size, certifications), the CV file, each portrait (it also needs a 960 px copy named `…-960.webp`), the Contact text (also shown in the closing block on Home), social links, and Google titles/descriptions for every page |
 | `seo.json` | Facts only search engines and AI tools see: the site address, share image, region (Gujarat), country, area served, and the time zone used for the build date. The "Open to …" availability and the services come from `site.json` → `contact` (`note`, `help`) |
 | `about.json` | About page: heading, intro, bio paragraphs, the skills chart (each skill has a short "what it's for" line) and your professional (soft) skills. Both also appear in the CV |
 | `experience.json` | Experience page: every job, its dates, summary, results (the counting numbers) and bullet points |
@@ -145,7 +145,7 @@ In `projects.json` → `items`:
 `{years}` and `{communities}` work in `text`. In `heading` (here and in `softSkills`), the words between two `*` are shown in
 orange italics: `"A journey of *growth & impact*"`.
 
-The signature next to your About photo is a drawing, not text. If your name ever changes, ask a developer to redraw it.
+The About and Contact photos are cut out: replace them only with a picture that has a transparent background.
 
 ### Add a testimonial
 

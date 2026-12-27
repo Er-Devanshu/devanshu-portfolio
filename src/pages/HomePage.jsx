@@ -25,11 +25,12 @@ export default function HomePage() {
         <SignalField />
         <div className="container home-hero-grid">
           <div className="home-hero-copy">
-            <h1 id="home-title" className="home-name">
-              <span className="home-first">{site.firstName}</span>{" "}
-              <span className="home-last">{site.lastName}</span>
-            </h1>
+            <h1 id="home-title" className="home-name">{site.firstName} <em>{site.lastName}</em></h1>
             <p className="home-role">{siteRole}{currentCompany && <span className="home-company"> at {currentCompany}</span>}</p>
+            {/* The sentence lights up word by word when the page opens (motion.css). */}
+            <p className="home-statement">
+              {site.statement.split(" ").map((word, i) => <span key={i} style={{ "--i": i }}>{word}{" "}</span>)}
+            </p>
             <p className="home-tagline">{site.tagline}</p>
             <div className="btn-row">
               <Button to="/contact" icon="arrow">Work with me</Button>

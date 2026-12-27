@@ -22,6 +22,7 @@ Imported once through `global.css` (from `main.jsx`). Page and component styles 
 | `--font-display` | Instrument Serif | Headings, big numbers |
 | `--font-body` | Inter | Body text |
 | `--font-mono` | IBM Plex Mono | Small technical labels |
+| `motion.css` | All page motion: title letters, scroll effects, the page curtain and the reading bar. Off with reduced motion |
 
 Project categories add their own warm tints on the Projects page (orange, amber, terracotta, sand, peach), set in
 `ProjectsPage.jsx`.

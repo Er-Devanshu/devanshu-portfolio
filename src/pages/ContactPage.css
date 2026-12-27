@@ -1,79 +1,68 @@
-.contact-page {
-  position: relative; overflow: hidden; isolation: isolate;
-  display: flex; flex-direction: column; justify-content: center; flex: 1;
-  gap: clamp(36px, 5vw, 64px);
-  background:
-    radial-gradient(ellipse 50% 60% at 85% 20%, rgba(239,145,72,.14), transparent 70%),
-    linear-gradient(180deg, #121718, #0d1011);
-  padding-block: clamp(48px, 7vw, 96px);
+/* A calm, flat sand ground that the cut-out portrait stands on. */
+.contact-hero { --dx: 0; --dy: 0; --ink: #14100b; position: relative; isolation: isolate; overflow: clip; background: #e7d9ce; color: var(--ink); }
+
+.contact-stage { display: grid; justify-items: center; }
+.contact-hero h1 { z-index: -1; width: 100%; display: flex; justify-content: space-between; margin: 0; padding-top: 20px; font-size: 27.5vw; line-height: 0.86; letter-spacing: -0.045em; color: var(--ink); translate: calc(var(--dx) * 12px) calc(var(--dy) * 8px); }
+.contact-figure { position: relative; margin: -9vw 0 0; width: min(100%, 440px); translate: calc(var(--dx) * -26px) 0; }
+/* Soft contact shadow: under the portrait on phones, low behind the sleeves on wide screens. */
+.contact-figure::before { content: ""; position: absolute; z-index: -1; inset: auto -4% -20px; height: 40px; background: radial-gradient(closest-side, rgba(96, 58, 30, 0.5), transparent); }
+.contact-figure img { display: block; width: 100%; height: auto; }
+.contact-copy, .contact-actions { width: 100%; }
+.contact-copy { padding-top: 28px; }
+.contact-lead { margin: 0; max-width: 26ch; font-family: var(--font-display); font-size: clamp(1.6rem, 1.9vw, 2rem); line-height: 1.14; text-wrap: pretty; }
+.contact-note { margin: 14px 0 0; max-width: 46ch; color: #45403a; font-size: 0.95rem; line-height: 1.55; }
+.contact-actions { display: grid; gap: 12px; padding-block: 24px 40px; }
+/* Row 1: email and LinkedIn. Row 2: the other profiles. Row 3: the CV. */
+.contact-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 10px; }
+
+.contact-way {
+  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 68px; padding: 12px 14px; border-radius: 999px;
+  font-size: 1.12rem; font-weight: 600; line-height: 1.2; transition: background-color 180ms, color 180ms, transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.contact-page .signal-field { z-index: 0; opacity: .9; }
-.contact-page .contact-grid { position: relative; z-index: 1; }
+.contact-way svg { flex: none; }
+.contact-way--email { background: var(--ink); color: #fff; }
+.contact-way--email svg { color: var(--color-orange); }
+.contact-way--email:hover { background: var(--color-orange); color: var(--ink); }
+.contact-way--email:hover svg { color: inherit; }
+.contact-way--linkedin { background: #fff; color: var(--ink); }
+.contact-way--linkedin:hover { background: #0a66c2; color: #fff; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .contact-way:hover { transform: scale(1.04); } }
 
-.contact-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+.contact-way--cv { min-height: 58px; border: 1.5px solid var(--ink); color: var(--ink); }
+.contact-way--cv:hover { background: var(--ink); color: #fff; }
 
-/* Capability strip under the intro */
-.contact-caps { list-style: none; margin: 22px 0 30px; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
-.contact-caps li { display: inline-flex; align-items: center; gap: 9px; color: #cfc9bf; font-size: .95rem; font-weight: 500; }
-.contact-caps li + li { padding-left: 20px; border-left: 1px solid rgba(241, 235, 226, .16); }
-.contact-caps svg { color: var(--color-orange); flex: none; }
-@media (max-width: 520px) { .contact-caps li + li { padding-left: 0; border-left: 0; } }
+.contact-socials { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; padding-inline: 6px; }
+.contact-social { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #35312b; font-size: 0.95rem; transition: color 180ms; }
+/* On hover or focus each profile gets a pill in its brand's original colours: GitHub and Medium are black and white,
+   Tableau's symbol keeps its own colours on white. */
+.contact-social { position: relative; isolation: isolate; }
+.contact-social::before { content: ""; position: absolute; z-index: -1; inset: 4px -8px; border-radius: 999px; background: var(--brand); opacity: 0; transition: opacity 180ms; }
+.contact-social:hover::before, .contact-social:focus-visible::before { opacity: 1; }
+.contact-social:hover, .contact-social:focus-visible { color: #fff; }
+.contact-social--github { --brand: #181717; }
+.contact-social--medium { --brand: #000; }
+.contact-social--tableau { --brand: #fff; }
+.contact-social--tableau svg { width: 22px; height: 22px; }
+.contact-social--tableau:hover, .contact-social--tableau:focus-visible { color: #1f447e; }
+.contact-hero a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-.contact-status {
-  display: inline-flex; align-items: center; gap: 9px; margin: 0 0 20px; padding: 7px 15px 7px 13px;
-  border: 1px solid rgba(90, 210, 150, .34); border-radius: var(--radius-pill);
-  background: rgba(60, 200, 130, .08); color: #8fe3b4;
-  font-size: .82rem; font-weight: 600; letter-spacing: .02em; text-transform: uppercase;
+/* Wide: the portrait stands in the middle, the text is under "Let's" and the buttons under "talk". */
+@media (min-width: 860px) {
+  .contact-stage { grid-template-columns: minmax(0, 1fr) min(44vw, 76svh) minmax(0, 1fr); grid-template-rows: auto 1fr; min-height: max(560px, min(calc(100svh - var(--header-height)), 980px)); }
+  .contact-hero h1 { grid-area: 1 / 1 / 2 / -1; font-size: min(26vw, 58svh, 27rem); padding-top: 12px; }
+  .contact-figure { grid-area: 1 / 2 / -1 / 3; align-self: end; margin: 0; width: 100%; }
+  .contact-figure::before { inset: 56% -5% 0; height: auto; background: radial-gradient(ellipse 50% 90% at 50% 100%, rgba(120, 74, 40, 0.3) 60%, transparent); }
+  .contact-copy { grid-area: 2 / 1; align-self: end; padding-block: 24px clamp(32px, 4vw, 56px); max-width: 330px; justify-self: start; }
+  .contact-actions { grid-area: 2 / 3; align-self: end; justify-self: end; max-width: 330px; padding-block: 24px clamp(32px, 4vw, 56px); }
 }
-.contact-status-dot { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #34d27f; flex: none; }
-.contact-status-dot::after {
-  content: ""; position: absolute; inset: 0; border-radius: 50%; background: #34d27f;
-  animation: contact-ping 2.2s cubic-bezier(0, 0, .2, 1) infinite;
-}
-@keyframes contact-ping { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .contact-status-dot::after { animation: none; } }
-
-.contact-copy h1 { font-family: var(--font-display); font-weight: 400; line-height: .92; letter-spacing: -.025em; color: var(--color-ivory); margin: 0 0 24px; text-wrap: balance; }
-.contact-copy h1 em { color: var(--color-orange); font-style: italic; }
-.contact-lead { font-size: clamp(1.15rem, 1.8vw, 1.45rem); line-height: 1.5; color: #cfc9bf; max-width: 32ch; margin: 0 0 14px; text-wrap: balance; }
-.contact-note { margin: 0 0 36px; max-width: 46ch; color: var(--text-muted); font-size: 0.95rem; line-height: 1.55; }
-
-.contact-socials { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 22px; }
-.contact-social { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #cfc9bf; text-decoration: none; font-size: .95rem; transition: color var(--transition-fast); }
-.contact-social:hover { color: var(--color-orange-light); }
-/* Each profile lights up in its own brand colour on hover, matching the footer. */
-.contact-social--github:hover, .contact-social--github:focus-visible { color: #ffffff; }
-.contact-social--medium:hover, .contact-social--medium:focus-visible { color: #00ab6c; }
-.contact-social--tableau:hover, .contact-social--tableau:focus-visible { color: #4e79a7; }
-
-/* Portrait with an orange arch + dotted accent behind it */
-.contact-media { position: relative; isolation: isolate; justify-self: end; width: min(100%, 460px); margin: 0; }
-.contact-media.portrait-card img { position: relative; z-index: 2; -webkit-mask-image: none; mask-image: none; filter: drop-shadow(0 34px 40px rgba(0, 0, 0, .45)); }
-.contact-arch {
-  position: absolute; z-index: 0; left: 50%; bottom: 6%; width: 86%; aspect-ratio: 1 / 1.08; transform: translateX(-46%);
-  border-radius: 48% 48% 44% 44% / 56% 56% 44% 44%;
-  background: radial-gradient(ellipse at 50% 38%, rgba(239, 145, 72, .9), rgba(214, 110, 40, .5) 46%, rgba(180, 86, 28, 0) 72%);
-  filter: blur(2px);
-}
-.contact-dots {
-  position: absolute; z-index: 1; top: 8%; right: -4%; width: 92px; height: 108px;
-  background-image: radial-gradient(rgba(241, 235, 226, .34) 1.4px, transparent 1.6px);
-  background-size: 15px 15px;
-}
-@media (max-width: 899px) { .contact-dots { display: none; } .contact-arch { width: 78%; } }
-
-.contact-social:focus-visible, .contact-page .btn:focus-visible { outline: 2px solid var(--color-orange); outline-offset: 3px; }
-
-@media (max-width: 899px) {
-  .contact-grid { grid-template-columns: 1fr; }
-  .contact-media { justify-self: center; width: min(100%, 320px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .contact-social { transition: none; }
-}
-
-/* Phones: the main button takes the row, the other two share the next one, as on Home. */
-@media (max-width: 600px) {
-  .contact-page .btn-row .btn { flex: 1 1 auto; padding-inline: 16px; }
-  .contact-page .btn-row .btn-primary { flex-basis: 100%; }
+/* Small laptops and tablets on their side: the side column is narrow, so the three rows get smaller to stay whole. */
+@media (min-width: 860px) and (max-width: 1239px) {
+  .contact-ways { grid-template-columns: repeat(auto-fit, minmax(97px, 1fr)); gap: 8px; }
+  .contact-way { gap: 7px; min-height: 58px; padding: 10px 8px; font-size: 0.95rem; white-space: nowrap; }
+  .contact-way svg { width: 18px; height: 18px; }
+  .contact-way--cv { min-height: 50px; }
+  .contact-socials { gap: 0 4px; padding-inline: 2px; }
+  .contact-social { gap: 5px; font-size: 0.8rem; }
+  .contact-social svg { width: 14px; height: 14px; }
+  .contact-social--tableau svg { width: 17px; height: 17px; }
 }

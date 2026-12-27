@@ -1,6 +1,8 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { Box, ChartColumn, Database, Flame, Layers, LayoutGrid, LockKeyhole, Settings, ShieldCheck, Sparkles, TrendingUp, Workflow, Zap } from "lucide-react";
 import { caseId } from "../../lib/derive";
+import useScene from "../../hooks/useScene";
 import CaseScene from "./CaseScenes";
 import CountUp from "./CountUp";
 import "./WorkCards.css";
@@ -26,17 +28,34 @@ function Title({ title, accent }) {
   return <>{title.slice(0, at)}<em>{accent}</em>{title.slice(at + accent.length)}</>;
 }
 
-// Selected work on Home. Each card shows the same illustration as its case study on Projects, in its finished
-// "after" state, and opens that case study, where a slider shows what changed.
+// The illustration plays from "before" to "after" when its card scrolls into view.
+function Scene({ name }) {
+  const ref = useRef(null);
+  const [t] = useScene(ref, { duration: 2600, threshold: 0.5 });
+  return <div className="work-scene" ref={ref}><CaseScene name={name} t={t} /></div>;
+}
+
+// The card leans towards the mouse, with a light that follows it (WorkCards.css).
+const lean = (e) => {
+  if (e.pointerType !== "mouse") return;
+  const box = e.currentTarget.getBoundingClientRect();
+  const x = (e.clientX - box.left) / box.width, y = (e.clientY - box.top) / box.height;
+  const set = (k, v) => e.currentTarget.style.setProperty(k, v);
+  set("--rx", `${(0.5 - y) * 7}deg`); set("--ry", `${(x - 0.5) * 9}deg`); set("--mx", `${x * 100}%`); set("--my", `${y * 100}%`);
+};
+const settle = (e) => ["--rx", "--ry"].forEach((k) => e.currentTarget.style.setProperty(k, "0deg"));
+
+// Selected work on Home. Each card opens its case study on Projects, where a slider shows what changed.
 export default function WorkCards({ items }) {
   return (
     <ul className="work-cards">
       {items.map((c, i) => {
         const Mark = SCENE_ICONS[c.scene] || Layers;
         return (
-          <li key={c.title} className={`work-card reveal${i === FEATURED ? " is-featured" : ""}`}>
+          <li key={c.title} className="work-slot reveal">
+            <div className={`work-card${i === FEATURED ? " is-featured" : ""}`} onPointerMove={lean} onPointerLeave={settle}>
             <div className="work-head">
-              {c.scene && <div className="work-scene"><CaseScene name={c.scene} t={1} /></div>}
+              {c.scene && <Scene name={c.scene} />}
               <span className="work-badge" aria-hidden="true"><Mark size={22} strokeWidth={1.7} /></span>
             </div>
             <div className="work-text">
@@ -53,6 +72,7 @@ export default function WorkCards({ items }) {
               {c.result && (
                 <p className="work-result"><span className="work-value"><CountUp value={c.result.value} /></span>{" "}<span className="work-label">{c.result.label}</span></p>
               )}
+            </div>
             </div>
           </li>
         );

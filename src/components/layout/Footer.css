@@ -9,12 +9,12 @@
   color: var(--text-secondary); transition: color var(--transition-fast), background-color var(--transition-fast);
 }
 .footer-social a:hover { color: var(--accent-color); background: var(--surface-primary); }
-/* Each social lights up in its own brand colour on hover/focus. GitHub and Medium are monochrome brands,
-   so they go to their on-dark white; the others use their recognisable brand hue. */
+/* On hover or focus each logo shows its original colours, on white as the brands show them. */
+.footer-soc--tableau { --logo-ink: currentColor; }
+.footer-social a.footer-soc:hover, .footer-social a.footer-soc:focus-visible { --logo-ink: initial; background: #ffffff; }
 .footer-social a.footer-soc--linkedin:hover, .footer-social a.footer-soc--linkedin:focus-visible { color: #0a66c2; }
-.footer-social a.footer-soc--github:hover, .footer-social a.footer-soc--github:focus-visible { color: #ffffff; }
-.footer-social a.footer-soc--medium:hover, .footer-social a.footer-soc--medium:focus-visible { color: #00ab6c; }
-.footer-social a.footer-soc--tableau:hover, .footer-social a.footer-soc--tableau:focus-visible { color: #4e79a7; }
+.footer-social a.footer-soc--github:hover, .footer-social a.footer-soc--github:focus-visible { color: #181717; }
+.footer-social a.footer-soc--medium:hover, .footer-social a.footer-soc--medium:focus-visible { color: #000000; }
 @media (prefers-reduced-motion: reduce) { .footer-social a { transition: none; } }
 @media (max-width: 560px) { .footer-inner { flex-direction: column; text-align: center; } }
 @media (min-width: 561px) {

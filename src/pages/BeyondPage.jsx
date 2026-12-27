@@ -1,4 +1,5 @@
 import { beyond, fill } from "../lib/content";
+import Letters from "../components/ui/Letters";
 import usePageTitle from "../hooks/usePageTitle";
 import useReveal from "../hooks/useReveal";
 import Icon from "../components/ui/Icon";
@@ -77,46 +78,9 @@ export default function BeyondPage() {
   return (
     <div className="beyond-page">
       <header className="page-hero beyond-hero container">
-        <h1>{beyond.title}</h1>
+        <h1 aria-label={beyond.title}><Letters text={beyond.title} /></h1>
         <p className="lead">{fill(beyond.intro)}</p>
       </header>
-
-      {achievements.length > 0 && (
-        <section aria-labelledby="honours-heading" className="surface-ivory section-ivory band beyond-section">
-          <div className="container">
-          <SectionTitle id="honours-heading" heading="Roles & *recognition*" />
-          <ul className="honours">
-            {achievements.map((a) => {
-              const repeat = a.times > 1;
-              return (
-                <li key={a.title} className="honour reveal">
-                  <div className={`honour-emblem${repeat ? " is-repeat" : ""}`}>
-                    {a.logo ? <img src={a.logo} alt="" loading="lazy" /> : emblemFor(a)}
-                    {repeat && (
-                      <span className="honour-times" aria-label={`Selected ${a.times} times`}>
-                        {a.times}<span aria-hidden="true">×</span>
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="honour-title">{a.title}</h3>
-                  <p className="honour-meta">
-                    <span>{a.issuer}</span>
-                    {a.years?.length ? (
-                      <span className="honour-years">
-                        {a.years.map((y) => <span key={y} className="honour-chip">{y}</span>)}
-                      </span>
-                    ) : (
-                      a.period && <span className="honour-year">{a.period}</span>
-                    )}
-                  </p>
-                  {a.text && <p className="honour-text">{a.text}</p>}
-                </li>
-              );
-            })}
-          </ul>
-          </div>
-        </section>
-      )}
 
       {communities.length > 0 && (
         <section aria-labelledby="community-heading" className="band beyond-section container">
@@ -128,7 +92,7 @@ export default function BeyondPage() {
                 <>
                   <span className="community-cover-wrap" aria-hidden="true">
                     {c.cover
-                      ? <img className="community-cover" src={c.cover} alt="" loading="lazy" decoding="async" width="800" height="450" />
+                      ? <img className="community-cover" src={c.cover} alt="" style={{ objectPosition: c.coverPosition }} loading="lazy" decoding="async" width="800" height="400" />
                       : <span className="community-cover-fallback"><Icon name={/speak|talk|contributor/i.test(c.role) ? "mic" : "users"} size={32} /></span>}
                   </span>
                   <span className="community-body">
@@ -142,7 +106,7 @@ export default function BeyondPage() {
                     </span>
                     {c.url && (
                       <span className="community-cta" aria-hidden="true">
-                        {ctaFor(c.url)} <Icon name="arrow" size={16} />
+                        {ctaFor(c.url)}
                       </span>
                     )}
                   </span>
@@ -164,6 +128,26 @@ export default function BeyondPage() {
           </ul>
         </section>
       )}
+      {achievements.length > 0 && (
+        <section aria-labelledby="honours-heading" className="surface-ivory section-ivory band beyond-section">
+          <div className="container">
+            <SectionTitle id="honours-heading" heading="Roles & *recognition*" />
+            <ul className="honours">
+              {achievements.map((a) => (
+                <li key={a.title} className="honour">
+                  <div className="honour-emblem">{a.logo ? <img src={a.logo} alt="" loading="lazy" /> : emblemFor(a)}</div>
+                  <div>
+                    <h3 className="honour-title">{a.title}</h3>
+                    <p className="honour-meta">{a.issuer}, {a.period}</p>
+                  </div>
+                  {a.text && <p className="honour-text">{a.text}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
     </div>
   );
 }

@@ -3,7 +3,8 @@
   "firstName": "Er. Devanshu",
   "lastName": "Tayal",
   "role": "auto:role",
-  "tagline": "I build Microsoft Fabric platforms, dashboards and AI agents for business teams, and lead the team that ships them.",
+  "tagline": "I lead a team of 10+ building Microsoft Fabric platforms, dashboards and AI agents. Results so far include 600+ hours of manual work saved a month and $200K saved a year.",
+  "statement": "I understand the problem properly, build only what solves it, and keep the engineering simple.",
   "photo": "/images/portrait-home.webp",
   "photoAlt": "Devanshu Tayal smiling, arms crossed",
   "careerStart": "2018-02-09",
@@ -35,7 +36,7 @@
       },
       "/credentials": {
         "title": "Certified in Fabric, AWS & Salesforce — Devanshu Tayal",
-        "description": "M.Tech from BITS Pilani, plus Microsoft DP-600, DP-700 and DP-800, Salesforce Agentforce and AWS AI Practitioner certifications."
+        "description": "M.Tech from BITS Pilani, plus certifications: Microsoft DP-600, DP-700 and DP-800, Salesforce Agentforce and Tableau Next, and AWS AI Practitioner."
       },
       "/contact": {
         "title": "Data & AI and Microsoft Fabric Consultant — Devanshu Tayal",
@@ -62,18 +63,17 @@
       "url": "https://medium.com/@Er.Devanshu"
     },
     {
-      "label": "Tableau Public",
+      "label": "Tableau",
       "icon": "tableau",
       "url": "https://public.tableau.com/app/profile/devanshu.tayal/vizzes"
     }
   ],
   "contact": {
     "title": "Let's talk",
-    "text": "Tell me what you're working on, what data and tools you have, and what needs to change.",
+    "text": "Tell me what needs to change, and what data and tools you have today.",
     "note": "Open to full-time, part-time, freelance and consulting work. Based in Ahmedabad, India (IST). Remote, hybrid or on-site, and open to relocating for the right role.",
     "help": {
-      "label": "How I can help",
-      "heading": "Data & AI work I *take on*",
+      "heading": "What I can *help with*",
       "items": [
         {
           "title": "Microsoft Fabric platforms and data engineering",
@@ -87,36 +87,18 @@
         },
         {
           "title": "Machine learning and forecasting",
-          "text": "Forecasting, anomaly and fraud detection models in Python, PyTorch, TensorFlow and Greykite, built into decision-support pipelines.",
+          "text": "Forecasting models in PyTorch, TensorFlow and Greykite, and fraud and anomaly detection in Python and Spark.",
           "icon": "workflow"
         },
         {
           "title": "GenAI apps for business teams",
           "text": "LLM, RAG and automation apps for business teams, and Fabric Data Agents that answer questions about your data in plain language.",
-          "icon": "rocket"
+          "icon": "laptop"
         },
         {
           "title": "Talks, workshops and teaching",
           "text": "Hands-on sessions on data visualisation, machine learning and NLP. I teach these at BITS Pilani and run data and AI user groups for Tableau, Databricks, AWS, IBM and Microsoft Fabric users.",
           "icon": "mic"
-        }
-      ]
-    },
-    "steps": {
-      "label": "How we start",
-      "heading": "From first message to *a clear scope*",
-      "items": [
-        {
-          "title": "Send a short note",
-          "text": "By email or LinkedIn: what you're working on, the data and tools you have, and the kind of work (full-time, part-time, freelance or consulting)."
-        },
-        {
-          "title": "First call",
-          "text": "We go through the problem together and check whether I'm the right person for it."
-        },
-        {
-          "title": "Agree the scope",
-          "text": "We write down what gets built, in what order, and how we'll work together, before anything starts."
         }
       ]
     }

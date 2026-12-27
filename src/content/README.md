@@ -40,6 +40,7 @@ Unknown placeholders (e.g. a typo like `{rol}`) fail the build.
 | `firstName`, `lastName` | The two lines of the big name in the Home hero |
 | `role` | `"auto:role"` = always the current job title from `experience.json` |
 | `tagline` | The text under the role in the Home hero |
+| `statement` | The large sentence in the Home hero; its words light up one by one when the page opens |
 | `email` | Used only by "Email me" (on click) and "Copy email"; not on the page, except on Contact when the browser refuses to copy. Printed in the CV |
 | `location` | "Ahmedabad, India" — structured data, llms.txt and the CV |
 | `careerStart` | `YYYY-MM-DD`; drives `{years}` and the "Years of experience" stat |
@@ -49,6 +50,7 @@ Unknown placeholders (e.g. a typo like `{rol}`) fail the build.
 | `cv` | Path to the CV PDF, e.g. `/cv/Devanshu-Tayal-CV.pdf`; empty string hides the button |
 | `stats[]` | The one-line stats under the Home hero: `value` (a number like `"80+"`, or `"auto:years"` / `"auto:certifications"`), `label`, optional `url`, `icon` (`briefcase`, `users`, `workflow`, `github`, `chart`, `award`, `mic`, `pen`, `linkedin`, `mail`, `download`, `copy`, `check`, `arrow`, `external`, `dot`) |
 | `contact.title`, `contact.text`, `contact.note` | Contact page heading, availability line, location line. Heading and availability line also close every other page; the note is also used in the CV summary |
+| `contact.help` | What I can help with: `heading` (words between asterisks are orange italics) and `items[]`. Each item: `title` (also the service name search engines see), `text` and `icon` |
 | `socials[]` | `label`, `url`, `icon` — footer and Contact; the LinkedIn one becomes the main Contact button |
 | `seo.title`, `seo.description` | Fallback title/description; the description also opens llms.txt |
 | `seo.pages["/route"]` | Per-page `title` (≤60 characters) and `description` (≤160); every page needs its own |
@@ -61,9 +63,9 @@ Unknown placeholders (e.g. a typo like `{rol}`) fail the build.
 | `title`, `intro` | Page heading and the line under it (placeholders allowed) |
 | `bio[]` | Bio paragraphs (placeholders allowed). The sentence "With {years}+ years in …, I've …" also opens the CV summary |
 | `skills.groups[]` | Skills chart: each group has `group`, optional `short` (label on the ring), `descriptor`, `items[]` with `name` and `use` (one line on what the tool is for) |
-| `softSkills.title`, `softSkills.intro`, `softSkills.items[]` | "Professional skills" on About and in the CV: each item has `name`, `icon` (a name from `Icon.jsx`), `use` (one line written as "I …"; the CV drops the "I") and `proof` (a short fact from your work shown in orange on the website; placeholders work) |
+| `softSkills.title`, `softSkills.intro`, `softSkills.items[]` | "Professional skills" on About and in the CV: each item has `name`, `icon` (a name from `Icon.jsx`), `use` (one line written as "I …"; the CV drops the "I") `proof` (a short fact from your work; placeholders work) and optional `figure` (a number set very large above the proof, which makes the panel wide). The wide panels fit when `figure` is on items 1, 4 and 5 |
 
-`journey` (About): `title`, `heading`, `intro` and `items[]` with `title`, `text`, `icon`. Words between two `*` in a `heading` are shown in orange italics.
+`journey` (About): `title`, `heading`, optional `intro` and `items[]` with `year` (the large word on the step), `title`, `text`, `icon`. Words between two `*` in a `heading` are shown in orange italics.
 
 ## `experience.json` — Experience page
 
@@ -98,7 +100,7 @@ descriptions and tagline in `site.json` are typed text: change those by hand.
 |---|---|
 | `title`, `intro` | Page heading and intro |
 | `achievements[]` | "Roles & recognition": `title`, `issuer`, `period` or `years[]` (shown as chips, and used as an award in structured data), `text`, optional `logo` |
-| `communities[]` | Community cards: `name`, `role`, `scope` (Gujarat / India; groups the list in the CV), `url` (Meetup, LinkedIn, Fabric Community…), `cover` (`/images/covers/…-800.webp`), optional `coverPosition`, `text` |
+| `communities[]` | Community cards: `name`, `role`, `scope` (Gujarat / India; groups the list in the CV), `url` (Meetup, LinkedIn, Fabric Community…), `cover` (`/images/covers/…-800.webp`), optional `coverPosition` (every cover is cropped to 2:1; this says which part stays visible, e.g. `44% center`), `text` |
 | `testimonials[]` | Rotating quotes on Home: `name`, `role` (their designation), `quote` (full original text), `highlight` (an exact phrase from the quote, underlined) |
 
 ## `credentials.json` — Credentials page
@@ -107,7 +109,7 @@ descriptions and tagline in `site.json` are typed text: change those by hand.
 |---|---|
 | `title`, `intro` | Page heading and intro |
 | `education[]` | `period`, `institution`, `degree`, optional `note` |
-| `certifications[]` | `name`, `issuer`, `logo` (badge in `/images/badges/`), `areas[]` (rows of the "What the certifications cover" table), `short` + `headline: true` (used in `{certifications}`) |
+| `certifications[]` | `name`, `issuer`, `logo` (badge in `/images/badges/`), `areas[]` (required; the topics it is linked to in "What they cover". Reuse an existing topic name where it fits; a new name adds a topic), `short` + `headline: true` (used in `{certifications}`) |
 
 ## `navigation.json` — menu
 

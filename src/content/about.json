@@ -2,18 +2,17 @@
   "title": "About",
   "intro": "I lead data and AI work at {company}, teach at BITS Pilani and run {communities} tech communities.",
   "bio": [
-    "I'm {role} at {company}. I set the data and AI direction for our clients and build the platforms behind it.",
-    "With {years}+ years in travel, banking, finance and e-commerce, I've shipped BI, data pipelines, machine learning, LLM apps and real-time systems on Microsoft Fabric, Azure and Databricks. I like owning a problem from the first conversation to the version running in production.",
+    "I started in fraud analytics in 2018. Today I lead a team of 10+ at {company}, and beside the job I run {communities} data and AI communities.",
+    "With {years}+ years in travel, banking, finance and e-commerce, I've shipped BI, data pipelines, machine learning, LLM apps and real-time systems on Microsoft Fabric, Azure and Databricks. I like owning a problem from the first conversation to the version running in production, and I keep the engineering simple.",
     "I did my M.Tech at BITS Pilani and now teach Data Visualisation, Machine Learning and NLP there as Guest Faculty. I'm certified in {certifications}.",
-    "I'm a Tableau Ambassador (2025 and 2026), and I run {communities} data and AI communities for Tableau, AWS, Microsoft Fabric, Databricks and IBM users.",
-    "How I work: understand the problem properly, build only what solves it, and keep the engineering simple."
+    "The communities are for Tableau, AWS, Microsoft Fabric, Databricks and IBM users. Tableau named me an Ambassador in 2025 and again in 2026."
   ],
   "skills": {
     "groups": [
       {
         "group": "AI, LLMs & NLP",
         "short": "AI & LLMs",
-        "descriptor": "Language models and agents, wired into business data.",
+        "descriptor": "LLM apps and agents that work with a company's own data.",
         "items": [
           {
             "name": "OpenAI API",
@@ -48,7 +47,7 @@
       {
         "group": "Data science & ML",
         "short": "ML",
-        "descriptor": "Models that predict, forecast and flag what's unusual.",
+        "descriptor": "Forecasting, anomaly detection and fraud models.",
         "items": [
           {
             "name": "Scikit-learn",
@@ -79,7 +78,7 @@
       {
         "group": "Data engineering",
         "short": "Data eng.",
-        "descriptor": "Getting data clean, modelled and moving on time.",
+        "descriptor": "Pipelines, SQL and the data models behind the reports.",
         "items": [
           {
             "name": "Python",
@@ -125,7 +124,7 @@
       {
         "group": "Cloud & data platforms",
         "short": "Cloud",
-        "descriptor": "Where the data lives and the AI runs.",
+        "descriptor": "The platforms I build on and deploy to.",
         "items": [
           {
             "name": "Microsoft Fabric",
@@ -156,7 +155,7 @@
       {
         "group": "Business intelligence",
         "short": "BI",
-        "descriptor": "Dashboards that people make decisions from.",
+        "descriptor": "Finance and performance dashboards.",
         "items": [
           {
             "name": "Power BI",
@@ -176,13 +175,14 @@
   },
   "softSkills": {
     "title": "Professional skills",
-    "intro": "The other half of the job: how I lead people, work with clients and get things shipped.",
+    "intro": "Leading the team, working with clients and getting projects shipped.",
     "items": [
       {
         "name": "Team leadership and mentoring",
         "use": "I set direction, unblock people and help engineers grow.",
-        "proof": "Team of 10+ at {company}",
-        "icon": "users"
+        "proof": "people on the team I lead at {company}",
+        "icon": "users",
+        "figure": "10+"
       },
       {
         "name": "Stakeholder and client management",
@@ -197,22 +197,24 @@
         "icon": "layers"
       },
       {
-        "name": "Project ownership and delivery",
-        "use": "I own client engagements from scoping and architecture to delivery.",
-        "proof": "Client engagements at {company}",
-        "icon": "rocket"
-      },
-      {
         "name": "Process improvement",
         "use": "I find the slow, manual steps in a workflow and fix them.",
-        "proof": "Around 35 processes improved at TTEC",
-        "icon": "gear"
+        "proof": "processes improved at TTEC",
+        "icon": "gear",
+        "figure": "~35"
       },
       {
         "name": "Teaching and communication",
         "use": "I explain technical work clearly to clients, teams and students.",
-        "proof": "Guest Faculty, BITS Pilani",
-        "icon": "graduation"
+        "proof": "sessions, workshops and meetups organised, plus my classes at BITS Pilani",
+        "icon": "graduation",
+        "figure": "50+"
+      },
+      {
+        "name": "Project ownership and delivery",
+        "use": "I own client engagements from scoping and architecture to delivery.",
+        "proof": "Secured finance dashboards, with 50% less manual reporting",
+        "icon": "rocket"
       }
     ],
     "heading": "How I *work with people*"
@@ -220,27 +222,30 @@
   "journey": {
     "title": "Career",
     "heading": "How I *got here*",
-    "intro": "In order: first job, data science degree, the role I hold now, and the teaching and community work beside it.",
     "items": [
       {
-        "title": "First role, 2018",
-        "text": "Fraud analytics at TTEC, while finishing a B.Tech in Mechanical Engineering",
-        "icon": "laptop"
+        "title": "First job",
+        "text": "Fraud analyst at TTEC, while finishing a B.Tech in Mechanical Engineering",
+        "icon": "laptop",
+        "year": "2018"
       },
       {
         "title": "M.Tech, BITS Pilani",
-        "text": "Data Science & Engineering, completed in 2022 while working",
-        "icon": "graduation"
+        "text": "Data Science & Engineering, completed while working",
+        "icon": "graduation",
+        "year": "2022"
       },
       {
-        "title": "Team lead, 2026",
+        "title": "Joined as team lead",
         "text": "{role} at {company}, leading a team of 10+",
-        "icon": "users"
+        "icon": "users",
+        "year": "2026"
       },
       {
-        "title": "Teaching and community",
-        "text": "Guest Faculty at BITS Pilani and leader of {communities} data and AI user groups",
-        "icon": "presentation"
+        "title": "My job and my communities",
+        "text": "Leading the team at {company}, running {communities} data and AI communities and teaching at BITS Pilani",
+        "icon": "presentation",
+        "year": "Now"
       }
     ]
   }

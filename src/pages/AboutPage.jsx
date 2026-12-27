@@ -1,55 +1,43 @@
-import { about, site, fill, portraitSrcSet, PORTRAIT_SIZES } from "../lib/content";
+import { about, site, fill } from "../lib/content";
 import Skills from "../components/ui/SkillsSunburst";
 import SectionTitle from "../components/ui/SectionTitle";
 import SkillCards from "../components/ui/SkillCards";
 import Journey from "../components/ui/Journey";
-import Signature from "../components/ui/Signature";
+import Letters from "../components/ui/Letters";
+import Standing from "../components/ui/Standing";
 import usePageTitle from "../hooks/usePageTitle";
 import "./AboutPage.css";
 
 export default function AboutPage() {
   usePageTitle("About");
+  const [first, ...rest] = about.bio;
 
   return (
     <>
-      <section className="ab-hero container" aria-labelledby="about-title">
-        <div className="ab-hero-text">
-          <h1 id="about-title">{about.title}</h1>
-          <p className="ab-intro">{fill(about.intro)}</p>
+      <section className="stand-hero ab-hero surface-ivory section-ivory" aria-labelledby="about-title">
+        <div className="container">
+          <h1 id="about-title" aria-label={about.title}><Letters text={about.title} /></h1>
+          <div className="stand-copy"><p className="ab-intro">{fill(about.intro)}</p></div>
+          {site.aboutPhoto && <Standing src={site.aboutPhoto} small={site.aboutPhotoSmall} alt={site.aboutPhotoAlt || site.name} />}
         </div>
-        {site.aboutPhoto && (
-          <div className="ab-portrait">
-          <figure className="ab-figure portrait-card">
-            <img src={site.aboutPhoto} srcSet={portraitSrcSet(site.aboutPhoto, site.aboutPhotoSmall)} sizes={PORTRAIT_SIZES} alt={site.aboutPhotoAlt || site.name} width="1199" height="1312" fetchPriority="high" />
-          </figure>
-          <Signature name={site.name.replace(/^Er\.\s*/, "")} />
-          </div>
-        )}
       </section>
 
-      <div className="ab-duo container">
-        <section className="ab-story" aria-labelledby="story-title">
-          <SectionTitle id="story-title" heading="The short *version*" />
-          <div className="ab-column">
-            {about.bio.map((p, i) => (
-              <p key={i} className={i === 0 ? "ab-first" : undefined}>{fill(p)}</p>
-            ))}
-          </div>
-        </section>
-
-        {about.skills?.groups?.length > 0 && (
-          <section className="ab-skills" aria-labelledby="skills-title">
-            <SectionTitle id="skills-title" heading="Tools I *work with*" />
-            <Skills skills={about.skills} />
-          </section>
-        )}
-      </div>
-
-      {about.softSkills?.items?.length > 0 && (
-        <SkillCards data={about.softSkills} />
-      )}
+      <section className="ab-story container" aria-labelledby="story-title">
+        <SectionTitle id="story-title" heading="The short *version*" />
+        <p className="ab-first">{fill(first)}</p>
+        <div className="ab-column">{rest.map((p) => <p key={p}>{fill(p).replace(/DP-/g, "DP\u2011")}</p>)}</div>
+      </section>
 
       {about.journey?.items?.length > 0 && <Journey data={about.journey} />}
+
+      {about.skills?.groups?.length > 0 && (
+        <section className="ab-skills container" aria-labelledby="skills-title">
+          <SectionTitle id="skills-title" heading="Tools I *work with*" />
+          <Skills skills={about.skills} />
+        </section>
+      )}
+
+      {about.softSkills?.items?.length > 0 && <SkillCards data={about.softSkills} />}
     </>
   );
 }

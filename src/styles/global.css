@@ -2,6 +2,7 @@
 @import "./tokens.css";
 @import "./themes.css";
 @import "./typography.css";
+@import "./motion.css";
 
 *,
 *::before,
@@ -203,7 +204,7 @@ body { font-size: 16px; }
 .icon-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent-color); }
 
 /* Scroll reveal: add class "reveal" to an element; useReveal() adds "is-visible". */
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity 500ms var(--ease-standard), transform 500ms var(--ease-standard); }
+.reveal { opacity: 0; transform: translateY(70px) scale(0.97); transition: opacity 800ms var(--ease-standard), transform 1000ms cubic-bezier(0.16, 1, 0.3, 1); }
 .reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
 /* Without JavaScript nothing would add "is-visible", so show everything. */

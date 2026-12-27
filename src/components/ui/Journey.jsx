@@ -4,8 +4,8 @@ import Icon from "./Icon";
 import SectionTitle from "./SectionTitle";
 import "./Journey.css";
 
-// The journey (About): a line with milestones, sideways on wide screens and downwards on phones.
-// It is complete by default. If it starts below the screen, it waits and draws itself once when reached.
+// The journey (About): a staircase of career steps on an orange band.
+// It is complete by default. If it starts below the screen, it waits and rises once when reached.
 export default function Journey({ data }) {
   const ref = useRef(null);
   useEffect(() => {
@@ -29,8 +29,9 @@ export default function Journey({ data }) {
         <ol ref={ref} style={{ "--n": data.items.length }}>
           {data.items.map((m, i) => (
             <li key={m.title} style={{ "--i": i }}>
-              <span className="journey-icon" aria-hidden="true"><Icon name={m.icon} size={30} /></span>
+              <span className="journey-year">{m.year}</span>
               <div>
+                <Icon name={m.icon} size={30} />
                 <h3>{m.title}</h3>
                 <p>{fill(m.text)}</p>
               </div>

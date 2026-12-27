@@ -4,7 +4,11 @@
 .work-cards { display: grid; gap: clamp(18px, 1.6vw, 26px); }
 @media (min-width: 720px) { .work-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2vw, 32px); } }
 
+.work-slot { perspective: 1200px; }
+@media (min-width: 720px) { .work-slot:nth-child(even) { transition-delay: 120ms; } }
+
 .work-card {
+  height: 100%;
   --hot: var(--accent-color); --ink: var(--color-ivory); --soft: #c7c3bb;
   --line: rgba(241, 235, 226, 0.1); --chip: rgba(241, 235, 226, 0.05);
   position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: stretch; min-width: 0;
@@ -59,7 +63,7 @@
 }
 
 @media (hover: hover) {
-  .work-card:hover { transform: translateY(-5px); border-color: rgba(239, 145, 72, 0.4); }
+  .work-card:hover { border-color: rgba(239, 145, 72, 0.4); }
   .work-card.is-featured:hover { box-shadow: 0 0 0 1px rgba(239, 145, 72, 0.55), 0 0 56px rgba(239, 145, 72, 0.3), 0 22px 48px rgba(0, 0, 0, 0.36); }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .work-card:hover .work-scene .sc { transform: scale(1.05); } }
@@ -68,4 +72,11 @@
 /* Phones: a slightly smaller headline figure. */
 @media (max-width: 420px) {
   .work-value { font-size: 2.1rem; }
+}
+
+/* A light under the pointer, and the lean itself. */
+.work-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 400ms; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 170, 100, 0.17), transparent 70%); }
+@media (hover: hover) { .work-card:hover::after { opacity: 1; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .work-card { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 260ms ease-out, box-shadow 420ms, border-color 300ms; }
 }

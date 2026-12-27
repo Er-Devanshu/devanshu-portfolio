@@ -1,128 +1,138 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
 import "./SignalField.css";
 
-// Noise that settles into a signal: warm points ease from scatter onto a smooth trend line.
-const COUNT = 140;
-const DURATION = 1800;
-const easeOutExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
-const curve = (u) => 0.78 - 0.5 / (1 + Math.exp(-7 * (u - 0.55))) - 0.08 * Math.sin(u * 3.4);
+// The moving landscape behind the hero: a field of data points that flies in from scatter, settles into a rolling
+// surface and rises under the pointer. The left side is noisy and the right side is smooth: noise becoming signal.
+const COLS = 72;
+const ROWS = 26;
+const OPENING = 2400; // ms
+const ease = (t) => 1 - Math.pow(1 - t, 4);
+const clamp = (n) => Math.min(1, Math.max(0, n));
 
 function seeded(seed) {
   let s = seed;
   return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
 }
 
-export default function SignalField({ className = "" }) {
+const rand = seeded(42);
+const POINTS = Array.from({ length: ROWS * COLS }, (_, i) => ({
+  u: ((i % COLS) / (COLS - 1)) * 2 - 1,       // -1 left … 1 right
+  d: Math.floor(i / COLS) / (ROWS - 1),       // 0 far … 1 near
+  sx: rand() * 1.4 - 0.2, sy: rand() * 1.3 - 0.4, delay: rand() * 0.4, rough: rand() * Math.PI * 2,
+}));
+
+export default function SignalField() {
   const ref = useRef(null);
+  const control = useRef(() => {});
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => { control.current(paused); }, [paused]);
 
   useEffect(() => {
     const canvas = ref.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas?.getContext("2d");
+    if (!ctx) return undefined;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let reduce = motion.matches;
-    const fine = window.matchMedia("(pointer: fine)").matches;
-    const rand = seeded(42);
-    const pts = Array.from({ length: COUNT }, (_, i) => {
-      const u = (i + rand() * 0.8) / COUNT;
-      const g = (rand() + rand() + rand() - 1.5) * 0.035;
-      return { sx: rand(), sy: rand(), u, r: g, size: 1 + rand() * 1.8, depth: 0.3 + rand() * 0.7, delay: rand() * 0.25 };
-    });
-    let w = 0, h = 0, raf = 0, start = 0, visible = true;
-    const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+    let still = motion.matches || !("IntersectionObserver" in window) || !("ResizeObserver" in window);
+    let stopped = false, visible = true, raf = 0, last = 0;
+    let clock = still ? OPENING : 0; // ms of motion shown so far; it stands still while paused or off screen
+    let w = 0, h = 0;
+    const pointer = { x: 0, y: 0, tx: 0, ty: 0, on: 0, want: 0 };
 
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const rect = canvas.getBoundingClientRect();
-      w = rect.width; h = rect.height;
-      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      draw(reduce ? 1 : progress());
-    };
-    const progress = () => (start ? Math.min((performance.now() - start) / DURATION, 1) : 0);
-
-    function draw(p) {
+    function draw() {
+      const t = clock / 1000;
       ctx.clearRect(0, 0, w, h);
-      const ox = mouse.x * 14, oy = mouse.y * 10;
-      // trend line, revealed as the points settle
-      const lineP = easeOutExpo(Math.max(0, (p - 0.35) / 0.65));
-      if (lineP > 0) {
-        ctx.beginPath();
-        const steps = 80;
-        for (let i = 0; i <= steps * lineP; i++) {
-          const u = i / steps;
-          const x = u * w + ox * 0.5, y = curve(u) * h + oy * 0.5;
-          i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      const reach = Math.max(130, w * 0.13);
+      for (const p of POINTS) {
+        const near = 0.5 + p.d;
+        const noise = (1 - p.u) / 2; // 1 left … 0 right
+        const wave = Math.sin(p.u * 3.4 + t * 0.7 + p.d * 2.4) * 0.6 + Math.sin(p.u * 7 - t * 0.5 + p.d * 5) * 0.28
+          + Math.sin(t * 1.6 + p.rough) * 0.32 * noise;
+        let x = w * (0.5 + p.u * 0.62 * near + pointer.x * 0.02 * near);
+        let y = h * (0.36 + 0.6 * Math.pow(p.d, 1.5)) - wave * h * 0.095 * near;
+        let lift = 0;
+        if (pointer.on > 0.01) {
+          const dx = x - pointer.px, dy = (y - pointer.py) * 1.6;
+          lift = pointer.on * Math.exp(-(dx * dx + dy * dy) / (reach * reach));
+          y -= lift * h * 0.12 * near;
         }
-        ctx.strokeStyle = "rgba(239,145,72,0.55)";
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-      }
-      for (const pt of pts) {
-        const t = easeOutExpo(Math.max(0, (p - pt.delay) / (1 - pt.delay)));
-        const tx = pt.u * w, ty = (curve(pt.u) + pt.r) * h;
-        const x = pt.sx * w + (tx - pt.sx * w) * t + ox * pt.depth;
-        const y = pt.sy * h + (ty - pt.sy * h) * t + oy * pt.depth;
-        ctx.globalAlpha = 0.35 + 0.5 * pt.depth;
-        ctx.fillStyle = pt.depth > 0.75 ? "#f6a35f" : "#e9d9c4";
-        ctx.beginPath();
-        ctx.arc(x, y, pt.size, 0, Math.PI * 2);
-        ctx.fill();
+        const k = ease(clamp((clock / OPENING - p.delay) / (1 - p.delay)));
+        if (k < 1) { x = p.sx * w + (x - p.sx * w) * k; y = p.sy * h + (y - p.sy * h) * k; }
+        const heat = clamp(wave * 0.75 + 0.25 + lift);
+        const size = (1.5 + p.d * 2.3) * (1 + lift * 0.9);
+        ctx.globalAlpha = clamp((0.34 + p.d * 0.4 + heat * 0.45) * (0.35 + 0.65 * k));
+        ctx.fillStyle = heat > 0.62 ? "#ff9d4f" : heat > 0.34 ? "#d99a68" : "#8f8b82";
+        ctx.fillRect(x - size / 2, y - size / 2, size, size);
       }
       ctx.globalAlpha = 1;
     }
 
-    function tick() {
+    const tick = (now) => {
       raf = 0;
-      if (!visible || document.hidden) return;
-      mouse.x += (mouse.tx - mouse.x) * 0.08;
-      mouse.y += (mouse.ty - mouse.y) * 0.08;
-      const p = progress();
-      draw(p);
-      const settling = Math.abs(mouse.tx - mouse.x) + Math.abs(mouse.ty - mouse.y) > 0.002;
-      if (p < 1 || settling) raf = requestAnimationFrame(tick);
-    }
-    const kick = () => { if (!raf && !reduce && visible && !document.hidden) raf = requestAnimationFrame(tick); };
-
-    // Reduced motion can be switched on while the page is open: settle at once and stay still.
-    const onMotion = () => {
-      reduce = motion.matches;
-      if (!reduce) return;
-      cancelAnimationFrame(raf); raf = 0;
-      mouse.x = mouse.y = mouse.tx = mouse.ty = 0;
-      draw(1);
+      if (still || stopped || !visible || document.hidden) { last = 0; return; }
+      clock += last ? Math.min(now - last, 100) : 0;
+      last = now;
+      pointer.x += (pointer.tx - pointer.x) * 0.06;
+      pointer.px += (pointer.ox - pointer.px) * 0.14;
+      pointer.py += (pointer.oy - pointer.py) * 0.14;
+      pointer.on += (pointer.want - pointer.on) * 0.08;
+      draw();
+      raf = requestAnimationFrame(tick);
     };
+    const run = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    control.current = (stop) => { stopped = stop; run(); };
 
-    const onMove = (e) => {
-      if (reduce) return;
-      mouse.tx = e.clientX / window.innerWidth - 0.5;
-      mouse.ty = e.clientY / window.innerHeight - 0.5;
-      kick();
+    const resize = () => {
+      const box = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = box.width; h = box.height;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
     };
-    // Very old or locked-down browsers: draw the finished picture once and leave it.
-    if (!("IntersectionObserver" in window) || !("ResizeObserver" in window)) { reduce = true; resize(); return; }
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible) { if (!start && !reduce) start = performance.now(); kick(); }
-    });
-    const ro = new ResizeObserver(resize);
-    const onVis = () => kick();
-
-    ro.observe(canvas);
-    io.observe(canvas);
-    document.addEventListener("visibilitychange", onVis);
-    motion.addEventListener("change", onMotion);
-    if (fine) window.addEventListener("pointermove", onMove, { passive: true });
+    Object.assign(pointer, { px: 0, py: 0, ox: 0, oy: 0 });
     resize();
+    if (!("IntersectionObserver" in window) || !("ResizeObserver" in window)) return undefined;
 
+    const hero = canvas.parentElement;
+    const onMove = (e) => {
+      if (e.pointerType !== "mouse") return;
+      const box = canvas.getBoundingClientRect();
+      pointer.ox = e.clientX - box.left; pointer.oy = e.clientY - box.top;
+      if (pointer.on < 0.02) { pointer.px = pointer.ox; pointer.py = pointer.oy; }
+      pointer.tx = pointer.ox / box.width - 0.5; pointer.want = 1;
+    };
+    const onLeave = () => { pointer.want = 0; pointer.tx = 0; };
+    const onMotion = () => { still = motion.matches; if (still) { clock = Math.max(clock, OPENING); draw(); } else run(); };
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); });
+    const ro = new ResizeObserver(resize);
+    io.observe(canvas);
+    ro.observe(canvas);
+    hero.addEventListener("pointermove", onMove, { passive: true });
+    hero.addEventListener("pointerleave", onLeave);
+    document.addEventListener("visibilitychange", run);
+    motion.addEventListener("change", onMotion);
+    run();
     return () => {
+      control.current = () => {};
+      still = true;
       cancelAnimationFrame(raf);
-      ro.disconnect(); io.disconnect();
-      document.removeEventListener("visibilitychange", onVis);
+      io.disconnect(); ro.disconnect();
+      hero.removeEventListener("pointermove", onMove);
+      hero.removeEventListener("pointerleave", onLeave);
+      document.removeEventListener("visibilitychange", run);
       motion.removeEventListener("change", onMotion);
-      window.removeEventListener("pointermove", onMove);
     };
   }, []);
 
-  return <canvas ref={ref} className={`signal-field ${className}`} aria-hidden="true" />;
+  const Mark = paused ? Play : Pause;
+  return (
+    <>
+      <canvas ref={ref} className="signal-field" aria-hidden="true" />
+      <button type="button" className="signal-toggle" onClick={() => setPaused(!paused)} aria-label={paused ? "Play background animation" : "Pause background animation"}>
+        <Mark size={16} aria-hidden="true" />
+      </button>
+    </>
+  );
 }

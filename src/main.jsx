@@ -13,9 +13,6 @@ import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./styles/global.css";
 
-// Routes load lazily, so the browser must not restore an old scroll position on top of them.
-if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
-
 const root = document.getElementById("root");
 const app = (
   <React.StrictMode>
