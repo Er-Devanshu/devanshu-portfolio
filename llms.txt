@@ -8,7 +8,7 @@
 - Availability: Open to full-time, part-time, freelance and consulting work.
 - Services: Microsoft Fabric platforms and data engineering; Power BI and Tableau reporting; Machine learning and forecasting; GenAI apps for business teams; Talks, workshops and teaching
 - Experience: 8+ years (since 2018) in data, BI, machine learning and generative AI
-- Certifications: Microsoft Certified: Fabric Analytics Engineer Associate (DP-600); Microsoft Certified: Fabric Data Engineer Associate (DP-700); Microsoft Certified: SQL AI Developer Associate (DP-800); Salesforce Certified Agentforce Specialist; AWS Certified AI Practitioner
+- Certifications: Microsoft Certified: Fabric Analytics Engineer Associate (DP-600); Microsoft Certified: Fabric Data Engineer Associate (DP-700); Microsoft Certified: SQL AI Developer Associate (DP-800); Salesforce Certified Agentforce Specialist; Salesforce Certified Tableau Next Consultant; AWS Certified AI Practitioner
 - CV: https://www.devanshutayal.com/cv/Devanshu-Tayal-CV.pdf
 - Contact: https://www.devanshutayal.com/contact (LinkedIn or email)
 
@@ -18,11 +18,11 @@
 - [Experience — Devanshu Tayal, Senior Tech Lead](https://www.devanshutayal.com/experience): Data and AI roles at Aegis Soft Tech, Analytix, AIS and TTEC: Fabric platforms, GenAI, forecasting and fraud detection, 600+ hours saved a month.
 - [Data Science & AI Projects — Devanshu Tayal](https://www.devanshutayal.com/projects): Client work, AI tools, machine learning, NLP, forecasting and Tableau projects by Devanshu Tayal. Public projects link to the code or live dashboard.
 - [Tableau Ambassador & Community Leader — Devanshu Tayal](https://www.devanshutayal.com/beyond): 2× Tableau Ambassador and Guest Faculty at BITS Pilani, leading 6 data and AI user groups across India, from AWS to Microsoft Fabric.
-- [Certified in Fabric, AWS & Salesforce — Devanshu Tayal](https://www.devanshutayal.com/credentials): M.Tech from BITS Pilani, plus Microsoft DP-600, DP-700 and DP-800, Salesforce Agentforce and AWS AI Practitioner certifications.
+- [Certified in Fabric, AWS & Salesforce — Devanshu Tayal](https://www.devanshutayal.com/credentials): M.Tech from BITS Pilani, plus certifications: Microsoft DP-600, DP-700 and DP-800, Salesforce Agentforce and Tableau Next, and AWS AI Practitioner.
 - [Data & AI and Microsoft Fabric Consultant — Devanshu Tayal](https://www.devanshutayal.com/contact): Open to full-time, part-time, freelance and consulting work. Microsoft Fabric, Power BI, machine learning and GenAI, from Ahmedabad (IST).
 
 ## Profiles
 - [LinkedIn](https://www.linkedin.com/in/er-devanshut)
 - [GitHub](https://github.com/Er-Devanshu)
 - [Medium](https://medium.com/@Er.Devanshu)
-- [Tableau Public](https://public.tableau.com/app/profile/devanshu.tayal/vizzes)
+- [Tableau](https://public.tableau.com/app/profile/devanshu.tayal/vizzes)
