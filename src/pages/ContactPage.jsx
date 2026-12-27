@@ -4,9 +4,7 @@ import SmartLink from "../components/ui/SmartLink";
 import EmailLink from "../components/ui/EmailLink";
 import CvButton from "../components/ui/CvButton";
 import Letters from "../components/ui/Letters";
-import SignalField from "../components/ui/SignalField";
-import BuildList from "../components/contact/BuildList";
-import ProblemChat from "../components/contact/ProblemChat";
+import HelpCards from "../components/contact/HelpCards";
 import useDepth from "../hooks/useDepth";
 import usePageTitle from "../hooks/usePageTitle";
 import "./ContactPage.css";
@@ -19,10 +17,8 @@ export default function ContactPage() {
 
   return (
     <>
-      {/* Layers from back to front: points, sun with sound rings, giant title, portrait, text and buttons. */}
+      {/* Layers from back to front: flat sand ground, giant title, portrait, text and buttons. */}
       <section ref={hero} className="contact-hero" aria-labelledby="contact-title">
-        <SignalField />
-        <div className="contact-sun" aria-hidden="true"><i /><i /><i /></div>
         <div className="container contact-stage">
           <h1 id="contact-title" aria-label={site.contact.title}><Letters text={site.contact.title} /></h1>
           {site.contactPhoto && (
@@ -36,19 +32,20 @@ export default function ContactPage() {
             {site.contact.note && <p className="contact-note">{site.contact.note}</p>}
           </div>
           <div className="contact-actions">
-            <EmailLink className="contact-way contact-way--email"><Icon name="mail" size={24} /><span>Email me</span></EmailLink>
-            {linkedin && <SmartLink to={linkedin.url} className="contact-way contact-way--linkedin"><Icon name="linkedin" size={24} /><span>Message on {linkedin.label}</span></SmartLink>}
-            <ul className="contact-socials" aria-label="Other profiles and CV">
+            <div className="contact-ways">
+              <EmailLink className="contact-way contact-way--email"><Icon name="mail" size={24} /><span>Email me</span></EmailLink>
+              {linkedin && <SmartLink to={linkedin.url} className="contact-way contact-way--linkedin"><Icon name="linkedin" size={24} /><span><span className="visually-hidden">Message me on </span>{linkedin.label}</span></SmartLink>}
+            </div>
+            <ul className="contact-socials" aria-label="Other profiles">
               {others.map((s) => (
                 <li key={s.label}><SmartLink to={s.url} className={`contact-social contact-social--${s.icon}`}><Icon name={s.icon} size={18} /><span>{s.label}</span></SmartLink></li>
               ))}
-              <li><CvButton className="contact-social" /></li>
             </ul>
+            <CvButton className="contact-way contact-way--cv" />
           </div>
         </div>
       </section>
-      <BuildList help={site.contact.help} />
-      <ProblemChat chat={site.contact.chat} items={site.contact.help.items} />
+      <HelpCards help={site.contact.help} />
     </>
   );
 }

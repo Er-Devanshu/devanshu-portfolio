@@ -50,8 +50,7 @@ Unknown placeholders (e.g. a typo like `{rol}`) fail the build.
 | `cv` | Path to the CV PDF, e.g. `/cv/Devanshu-Tayal-CV.pdf`; empty string hides the button |
 | `stats[]` | The one-line stats under the Home hero: `value` (a number like `"80+"`, or `"auto:years"` / `"auto:certifications"`), `label`, optional `url`, `icon` (`briefcase`, `users`, `workflow`, `github`, `chart`, `award`, `mic`, `pen`, `linkedin`, `mail`, `download`, `copy`, `check`, `arrow`, `external`, `dot`) |
 | `contact.title`, `contact.text`, `contact.note` | Contact page heading, availability line, location line. Heading and availability line also close every other page; the note is also used in the CV summary |
-| `contact.help` | What I can build: `items[]` with `word` (the giant word), `title` (heading on the card, also the service name search engines see), `text`, `icon`, `tools` (chips), `problem` (what a visitor picks in the chat) `answer` (my first line back) and `proof` (the past work I tell them about; its figures repeat `projects.json`, `experience.json` and `cv.json`, so change them together). The drawings follow the order: platform, dashboard, forecast, chat, talk |
-| `contact.chat` | The chat under it: `heading`, `greeting`, `more`, `all` (when everything is picked), `note` (before a pick), `action` (email button), `subject` (of the email) and `next` (what happens after they write) |
+| `contact.help` | What I can help with: `heading` (words between asterisks are orange italics) and `items[]`. Each item: `title` (also the service name search engines see), `text` and `icon` |
 | `socials[]` | `label`, `url`, `icon` — footer and Contact; the LinkedIn one becomes the main Contact button |
 | `seo.title`, `seo.description` | Fallback title/description; the description also opens llms.txt |
 | `seo.pages["/route"]` | Per-page `title` (≤60 characters) and `description` (≤160); every page needs its own |
@@ -110,7 +109,7 @@ descriptions and tagline in `site.json` are typed text: change those by hand.
 |---|---|
 | `title`, `intro` | Page heading and intro |
 | `education[]` | `period`, `institution`, `degree`, optional `note` |
-| `certifications[]` | `name`, `issuer`, `logo` (badge in `/images/badges/`), `areas[]` (rows of the "What the certifications cover" table), `short` + `headline: true` (used in `{certifications}`) |
+| `certifications[]` | `name`, `issuer`, `logo` (badge in `/images/badges/`), `areas[]` (required; the topics it is linked to in "What they cover". Reuse an existing topic name where it fits; a new name adds a topic), `short` + `headline: true` (used in `{certifications}`) |
 
 ## `navigation.json` — menu
 

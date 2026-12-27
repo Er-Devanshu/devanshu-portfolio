@@ -31,14 +31,21 @@
 | `Testimonials.jsx` / `.css` | Full recommendations with name and designation. Every quote sits in the same grid cell so the section never changes height. Each quote stays long enough to read (about 0.3 s per word, at least 12 s), shown by a progress line under the active name (the line's CSS animation *is* the timer). It waits off screen, while the mouse is over the quote and while keyboard focus is on the names; it stops when a person is chosen or **Pause** is pressed, and **Play** starts it again. With reduced motion it never rotates and has no button. Arrow keys / Home / End move between people; a hidden hint tells screen-reader users how rotation works. Long quotes get a smaller size; the key phrase is underlined in orange. | Home |
 | `SkillsSunburst.jsx` / `.css` | Interactive ring chart of skill groups and tools; hover, click or arrow keys show what each tool is for, and click or Enter pins it. Below 720 px it becomes grouped buttons that open the same line. Both versions are in the HTML and CSS shows one, so the prerendered page fits every screen. | About |
 | `SkillCards.jsx` / `.css` | Professional skills: six coloured panels on the ivory band; panels with a `figure` are wide and show it very large. | About |
+| `CoverageMap.jsx` / `.css` | "What they cover": certifications on the left, topics on the right, a ribbon for every link. Picking either side lights up its ribbons. Positions come from the number of entries, so it grows with the content | Credentials |
 | `Journey.jsx` / `.css` | Timeline from `about.json` → `journey`: a staircase on an orange band, each step taller than the last and rising once when scrolled to; stacked steps below 900px. Complete without JavaScript or with reduced motion. | About |
-| `SectionTitle.jsx` / `.css` | Small label and large heading; words between two `*` are orange italics. | SkillCards, Journey |
+| `SectionTitle.jsx` / `.css` | Small label and large heading; words between two `*` are orange italics. | SkillCards, Journey, HelpCards |
 | `Standing.jsx` / `.css` | Cut-out portrait standing on the bottom edge of its band, with the poster title (`.stand-hero`). Needs a photo with a transparent background. | About |
-| `SignalField.jsx` / `.css` | The moving field of data points behind the hero. It reacts to the mouse, has a pause button, and stands still with reduced motion | Home, Contact |
+| `SignalField.jsx` / `.css` | The moving field of data points behind the hero. It reacts to the mouse, has a pause button, and stands still with reduced motion | Home |
 | `Letters.jsx` | Page titles whose letters rise into place (CSS in `styles/motion.css`) | All pages except Contact |
 | `CvButton.jsx` | "Download CV (PDF)" button; rendered only when `site.json` → `cv` is set (Vite sets `__HAS_CV__`). The PDF is made by the build, or on request in `npm run dev` | Home, Contact, `NextStep` |
 | `EmailLink.jsx` | A link that opens `mailto:` only when clicked, so the address is never in the page for bots to harvest. Without JavaScript it goes to `/contact`. | Footer, Contact |
 | `CopyEmail.jsx` | Copies the email to the clipboard and says "Email copied" (announced to screen readers). If the browser refuses to copy, the address appears, already selected, to copy by hand | Contact |
+
+## `contact/`
+
+| Component | What it does |
+|---|---|
+| `HelpCards.jsx` / `.css` | "What I can help with": five big cards (`site.json` → `contact.help`), three and two per row on wide screens, always filling the width. Each has one very large icon cut off by the corner; on hover orange spreads from that corner and the icon moves. The cards are not links. |
 
 ## Conventions
 

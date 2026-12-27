@@ -89,7 +89,7 @@ const PRERENDERED_CSS = "<style>.prerendered .reveal{opacity:1;transform:none}</
 // Without JavaScript: show the phone menu as a plain list of links and the skills chart in its final state.
 const NOSCRIPT_CSS = `<noscript><style>.mobile-toggle,.copy-email,.voices-toggle{display:none}@media (max-width:860px){.site-header{position:static;height:auto}.header-inner{flex-direction:column;align-items:stretch;padding-block:18px}.brand{align-self:flex-start}.main-nav{position:static;visibility:visible;opacity:1;padding:0}.nav-list{flex-flow:row wrap;gap:0 22px}.nav-list>li{border:0}.nav-link{width:auto;min-height:44px;font-family:inherit;font-size:1rem}}</style></noscript>`;
 
-// Everything here comes from the content: site.json (name, photo, location, Contact "How I can help" items,
+// Everything here comes from the content: site.json (name, photo, location, Contact "What I can help with" items,
 // socials), seo.json (region, country, area served), experience, credentials, beyond and about.
 const services = (site.contact?.help?.items || []).map((i) => i.title).filter(Boolean);
 const person = {

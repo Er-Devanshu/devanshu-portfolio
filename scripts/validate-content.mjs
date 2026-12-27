@@ -256,6 +256,9 @@ if (cred) {
   unique("credentials.json", cred.certifications, "name", "certifications");
   arr("credentials.json", cred, "certifications").forEach((c, i) => {
     ["name", "issuer"].forEach((k) => str("credentials.json", c, k, ` certifications[${i}]`));
+    const topics = Array.isArray(c.areas) ? c.areas : [];
+    if (!topics.length || topics.some((a) => typeof a !== "string" || !a.trim()) || new Set(topics).size < topics.length)
+      errors.push(`credentials.json certifications[${i}]: "areas" must list one or more different topics, or it is missing from "What they cover"`);
     optUrl("credentials.json", c.logo, ` certifications[${i}].logo`);
     optUrl("credentials.json", c.url, ` certifications[${i}].url`);
   });

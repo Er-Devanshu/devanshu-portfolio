@@ -25,7 +25,7 @@ not sold on their own and the licence travels with them (it is in each package's
 
 ## Certification badges and brand names
 
-The badges in `public/images/badges/` (Microsoft Certified Associate, Salesforce Agentforce Specialist, AWS Certified
+The badges in `public/images/badges/` (Microsoft Certified Associate, Salesforce Agentforce Specialist, Salesforce Tableau Next Consultant, AWS Certified
 AI Practitioner) belong to Microsoft, Salesforce and Amazon Web Services. They are shown only to represent
 certifications Devanshu holds, as the issuers' badge programmes allow. Product names such as Microsoft Fabric,
 Power BI, Tableau, Databricks, AWS and IBM are trademarks of their owners.

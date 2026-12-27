@@ -36,7 +36,7 @@
       },
       "/credentials": {
         "title": "Certified in Fabric, AWS & Salesforce — Devanshu Tayal",
-        "description": "M.Tech from BITS Pilani, plus Microsoft DP-600, DP-700 and DP-800, Salesforce Agentforce and AWS AI Practitioner certifications."
+        "description": "M.Tech from BITS Pilani, plus certifications: Microsoft DP-600, DP-700 and DP-800, Salesforce Agentforce and Tableau Next, and AWS AI Practitioner."
       },
       "/contact": {
         "title": "Data & AI and Microsoft Fabric Consultant — Devanshu Tayal",
@@ -63,7 +63,7 @@
       "url": "https://medium.com/@Er.Devanshu"
     },
     {
-      "label": "Tableau Public",
+      "label": "Tableau",
       "icon": "tableau",
       "url": "https://public.tableau.com/app/profile/devanshu.tayal/vizzes"
     }
@@ -73,93 +73,34 @@
     "text": "Tell me what needs to change, and what data and tools you have today.",
     "note": "Open to full-time, part-time, freelance and consulting work. Based in Ahmedabad, India (IST). Remote, hybrid or on-site, and open to relocating for the right role.",
     "help": {
-      "label": "How I can help",
-      "heading": "What I build *and teach*",
+      "heading": "What I can *help with*",
       "items": [
         {
-          "title": "Data platforms on Microsoft Fabric",
-          "text": "I move data out of separate systems and into one Fabric platform. When a pipeline fails it recovers on its own, and alerts arrive in near real time.",
-          "icon": "layers",
-          "tools": [
-            "Microsoft Fabric",
-            "Data engineering",
-            "DP-600 certified",
-            "DP-700 certified"
-          ],
-          "word": "Data platforms",
-          "problem": "Our data sits in too many systems",
-          "answer": "I'd bring it into one platform.",
-          "proof": "One client had data in two separate environments, and every report meant stitching them together by hand. I moved both onto Microsoft Fabric, which saves 600+ hours of manual work a month."
+          "title": "Microsoft Fabric platforms and data engineering",
+          "text": "Platforms that bring separate data environments together, with self-recovering pipelines and near real-time alerting. Certified in DP-600 and DP-700.",
+          "icon": "layers"
         },
         {
-          "title": "Power BI and Tableau dashboards",
-          "text": "Finance and performance dashboards: EBITDA, AR ageing, business performance. I automate the reporting behind them and tune them to load faster, and people see only the data they're allowed to see.",
-          "icon": "chart",
-          "tools": [
-            "Power BI",
-            "Tableau",
-            "Row-, column- and object-level security"
-          ],
-          "word": "Dashboards",
-          "problem": "Our reports take too long",
-          "answer": "Let's stop building them by hand.",
-          "proof": "Finance and operations teams I worked with put together their EBITDA, AR ageing and performance reports manually. Automating them cut that effort by 50%."
+          "title": "Power BI and Tableau reporting",
+          "text": "Finance and performance dashboards, the automated reporting behind them, row-, column- and object-level security, and tuning so they load faster.",
+          "icon": "chart"
         },
         {
           "title": "Machine learning and forecasting",
-          "text": "I build models for forecasting, anomaly detection and fraud, and put them into the pipelines your team uses to make decisions.",
-          "icon": "workflow",
-          "tools": [
-            "Python",
-            "PyTorch",
-            "TensorFlow",
-            "Greykite"
-          ],
-          "word": "Forecasting",
-          "problem": "We find out about problems too late",
-          "answer": "A model can flag them sooner.",
-          "proof": "As a fraud analyst I saw fraud caught only after the money was lost. The detection models I built in Python and Spark with the client's team brought the fraud rate down by 23%."
+          "text": "Forecasting models in PyTorch, TensorFlow and Greykite, and fraud and anomaly detection in Python and Spark.",
+          "icon": "workflow"
         },
         {
-          "title": "GenAI apps and data agents",
-          "text": "LLM and RAG apps that take repeated work off business teams, and data agents that answer questions about your data in plain language.",
-          "icon": "rocket",
-          "tools": [
-            "LLMs",
-            "RAG",
-            "Automation",
-            "Fabric Data Agents"
-          ],
-          "word": "GenAI apps",
-          "problem": "We want to use GenAI but don't know where",
-          "answer": "Start with a task your team repeats.",
-          "proof": "That's where the LLM, RAG and automation apps I've built for business teams come in. For one client I also set up a Fabric Data Agent, so people can ask about their data in plain language."
+          "title": "GenAI apps for business teams",
+          "text": "LLM, RAG and automation apps for business teams, and Fabric Data Agents that answer questions about your data in plain language.",
+          "icon": "laptop"
         },
         {
           "title": "Talks, workshops and teaching",
-          "text": "I'm Guest Faculty at BITS Pilani for data visualisation, machine learning and NLP. I also run hands-on workshops for Tableau, AWS, Microsoft Fabric, Databricks and IBM user groups.",
-          "icon": "mic",
-          "tools": [
-            "Talks",
-            "Workshops",
-            "Teaching"
-          ],
-          "word": "Teaching",
-          "problem": "We need a speaker or a trainer",
-          "answer": "Tell me the topic and who's coming.",
-          "proof": "I've organised 50+ sessions, workshops and meetups for 1,000+ professionals and students."
+          "text": "Hands-on sessions on data visualisation, machine learning and NLP. I teach these at BITS Pilani and run data and AI user groups for Tableau, Databricks, AWS, IBM and Microsoft Fabric users.",
+          "icon": "mic"
         }
       ]
-    },
-    "chat": {
-      "heading": "What's going on with your *data?*",
-      "greeting": "Hi, I'm Devanshu. Which of these sounds familiar?",
-      "more": "Anything else? You can pick more than one.",
-      "all": "That's everything on my list. Send me the note and we'll talk.",
-      "note": "Pick a problem and I'll start the note for you.",
-      "action": "Send it to me",
-      "subject": "Let's talk",
-      "next": "After your note, we talk it through on a first call. Work starts once we've written down what gets built and in what order."
     }
   },
   "aboutPhoto": "/images/portrait-about.webp",
