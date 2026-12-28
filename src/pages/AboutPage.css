@@ -1,11 +1,15 @@
-.ab-hero { --stand-size: 24vw; }
-.ab-intro { margin: 0; max-width: 24ch; font-family: var(--font-display); font-size: clamp(1.7rem, 2.7vw, 2.6rem); line-height: 1.14; letter-spacing: -0.01em; color: var(--text-primary); text-wrap: pretty; }
-
-.ab-story { padding-block: clamp(64px, 9vw, 128px); }
-.ab-first { margin: clamp(28px, 4vw, 52px) 0 clamp(40px, 5vw, 72px); max-width: 24ch; font-family: var(--font-display); font-size: clamp(2.3rem, 6.2vw, 6rem); line-height: 1.02; letter-spacing: -0.03em; color: var(--text-primary); text-wrap: pretty; }
-.ab-column { display: grid; gap: 32px clamp(32px, 5vw, 80px); }
-.ab-column p { margin: 0; padding-top: 22px; border-top: 2px solid var(--accent-color); font-size: 1.08rem; line-height: 1.7; color: var(--text-secondary); text-wrap: pretty; }
-@media (min-width: 900px) { .ab-column { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* The photo in its own cool panel, standing on the bottom edge, with the story beside it. */
+.ab-hero { padding-block: clamp(20px, 2.4vw, 32px) clamp(40px, 5vw, 72px); }
+.ab-grid { display: grid; gap: 20px; }
+.ab-photo { position: relative; margin: 0; min-height: 400px; border-radius: 24px; overflow: hidden; background: #d6dde4; }
+.ab-photo img { position: absolute; inset: auto 0 0; width: 100%; height: 94%; object-fit: cover; object-position: 50% 0; }
+.ab-bio { padding: clamp(24px, 3.6vw, 56px); border-radius: 24px; background: var(--ivory-surface); }
+.ab-bio h1 { margin: 0 0 clamp(20px, 2.4vw, 32px); font-size: clamp(2.7rem, 5vw, 4.9rem); line-height: 0.98; letter-spacing: -0.03em; text-wrap: balance; }
+.ab-bio h1 em { color: var(--accent-color); }
+.ab-bio p { margin: 16px 0 0; max-width: 64ch; line-height: 1.65; color: var(--text-secondary); text-wrap: pretty; }
+.ab-bio .ab-first { font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.5; color: var(--text-primary); }
+@media (min-width: 900px) { .ab-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: min(760px, calc(100svh - var(--header-height) - 72px)); } }
+@media (prefers-reduced-motion: no-preference) { .ab-photo img { animation: figure-in 1300ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both; } }
 
 .ab-skills { padding-block: clamp(56px, 8vw, 104px); }
 .ab-skills .section-title { margin-bottom: clamp(28px, 4vw, 52px); }

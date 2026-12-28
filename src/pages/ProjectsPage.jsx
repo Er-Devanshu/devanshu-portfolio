@@ -46,11 +46,10 @@ export default function ProjectsPage() {
   const main = filtered.filter((p) => !p.practice);
   const practice = filtered.filter((p) => p.practice);
   const renderCard = (p) => (
-    <li key={p.title} className={`project-card${p === main[0] ? " is-featured" : ""}${p.url ? "" : " is-static"}`}
+    <li key={p.title} className={`project-card${p.url ? "" : " is-static"}`}
       style={{ "--tint": tint(p.category) }} onPointerMove={spotlight}>
       <div className="project-card-cover" aria-hidden="true">
         <Cover project={p} />
-        {p === main[0] && <span className="project-card-flag">Featured</span>}
       </div>
       <div className="project-card-body">
         <span className="project-card-cat">{p.category}</span>
@@ -124,10 +123,11 @@ export default function ProjectsPage() {
             <>
               {main.length > 0 && <ul key={active} className="project-grid">{main.map(renderCard)}</ul>}
               {practice.length > 0 && (
-                <>
-                  <p className="projects-practice-note">Practice runs on well-known public datasets</p>
-                  <ul key={`${active}-practice`} className="project-grid is-practice">{practice.map(renderCard)}</ul>
-                </>
+                // Folded away to keep the page short; open when a filter shows nothing else.
+                <details key={`${active}-practice`} className="projects-practice" open={main.length === 0 || undefined}>
+                  <summary>Practice runs on well-known public datasets ({practice.length})</summary>
+                  <ul className="project-grid is-practice">{practice.map(renderCard)}</ul>
+                </details>
               )}
             </>
           ) : (

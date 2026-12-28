@@ -47,20 +47,28 @@ const years = (r) => {
   return a === b ? String(a) : `${a}–${String(b).slice(2)}`;
 };
 
-// The career as one line, oldest job first: every block is as long as the job was, and links to it.
-function CareerLine() {
+// The career as a timeline chart, oldest job first: every bar sits on its real months and links to the job.
+const FIRST = Math.floor(Math.min(...roles.map((r) => r.start)) / 12);
+const YEARS = Array.from({ length: Math.ceil(Math.max(...roles.map((r) => r.end)) / 12) - FIRST }, (_, i) => FIRST + i);
+const SPAN = YEARS.length * 12;
+const share = (months) => `${(months / SPAN) * 100}%`;
+const chartName = (name) => shortName(name).replace(/ Business Solutions$/, "");
+
+function CareerChart() {
   return (
-    <ol className="xp-line">
-      {[...roles].sort((a, b) => a.start - b.start).map((r, i) => (
-        <li key={r.id} style={{ "--months": r.months, "--i": i }} className={r === latest ? "is-latest" : undefined}>
-          <a href={`#${r.id}`}>
-            <span className="xp-line-bar" aria-hidden="true" />
-            <strong>{shortName(r.company)}</strong>{" "}
-            <span>{duration(r.months)}</span>
-          </a>
-        </li>
-      ))}
-    </ol>
+    <div className="xp-chart">
+      <div className="xp-chart-years" aria-hidden="true">{YEARS.map((y) => <span key={y}><b>{y}</b></span>)}</div>
+      <ol>
+        {[...roles].sort((a, b) => a.start - b.start).map((r, i) => (
+          <li key={r.id} style={{ "--i": i }} className={r === latest ? "is-latest" : undefined}>
+            <a href={`#${r.id}`}>
+              <span className="xp-chart-job"><strong>{chartName(r.company)}</strong> {r.role}<span className="visually-hidden">, {r.period}</span></span>
+              <span className="xp-chart-track" aria-hidden="true"><i style={{ left: share(r.start - FIRST * 12), width: share(r.months) }} /></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
@@ -97,7 +105,7 @@ export default function ExperiencePage() {
       <header className="xp-hero container">
         <h1 aria-label={experience.title}><Letters text={experience.title} /></h1>
         <p className="xp-intro">{fill(experience.intro)}</p>
-        <CareerLine />
+        <CareerChart />
       </header>
       {[latest, ...roles.filter((r) => r !== latest)].map((r) => <Role key={r.id} r={r} />)}
     </>

@@ -170,7 +170,9 @@
       "before": "Issues found after users felt them",
       "after": "Alerts raised before users notice",
       "proof": "Saved a year with real-time app monitoring",
-      "proofIcon": "chart"
+      "proofIcon": "chart",
+      "did": "Built a real-time platform on Microsoft Fabric that tracks latency across the apps and raises alerts before users notice.",
+      "architecture": [["Enterprise apps"], ["Event Streams"], ["Fabric, Direct Lake"], ["Latency monitoring", "Alerts"]]
     },
     {
       "title": "One data platform from two client environments",
@@ -191,7 +193,9 @@
       "after": "Both on one Microsoft Fabric platform",
       "accent": "two client environments",
       "proof": "Hours of manual work saved a month",
-      "proofIcon": "workflow"
+      "proofIcon": "workflow",
+      "did": "Architected one Microsoft Fabric platform for both, with self-recovering pipelines and a Fabric Data Agent for plain-language questions.",
+      "architecture": [["Environment 1", "Environment 2"], ["Self-recovering pipelines"], ["Microsoft Fabric platform"], ["Reports", "Fabric Data Agent"]]
     },
     {
       "title": "Secured finance dashboards",
@@ -210,7 +214,9 @@
       "scene": "secure",
       "before": "Reports built by hand",
       "after": "Automated, with row, column and object-level security",
-      "accent": "dashboards"
+      "accent": "dashboards",
+      "did": "Built the Power BI and Tableau dashboards, automated the reporting behind them, and added row-, column- and object-level security.",
+      "architecture": [["Finance data"], ["Automated reporting"], ["Row, column and object security"], ["Power BI", "Tableau"]]
     },
     {
       "title": "Workforce forecasting in production",
@@ -229,7 +235,9 @@
       "scene": "forecast",
       "before": "Manual forecasts miss demand swings",
       "after": "Model forecasts track demand more closely",
-      "accent": "in production"
+      "accent": "in production",
+      "did": "Built forecasting models with PyTorch, TensorFlow and Greykite and plugged them into automated decision-support pipelines.",
+      "architecture": [["Workforce data"], ["PyTorch", "TensorFlow", "Greykite"], ["Workforce forecast"], ["Decision-support pipelines"]]
     },
     {
       "title": "Transaction fraud detection",
@@ -247,7 +255,9 @@
       },
       "scene": "fraud",
       "before": "Fraud caught after the losses",
-      "after": "Detection models flag suspicious activity"
+      "after": "Detection models flag suspicious activity",
+      "did": "Built detection models in Python and Spark with the client-side team, plus the dashboards the fraud team used to act on suspicious activity.",
+      "architecture": [["Transactions"], ["Python and Spark"], ["Fraud detection models"], ["Dashboards", "Client fraud team"]]
     }
   ]
 }

@@ -80,3 +80,7 @@
 }
 @media (max-width: 559px) { .cs-body { grid-template-rows: none; } }
 @media (forced-colors: active) { .cs-scrub input { appearance: auto; } }
+
+/* Opens the architecture panel. */
+.cs-open { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; margin-top: 20px; padding: 0 20px; border: 1.5px solid var(--ivory-text); border-radius: 999px; background: none; color: var(--ivory-text); font: 600 1rem var(--font-body); cursor: pointer; transition: background-color var(--transition-fast), color var(--transition-fast); }
+.cs-open:hover { background: var(--ivory-text); color: var(--ivory-surface); }

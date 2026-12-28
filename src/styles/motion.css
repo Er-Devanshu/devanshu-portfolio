@@ -10,7 +10,7 @@
   /* Opening: titles rise letter by letter, then the text under them. */
   .letters { overflow: clip; padding: 0.12em 0.09em 0.24em; margin: -0.12em -0.09em -0.24em; }
   .letters > span { animation: letter-up 1000ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 38ms + 80ms) both; }
-  .page-hero .lead, .xp-intro, .ab-intro, .contact-copy, .contact-actions, .home-name, .home-role, .home-tagline, .home-hero .btn-row { animation: rise 900ms cubic-bezier(0.16, 1, 0.3, 1) 480ms both; }
+  .page-hero .lead, .xp-intro, .ab-bio, .contact-copy, .contact-actions, .home-name, .home-role, .home-tagline, .home-hero .btn-row { animation: rise 900ms cubic-bezier(0.16, 1, 0.3, 1) 480ms both; }
   .home-name, .home-role { animation-delay: 60ms; }
   .home-statement span { animation: lit 900ms ease-out calc(var(--i) * 85ms + 350ms) both; }
   .home-tagline { animation-delay: 1200ms; }
@@ -36,7 +36,7 @@
 
     /* Headings are uncovered from below; blocks rise into place. */
     .section-title h2, .voices-title { animation: uncover linear both; animation-timeline: view(); animation-range: entry 0px entry 240px; }
-    .proof-item, .ab-column > p, .ab-first, .xp-points li, .xp-outcomes > div, .honour, .xp-lede, .voices-quote, .voices-person, .project-card, .cs-card {
+    .proof-item, .xp-points li, .xp-outcomes > div, .honour, .xp-lede, .voices-quote, .voices-person, .project-card, .cs-card {
       animation: rise-far linear both; animation-timeline: view(); animation-range: entry 0px entry 220px;
     }
     /* Years on Experience slide in from the side. */

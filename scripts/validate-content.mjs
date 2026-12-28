@@ -132,7 +132,7 @@ const oneOf = (file, value, list, where) => { if (!list.includes(value)) errors.
 
 const about = load("about.json");
 if (about) {
-  ["title", "intro"].forEach((k) => str("about.json", about, k));
+  str("about.json", about, "title");
   strList("about.json", about, "bio");
   if (about.softSkills !== undefined) {
     arr("about.json", about.softSkills, "items", " softSkills").forEach((s, i) => {
@@ -215,6 +215,10 @@ if (projects) {
     if (c?.art !== undefined) {
       if (ART_NAMES.length) oneOf("projects.json", c.art, ART_NAMES, `${w}.art`);
       else errors.push(`projects.json${w}: "art" is no longer used (the Home cards show the "scene"). Remove it`);
+    }
+    if (c?.architecture !== undefined) {
+      str("projects.json", c, "did", w);
+      if (!Array.isArray(c.architecture) || c.architecture.length < 2 || !c.architecture.every((col) => Array.isArray(col) && col.length > 0 && col.length < 4 && col.every(isText))) errors.push(`projects.json${w}: "architecture" must be a list of 2 or more columns, each with 1 to 3 box names`);
     }
     if (c?.accent !== undefined && !String(c?.title).includes(c.accent)) errors.push(`projects.json${w}: "accent" must be copied word for word from "title"`);
     if (exp && isText(c?.company) && !(exp.roles || []).some((r) => String(r?.company).startsWith(c.company))) errors.push(`projects.json${w}: company "${c.company}" is not in experience.json`);
@@ -357,7 +361,7 @@ const ICONS = new Set(ICON_NAMES);
 // The fields the site passes through fill(). Anywhere else a placeholder would show up as "{years}".
 // If a page starts filling another field, add it here.
 const FILLED = [
-  /^about\.json (intro|bio\[\d+\]|softSkills\.(intro|items\[\d+\]\.(use|proof))|journey\.(intro|items\[\d+\]\.text))$/,
+  /^about\.json (bio\[\d+\]|softSkills\.(intro|items\[\d+\]\.(use|proof))|journey\.(intro|items\[\d+\]\.text))$/,
   /^experience\.json (intro|roles\[\d+\]\.impact\[\d+\]\.cv)$/,
   /^beyond\.json intro$/,
   /^site\.json seo\.(description|pages\..+\.(title|description))$/,

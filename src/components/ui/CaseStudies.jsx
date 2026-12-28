@@ -1,8 +1,10 @@
-import { useRef } from "react";
+import { useCallback, useRef, useState } from "react";
 import { caseId } from "../../lib/derive";
 import useScene from "../../hooks/useScene";
+import Icon from "./Icon";
 import CaseScene from "./CaseScenes";
 import CountUp from "./CountUp";
+import ArchitectureDialog from "./ArchitectureDialog";
 import "./CaseStudies.css";
 
 function CaseVisual({ item }) {
@@ -29,9 +31,12 @@ function CaseVisual({ item }) {
 
 // Client work told as problem -> result (Projects), each with a scene to drag from before to after.
 export default function CaseStudies({ items = [] }) {
+  const [open, setOpen] = useState(null);
+  const close = useCallback(() => setOpen(null), []);
   if (!items.length) return null;
 
   return (
+    <>
     <ol className="cs-cards">
       {items.map((c) => (
         <li key={c.title} id={caseId(c.title)} className="cs-card" tabIndex={-1}>
@@ -53,9 +58,16 @@ export default function CaseStudies({ items = [] }) {
                 {c.tags.map((tag) => <li key={tag}>{tag}</li>)}
               </ul>
             )}
+            {c.architecture && (
+              <button type="button" className="cs-open" aria-haspopup="dialog" onClick={(e) => setOpen({ item: c, from: e.currentTarget.closest("li") })}>
+                <Icon name="workflow" size={18} />View the architecture<span className="visually-hidden">: {c.title}</span>
+              </button>
+            )}
           </div>
         </li>
       ))}
     </ol>
+    {open && <ArchitectureDialog item={open.item} from={open.from} onClose={close} />}
+    </>
   );
 }

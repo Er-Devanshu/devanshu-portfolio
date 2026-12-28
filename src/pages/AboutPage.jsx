@@ -1,10 +1,8 @@
-import { about, site, fill } from "../lib/content";
+import { about, site, fill, portraitSrcSet } from "../lib/content";
 import Skills from "../components/ui/SkillsSunburst";
-import SectionTitle from "../components/ui/SectionTitle";
+import SectionTitle, { Accented } from "../components/ui/SectionTitle";
 import SkillCards from "../components/ui/SkillCards";
 import Journey from "../components/ui/Journey";
-import Letters from "../components/ui/Letters";
-import Standing from "../components/ui/Standing";
 import usePageTitle from "../hooks/usePageTitle";
 import "./AboutPage.css";
 
@@ -14,18 +12,19 @@ export default function AboutPage() {
 
   return (
     <>
-      <section className="stand-hero ab-hero surface-ivory section-ivory" aria-labelledby="about-title">
-        <div className="container">
-          <h1 id="about-title" aria-label={about.title}><Letters text={about.title} /></h1>
-          <div className="stand-copy"><p className="ab-intro">{fill(about.intro)}</p></div>
-          {site.aboutPhoto && <Standing src={site.aboutPhoto} small={site.aboutPhotoSmall} alt={site.aboutPhotoAlt || site.name} />}
+      <section className="ab-hero surface-ivory section-ivory" aria-labelledby="about-title">
+        <div className="container ab-grid">
+          {site.aboutPhoto && (
+            <figure className="ab-photo">
+              <img src={site.aboutPhoto} srcSet={portraitSrcSet(site.aboutPhoto, site.aboutPhotoSmall)} sizes="(max-width: 899px) 92vw, 560px" alt={site.aboutPhotoAlt || site.name} width="1199" height="1312" fetchPriority="high" />
+            </figure>
+          )}
+          <div className="ab-bio">
+            <h1 id="about-title"><Accented text={about.title} /></h1>
+            <p className="ab-first">{fill(first)}</p>
+            {rest.map((p) => <p key={p}>{fill(p).replace(/DP-/g, "DP\u2011")}</p>)}
+          </div>
         </div>
-      </section>
-
-      <section className="ab-story container" aria-labelledby="story-title">
-        <SectionTitle id="story-title" heading="The short *version*" />
-        <p className="ab-first">{fill(first)}</p>
-        <div className="ab-column">{rest.map((p) => <p key={p}>{fill(p).replace(/DP-/g, "DP\u2011")}</p>)}</div>
       </section>
 
       {about.journey?.items?.length > 0 && <Journey data={about.journey} />}

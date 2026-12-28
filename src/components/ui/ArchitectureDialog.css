@@ -1,0 +1,34 @@
+/* Architecture panel of a client project (Projects), with the diagram first and the story under it. */
+html:has(.ad[open]) { overflow: hidden; }
+.ad { width: min(1120px, calc(100vw - 28px)); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; background: none; color: var(--text-primary); overflow: visible; }
+.ad::backdrop { background: rgba(8, 10, 11, 0.78); }
+.ad-sheet { position: absolute; inset: 0; border-radius: 24px; background: var(--ivory-surface); transform-origin: 0 0; }
+.ad-body { position: relative; max-height: calc(100dvh - 32px); overflow: auto; padding: clamp(22px, 3.4vw, 44px); }
+.ad h2 { margin: 0; font-size: clamp(1.9rem, 3.6vw, 3.1rem); line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; }
+.ad-meta { margin: 10px 0 24px; color: var(--text-muted); }
+.ad-close { position: sticky; top: 0; z-index: 1; float: right; margin-left: 12px; background: var(--ivory-surface); display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--border-color); border-radius: 50%; color: inherit; cursor: pointer; transition: background-color var(--transition-fast), color var(--transition-fast); }
+.ad-close:hover { background: var(--ivory-text); color: var(--ivory-surface); }
+
+.arch-fig { margin: 0; padding: clamp(16px, 2.4vw, 32px); border-radius: 17px; background: var(--ivory-background); }
+.arch-fig figcaption { margin-top: 16px; font-size: 0.9rem; color: var(--text-muted); }
+.arch { display: block; width: 100%; height: auto; }
+.arch--v { display: none; }
+.arch-line { fill: none; stroke: #a59c8e; stroke-width: 2; }
+.arch-box rect { fill: #fff; stroke: #c9bfb0; stroke-width: 1.5; }
+.arch-box text { font: 600 15.5px var(--font-body); fill: var(--ivory-text); }
+.arch-box.is-core rect { fill: var(--ivory-text); stroke: var(--ivory-text); }
+.arch-box.is-core text { fill: #fff; }
+.arch-pack { fill: #ef9148; opacity: 0; }
+
+.ad-story { display: grid; gap: 22px clamp(24px, 3vw, 44px); margin: 28px 0 0; }
+.ad-story dt { padding-top: 14px; border-top: 2px solid var(--accent-color); font-weight: 600; }
+.ad-story dd { margin: 6px 0 0; line-height: 1.6; color: var(--text-secondary); }
+.ad-story strong { display: block; font-family: var(--font-display); font-size: 3rem; font-weight: 400; line-height: 1; color: var(--text-primary); }
+@media (min-width: 760px) { .ad-story { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 759px) { .arch--h { display: none; } .arch--v { display: block; max-width: 380px; margin: auto; } .arch-box text { font-size: 14px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .arch-box { animation: arch-in 380ms var(--ease-standard) backwards; }
+  .arch-pack { animation: arch-pack 1500ms ease-in-out 3; }
+}
+@keyframes arch-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes arch-pack { 0% { offset-distance: 0%; opacity: 0; } 12%, 88% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }

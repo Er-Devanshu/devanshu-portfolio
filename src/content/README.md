@@ -14,7 +14,7 @@ You can run the check yourself with `npm run check:content`.
 
 ## Placeholders (automatic facts)
 
-They are filled in only in these fields: `about.json` → `intro`, `bio[]`, `softSkills.intro` and each soft skill's `use`, `journey.intro` and each journey item's `text`,
+They are filled in only in these fields: `about.json` → `bio[]`, `softSkills.intro` and each soft skill's `use`, `journey.intro` and each journey item's `text`,
 and `proof`; `experience.json` → `intro` and `impact[].cv`; `beyond.json` → `intro`; `site.json` → `seo.description` and the
 titles and descriptions in `seo.pages`. Typed anywhere else, the build stops and says so.
 
@@ -60,7 +60,7 @@ Unknown placeholders (e.g. a typo like `{rol}`) fail the build.
 
 | Field | Used for |
 |---|---|
-| `title`, `intro` | Page heading and the line under it (placeholders allowed) |
+| `title` | Page heading; words between two `*` are orange italics |
 | `bio[]` | Bio paragraphs (placeholders allowed). The sentence "With {years}+ years in …, I've …" also opens the CV summary |
 | `skills.groups[]` | Skills chart: each group has `group`, optional `short` (label on the ring), `descriptor`, `items[]` with `name` and `use` (one line on what the tool is for) |
 | `softSkills.title`, `softSkills.intro`, `softSkills.items[]` | "Professional skills" on About and in the CV: each item has `name`, `icon` (a name from `Icon.jsx`), `use` (one line written as "I …"; the CV drops the "I") `proof` (a short fact from your work; placeholders work) and optional `figure` (a number set very large above the proof, which makes the panel wide). The wide panels fit when `figure` is on items 1, 4 and 5 |
@@ -92,6 +92,7 @@ descriptions and tagline in `site.json` are typed text: change those by hand.
 | `featuredTitle`, `featuredIntro` | Heading and intro of "Selected work" on Home and Projects; words between two `*` are orange italics |
 | `casesNote` | Extra sentence about the sliders, shown on Projects only |
 | `caseStudies[].art`, `caseStudies[].accent` | Home cards: the picture (`mountain`, `building`, `laptop`, `wave`) and the words of the title shown in orange |
+| `caseStudies[].did`, `caseStudies[].architecture` | The architecture panel on Projects: one sentence on what you did, and the diagram as columns of box names, left to right (2 or more columns, 1 to 3 boxes each; the third column is the dark one). Without `architecture` the card has no button |
 | `caseStudies[]` | Client-work cards (the first 4 on Home, all of them on Projects): `title`, `company` (as in `experience.json`, without "Pvt. Ltd." if you like), `year`, `problem`, `result` (`value` + `label`; the number must be in that job in `experience.json`), `tags[]`, and the before/after slider: `scene` (the picture: `latency`, `merge`, `secure`, `forecast` or `fraud`) with `before` and `after` (the short caption for each side). Without `scene` the card has no picture |
 
 ## `beyond.json` — Beyond Code page and testimonials

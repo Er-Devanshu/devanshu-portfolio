@@ -34,12 +34,11 @@
 | `CoverageMap.jsx` / `.css` | "What they cover": certifications on the left, topics on the right, a ribbon for every link. Picking either side lights up its ribbons. Positions come from the number of entries, so it grows with the content | Credentials |
 | `Journey.jsx` / `.css` | Timeline from `about.json` → `journey`: a staircase on an orange band, each step taller than the last and rising once when scrolled to; stacked steps below 900px. Complete without JavaScript or with reduced motion. | About |
 | `SectionTitle.jsx` / `.css` | Small label and large heading; words between two `*` are orange italics. | SkillCards, Journey, HelpCards |
-| `Standing.jsx` / `.css` | Cut-out portrait standing on the bottom edge of its band, with the poster title (`.stand-hero`). Needs a photo with a transparent background. | About |
+| `Architecture.jsx`, `ArchitectureDialog.jsx` / `.css` | Panel with a simplified architecture diagram, the problem, what I did and the result of a client project (`projects.json` → `caseStudies[].architecture`, `did`). The card grows into it; Esc, the close button or a click outside closes it. Left to right on wide screens, top to bottom on phones. | Projects (`CaseStudies`) |
 | `SignalField.jsx` / `.css` | The moving field of data points behind the hero. It reacts to the mouse, has a pause button, and stands still with reduced motion | Home |
 | `Letters.jsx` | Page titles whose letters rise into place (CSS in `styles/motion.css`) | All pages except Contact |
 | `CvButton.jsx` | "Download CV (PDF)" button; rendered only when `site.json` → `cv` is set (Vite sets `__HAS_CV__`). The PDF is made by the build, or on request in `npm run dev` | Home, Contact, `NextStep` |
 | `EmailLink.jsx` | A link that opens `mailto:` only when clicked, so the address is never in the page for bots to harvest. Without JavaScript it goes to `/contact`. | Footer, Contact |
-| `CopyEmail.jsx` | Copies the email to the clipboard and says "Email copied" (announced to screen readers). If the browser refuses to copy, the address appears, already selected, to copy by hand | Contact |
 
 ## `contact/`
 

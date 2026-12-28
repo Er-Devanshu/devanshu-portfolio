@@ -1,6 +1,5 @@
 {
-  "title": "About",
-  "intro": "I lead data and AI work at {company}, teach at BITS Pilani and run {communities} tech communities.",
+  "title": "From fraud analyst to *leading a data and AI team*",
   "bio": [
     "I started in fraud analytics in 2018. Today I lead a team of 10+ at {company}, and beside the job I run {communities} data and AI communities.",
     "With {years}+ years in travel, banking, finance and e-commerce, I've shipped BI, data pipelines, machine learning, LLM apps and real-time systems on Microsoft Fabric, Azure and Databricks. I like owning a problem from the first conversation to the version running in production, and I keep the engineering simple.",

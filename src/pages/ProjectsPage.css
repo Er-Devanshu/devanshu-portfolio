@@ -18,9 +18,10 @@
 .filter-pill-count { margin-left: 8px; font-size: 0.78rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .filter-pill[aria-pressed="true"] .filter-pill-count { color: #3a2616; } /* 6:1 on the orange pill */
 
-/* Project cards: the first is featured and wide; the rest sit two to a row with room to breathe. */
+/* Project cards: every card is the same size, three to a row on wide screens. */
 .project-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(18px, 2.2vw, 28px); grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 760px) { .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .project-card {
   --tint: #ef9148;
@@ -48,12 +49,6 @@
 .project-card-cover .project-cover-label { display: none; }
 .project-card-cover .project-motif { transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1); }
 .project-card:hover .project-card-cover .project-motif { transform: scale(1.06); }
-.project-card-flag {
-  position: absolute; z-index: 1; top: 16px; left: 16px; padding: 5px 12px; border-radius: 999px;
-  font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-  background: var(--tint); color: #14181a;
-}
-
 .project-card-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: clamp(22px, 2.6vw, 30px); }
 .project-card-cat { display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tint); }
 .project-card-cat::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--tint); }
@@ -74,26 +69,6 @@
 .project-card-cta svg { transition: transform 250ms var(--ease-standard); }
 .project-card:hover .project-card-cta { color: var(--tint); }
 .project-card:hover .project-card-cta svg { transform: translate(3px, -3px); }
-
-/* Featured: the full row, picture beside the text once there is room for both. */
-@media (min-width: 760px) { .project-card.is-featured { grid-column: 1 / -1; } }
-@media (min-width: 1000px) {
-  .project-card.is-featured { flex-direction: row; min-height: 380px; }
-  .project-card.is-featured .project-card-cover { flex: 0 0 56%; aspect-ratio: auto; }
-  .project-card.is-featured .project-card-cover::after { background: linear-gradient(90deg, transparent 80%, color-mix(in srgb, var(--color-ink-soft) 90%, transparent)), radial-gradient(70% 70% at 20% 10%, color-mix(in srgb, var(--tint) 20%, transparent), transparent 70%); }
-  .project-card.is-featured .project-card-body { justify-content: center; padding: clamp(30px, 3.4vw, 48px); }
-  .project-card.is-featured .project-card-title { font-size: clamp(2.2rem, 3.6vw, 3.3rem); }
-  .project-card.is-featured .project-card-summary { font-size: 1.1rem; }
-  .project-card.is-featured .project-card-foot { margin-top: 12px; }
-}
-/* A last card with no neighbour lies down across the row, so the grid never ends in a hole. */
-@media (min-width: 760px) {
-  .project-card:last-child:nth-child(even) { grid-column: 1 / -1; flex-direction: row; }
-  .project-card:last-child:nth-child(even) .project-card-cover { flex: 0 0 calc(50% - 10px); }
-  .project-card:last-child:nth-child(even) .project-card-cover::after { background: linear-gradient(90deg, transparent 80%, color-mix(in srgb, var(--color-ink-soft) 85%, transparent)); }
-  .project-card:last-child:nth-child(even) .project-card-body { justify-content: center; }
-  .project-card:last-child:nth-child(even) .project-card-foot { margin-top: 0; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .filter-pill, .project-card, .project-card-cover .project-motif, .project-card-cta svg, .project-card::before { transition: none; }
@@ -120,11 +95,15 @@
   .projects-cases .cs-body { grid-template-columns: none; }
 }
 
-/* Practice runs on well-known public datasets: kept, but quieter than the projects above them. */
-.projects-practice-note { margin: clamp(36px, 5vw, 56px) 0 16px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
-@media (min-width: 1000px) { .project-grid.is-practice { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Practice runs on well-known public datasets: folded away, and quieter than the projects above them. */
+.projects-practice { margin-top: clamp(28px, 4vw, 44px); }
+.projects-practice summary { min-height: 48px; display: flex; align-items: center; gap: 12px; cursor: pointer; font-weight: 600; color: var(--text-secondary); list-style: none; }
+.projects-practice summary::-webkit-details-marker { display: none; }
+.projects-practice summary::after { content: "+"; font-size: 1.5rem; line-height: 1; color: var(--accent-color); }
+.projects-practice[open] summary { margin-bottom: 16px; }
+.projects-practice[open] summary::after { content: "\2212"; }
 .project-grid.is-practice .project-card { background: transparent; border-style: dashed; }
 .project-grid.is-practice .project-card-cover, .project-grid.is-practice .project-card-shows { display: none; }
 .project-grid.is-practice .project-card-title { font-size: clamp(1.4rem, 2vw, 1.7rem); }
-.project-grid.is-practice .project-card:last-child:nth-child(even) { grid-column: auto; flex-direction: column; }
-@media (min-width: 760px) and (max-width: 999px) { .project-grid.is-practice .project-card:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+/* Client case pictures are all one height, whatever the card's width. */
+.projects-cases .sc { height: clamp(150px, 16vw, 210px); }

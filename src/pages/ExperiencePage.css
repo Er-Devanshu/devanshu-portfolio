@@ -2,17 +2,24 @@
 .xp-hero h1 { margin: 0 0 clamp(20px, 3.6vw, 56px); font-size: clamp(4.4rem, min(20vw, 30svh), 17rem); line-height: 0.9; letter-spacing: -0.035em; }
 .xp-intro { margin: 0; max-width: 46ch; font-size: clamp(1.1rem, 1.6vw, 1.35rem); color: var(--text-secondary); }
 
-/* The career line: blocks as long as the jobs were. */
-.xp-line { display: grid; gap: 18px; margin-top: clamp(36px, 5vw, 72px); }
-.xp-line a { display: block; min-height: 44px; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.4; }
-.xp-line strong { display: block; color: var(--text-primary); font-weight: 600; }
-.xp-line-bar { display: block; height: clamp(36px, 5vw, 72px); width: max(12%, calc(var(--months) * 2%)); margin-bottom: 12px; border-radius: 10px; background: #39413f; transform-origin: left; transition: background-color 250ms; }
-.is-latest .xp-line-bar { background: var(--accent-color); }
-.xp-line a:hover .xp-line-bar { background: var(--color-ivory); }
+/* The career chart: one row per job, its bar on the real months. */
+.xp-chart { --names: 0px; position: relative; margin-top: clamp(32px, 4vw, 56px); padding-top: 40px; }
+.xp-chart-years { position: absolute; inset: 0 0 0 var(--names); display: flex; }
+.xp-chart-years span { flex: 1; min-width: 0; padding-left: 4px; border-left: 1px solid var(--border-color); font-size: 0.75rem; color: var(--text-muted); }
+.xp-chart-years b { font-weight: 500; }
+.xp-chart a { position: relative; display: grid; align-items: center; gap: 6px; padding: 8px 0; color: var(--text-secondary); }
+.xp-chart-job { font-size: 0.95rem; line-height: 1.35; background: var(--page-background); width: fit-content; padding-right: 10px; }
+.xp-chart-job strong { margin-right: 4px; font-size: 1.1rem; font-weight: 600; color: var(--text-primary); }
+.xp-chart-track { position: relative; height: 26px; }
+.xp-chart-track i { position: absolute; inset-block: 0; border-radius: 8px; background: #4a5452; transform-origin: left; transition: background-color 250ms; }
+.xp-chart .is-latest i { background: var(--accent-color); }
+.xp-chart a:hover i { background: var(--color-ivory); }
 @media (min-width: 760px) {
-  .xp-line { display: flex; gap: 8px; }
-  .xp-line li { flex: var(--months) 1 0; min-width: 0; }
-  .xp-line-bar { width: 100%; }
+  .xp-chart { --names: clamp(220px, 25vw, 330px); padding-top: 48px; }
+  .xp-chart-years span { padding-left: 10px; font-size: 0.95rem; }
+  .xp-chart a { grid-template-columns: var(--names) minmax(0, 1fr); gap: 0; padding: 7px 0; }
+  .xp-chart-job strong { display: block; }
+  .xp-chart-track { height: clamp(38px, 4vw, 52px); }
 }
 
 /* One job: the years stay in view on the left while its story scrolls on the right. */
@@ -42,4 +49,4 @@
   .xp-grid { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 88px); }
   .xp-side { position: sticky; top: calc(var(--header-height) + 40px); align-self: start; }
 }
-@media (prefers-reduced-motion: no-preference) { .xp-line-bar { animation: fill 900ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 220ms + 500ms) both; } }
+@media (prefers-reduced-motion: no-preference) { .xp-chart-track i { animation: fill 900ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 220ms + 500ms) both; } }
