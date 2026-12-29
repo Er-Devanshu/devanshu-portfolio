@@ -21,3 +21,4 @@
   .footer-inner { display: grid; grid-template-columns: 1fr auto 1fr; }
   .footer-social { justify-self: end; margin-right: -13px; }
 }
+.footer-privacy { display: inline-block; padding-block: 4px; color: inherit; text-decoration: underline; }

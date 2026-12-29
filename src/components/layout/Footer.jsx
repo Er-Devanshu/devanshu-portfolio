@@ -11,7 +11,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="container footer-inner">
         <Link to="/" className="footer-brand" aria-label={`${plainName}, home`}><img src={site.logo} alt="" width="43" height="22" /></Link>
-        <p>© {buildYear} {plainName}</p>
+        <p>© {buildYear} {plainName} · <Link to="/privacy" className="footer-privacy">Privacy</Link></p>
         <ul className="footer-social" aria-label="Social links">
           {site.socials.map((s) => (
             <li key={s.url}>

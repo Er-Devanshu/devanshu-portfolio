@@ -52,3 +52,5 @@ new placeholder means adding it there and to `makeFill`'s `values` object.
 ## `pageStamp.js`
 
 `pageStamp(pathname, search)` describes what a page shows: the page and the filter (Projects). The build writes it on `<div id="root" data-stamp="…">`. In the browser, `main.jsx` reuses the prerendered HTML only if its own stamp is the same; otherwise React draws the page afresh. Dates are not in it: all date-based facts use `buildDate`, so the HTML and the code of one build always match and the page is never redrawn because the year or month changed.
+
+- `webmcp.js`: registers a read-only `get_profile` tool for in-browser AI agents (WebMCP); does nothing where the browser has no such API.

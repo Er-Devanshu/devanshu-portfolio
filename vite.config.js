@@ -54,7 +54,8 @@ const fillHtml = {
 
 // The email address is not in the pages or the JavaScript as plain text: it is removed from the bundled site.json
 // and passed in reversed + base64-encoded, so simple scrapers reading the page or the JS don't find it
-// (src/lib/email.js). It is still plain text in src/content/site.json in the repository and in the CV PDF.
+// (src/lib/email.js). It is still plain text in src/content/site.json in the repository, in the CV PDF and in the pages' structured data
+// (added by scripts/prerender.mjs so that AI agents can find it).
 const emailCode = Buffer.from([...(site.email || "")].reverse().join("")).toString("base64");
 const stripEmail = {
   name: "strip-email",

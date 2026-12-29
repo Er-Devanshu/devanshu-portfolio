@@ -82,7 +82,7 @@ address. The manifest and the Node version of the app are deleted at the end; th
 It also writes:
 
 - **`404.html`** — marked `noindex`, without canonical or `og:url`
-- **`sitemap.xml`** — every page, plus the CV PDF if it exists. No `<lastmod>`, because a build date would say that
+- **`sitemap.xml`** — every page, plus the CV PDF if it exists. `<lastmod>` is the date of the last commit that changed that page's own files (left out in a shallow clone). It also writes an `index.md` Markdown copy of every page, which `.htaccess` serves when a request asks for `text/markdown`.
   every page changed on each push
 - **`llms.txt`** — a short summary for AI assistants: description, a **Facts** block (current role and company,
   location and work modes, availability, years of experience, certifications, CV link, contact page), all pages with

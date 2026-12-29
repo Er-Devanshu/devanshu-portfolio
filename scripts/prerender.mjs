@@ -3,6 +3,7 @@
 // and preloads, plus a real 404 page, a sitemap and llms.txt. Visitors, search engines, AI
 // crawlers and link previews get the finished page at once; React then takes over the same
 // HTML in the browser ("hydration", see src/main.jsx).
+import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -99,6 +100,8 @@ const person = {
   ...(HONORIFIC ? { honorificPrefix: HONORIFIC, alternateName: site.name } : {}),
   jobTitle: resolveRole(site, experience),
   url: `${ORIGIN}/`,
+  // For agents and search engines. It is in the structured data only, never in the visible HTML.
+  ...(site.email ? { email: `mailto:${site.email}` } : {}),
   ...(site.photo ? { image: ORIGIN + site.photo } : {}),
   worksFor: { "@type": "Organization", name: fill("{company}") },
   address: {
@@ -205,13 +208,57 @@ writeFileSync(
   await render("/404", { title: `Page not found — ${PLAIN_NAME}`, description: fill(site.seo.description), robots: "noindex, follow" })
 );
 
-// Sitemap. No <lastmod>: a build date on every page would tell search engines everything changed on each push.
+// Sitemap. <lastmod> is the date of the last commit that changed a page's own files, so it moves only when the page
+// does. A shallow clone has no history to tell that from, so the dates are left out there.
+const git = (...args) => {
+  try { return execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); }
+  catch { return ""; }
+};
+const hasHistory = git("rev-parse", "--is-shallow-repository") === "false";
+const CONTENT_OF = {
+  "/": ["site", "projects", "beyond"], "/about": ["about", "site"], "/experience": ["experience"],
+  "/projects": ["projects"], "/beyond": ["beyond"], "/credentials": ["credentials"], "/contact": ["site"], "/privacy": [],
+};
+const lastmod = (route) => {
+  if (!hasHistory) return "";
+  const files = [`src/pages/${PAGE_FILE[route]}.jsx`, ...(CONTENT_OF[route] || []).map((n) => `src/content/${n}.json`)];
+  const date = git("log", "-1", "--format=%cs", "--", ...files);
+  return date ? `<lastmod>${date}</lastmod>` : "";
+};
 writeFileSync(
   path.join(dist, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.keys(pages)
-    .map((r) => `  <url><loc>${ORIGIN}${r}</loc></url>`)
+    .map((r) => `  <url><loc>${ORIGIN}${r}</loc>${lastmod(r)}</url>`)
     .join("\n")}${site.cv && existsSync(path.join(dist, site.cv)) ? `\n  <url><loc>${ORIGIN}${site.cv}</loc></url>` : ""}\n</urlset>\n`
 );
+
+// A Markdown copy of each page (index.md), served when a request asks for text/markdown (public/.htaccess).
+const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', "#x27": "'", "#39": "'", nbsp: " " };
+function markdown(html) {
+  return html.slice(html.indexOf("<main"), html.lastIndexOf("</main>"))
+    // Headings drawn letter by letter carry their words in aria-label.
+    .replace(/<h([1-6])\b([^>]*?) aria-label="([^"]*)"([^>]*)>[\s\S]*?<\/h\1>/g, "<h$1$2$4>$3</h$1>")
+    .replace(/<(svg|button|style|noscript)\b[\s\S]*?<\/\1>/g, "")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<a\b[^>]*?href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (_, href, text) => {
+      const label = text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      return label ? ` [${label}](${href.startsWith("/") ? ORIGIN + href : href}) ` : "";
+    })
+    .replace(/<h([1-6])\b[^>]*>/g, (_, n) => `\n\n${"#".repeat(Number(n))} `)
+    .replace(/<li\b[^>]*>/g, "\n- ")
+    .replace(/<\/(h[1-6]|p|ul|ol|dl|section|article|div|figure|details|summary)>|<br\s*\/?>/g, "\n")
+    .replace(/<\/(span|strong|em|dt|dd|b)>/g, " ")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&(amp|lt|gt|quot|#x27|#39|nbsp);/g, (_, e) => ENTITIES[e])
+    .replace(/[ \t]+/g, " ")
+    .replace(/ ?\n ?/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim() + "\n";
+}
+for (const route of Object.keys(pages)) {
+  const dir = path.join(dist, route.slice(1));
+  writeFileSync(path.join(dir, "index.md"), markdown(readFileSync(path.join(dir, "index.html"), "utf8")));
+}
 
 // llms.txt: a short, plain summary for AI assistants and search tools.
 // Every fact comes from the content (availability and ways of working from site.json → contact.note).
@@ -240,9 +287,9 @@ const llms = [
 writeFileSync(path.join(dist, "llms.txt"), llms.join("\n"));
 
 // robots.txt, written here so the site address is typed only once (seo.json).
-writeFileSync(path.join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+writeFileSync(path.join(dist, "robots.txt"), `User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=no\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 
 rmSync(path.dirname(manifestFile), { recursive: true, force: true });
 rmSync(ssrDir, { recursive: true, force: true });
 
-console.log(`✓ Prerendered ${Object.keys(pages).length} pages + 404, sitemap, robots.txt and llms.txt (facts as of ${BUILD_DATE})`);
+console.log(`✓ Prerendered ${Object.keys(pages).length} pages + 404 (with Markdown copies), sitemap, robots.txt and llms.txt (facts as of ${BUILD_DATE})`);

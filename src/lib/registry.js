@@ -14,6 +14,7 @@ export const PAGES = [
   { path: "/beyond", file: "BeyondPage" },
   { path: "/credentials", file: "CredentialsPage" },
   { path: "/contact", file: "ContactPage" },
+  { path: "/privacy", file: "PrivacyPage" },
 ];
 export const NOT_FOUND_FILE = "NotFoundPage";
 export const PAGE_PATHS = PAGES.map((p) => p.path);
