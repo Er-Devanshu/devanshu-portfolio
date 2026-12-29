@@ -29,6 +29,8 @@ AddDefaultCharset UTF-8
   AddType font/woff2 .woff2
   AddType image/webp .webp
   AddType image/svg+xml .svg
+  AddType text/markdown .md
+  AddCharset UTF-8 .md
 </IfModule>
 
 <IfModule mod_rewrite.c>
@@ -56,6 +58,13 @@ AddDefaultCharset UTF-8
   # /index.html and /about/index.html are the same pages as / and /about
   RewriteCond %{THE_REQUEST} \s/+(?:[^\s?]*/)?index\.html[\s?]
   RewriteRule ^(?:(.+)/)?index\.html$ https://www.devanshutayal.com/$1 [L,R=301]
+
+  # Agents that ask for Markdown get the page's Markdown copy.
+  RewriteCond %{HTTP:Accept} text/markdown
+  RewriteRule ^$ /index.md [L]
+  RewriteCond %{HTTP:Accept} text/markdown
+  RewriteCond %{DOCUMENT_ROOT}/$1/index.md -f
+  RewriteRule ^([a-z-]+)$ /$1/index.md [L]
 
   # 3. Pages are prebuilt folders: /about -> /about/index.html
   RewriteCond %{REQUEST_FILENAME} -d
@@ -94,6 +103,14 @@ AddDefaultCharset UTF-8
   </FilesMatch>
   <FilesMatch "\.(html|pdf)$">
     Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Markdown shares its address with the HTML page, so no cache may keep it and hand it to a browser.
+  <FilesMatch "\.md$">
+    Header set Cache-Control "private, no-store"
+  </FilesMatch>
+  <FilesMatch "\.(html|md)$">
+    Header append Vary "Accept"
+    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
   </FilesMatch>
 
   # Security headers

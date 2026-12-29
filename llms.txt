@@ -20,6 +20,7 @@
 - [Tableau Ambassador & Community Leader — Devanshu Tayal](https://www.devanshutayal.com/beyond): 2× Tableau Ambassador and Guest Faculty at BITS Pilani, leading 6 data and AI user groups across India, from AWS to Microsoft Fabric.
 - [Certified in Fabric, AWS & Salesforce — Devanshu Tayal](https://www.devanshutayal.com/credentials): M.Tech from BITS Pilani, plus certifications: Microsoft DP-600, DP-700 and DP-800, Salesforce Agentforce and Tableau Next, and AWS AI Practitioner.
 - [Data & AI and Microsoft Fabric Consultant — Devanshu Tayal](https://www.devanshutayal.com/contact): Open to full-time, part-time, freelance and consulting work. Microsoft Fabric, Power BI, machine learning and GenAI, from Ahmedabad (IST).
+- [Privacy — Devanshu Tayal](https://www.devanshutayal.com/privacy): How devanshutayal.com handles data: no cookies, forms or analytics. What happens with server logs and with messages you send.
 
 ## Profiles
 - [LinkedIn](https://www.linkedin.com/in/er-devanshut)
