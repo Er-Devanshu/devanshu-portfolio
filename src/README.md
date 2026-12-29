@@ -1,4 +1,8 @@
+[← Back to the main README](../README.md)
+
 # `src/` — the React application
+
+> **What happens here:** content goes in, React draws it, and the build saves each page as HTML.
 
 Everything the visitor's browser runs comes from here. Vite bundles it into `dist/assets/` during `npm run build`.
 
@@ -21,6 +25,7 @@ Everything the visitor's browser runs comes from here. Vite bundles it into `dis
 | `/beyond` | `pages/BeyondPage` |
 | `/credentials` | `pages/CredentialsPage` |
 | `/contact` | `pages/ContactPage` |
+| `/privacy` | `pages/PrivacyPage` |
 | `*` | `pages/NotFoundPage` |
 
 A route only shows in the menu if it is in `content/navigation.json` (Home is not: the logo links to it). Every route

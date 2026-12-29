@@ -1,12 +1,12 @@
 # Builds the site on every push to main, once a month, and on request, and keeps the finished files
 # (dist/, including .htaccess) as a downloadable "site" zip and on the `hostinger` branch.
-# Publishing: download that zip (or use the branch) and upload it to Hostinger; see the root README.
+# Publishing: Hostinger's Git deployment pulls the `hostinger` branch (or upload the zip); see the root README.
 # Pull requests are only built and checked: nothing is published from them.
 # No passwords or secrets are needed.
 #
 # Why monthly: years of experience and job durations are worked out on the day of the build
 # (src/lib/content.js → buildDate). A rebuild on the 1st and the 10th keeps them current (the 10th catches the
-# career anniversary on 9 Feb). Upload the new zip after it runs, or the live site keeps the older (still
+# career anniversary on 9 Feb). Deploy it in Hostinger, or the live site keeps the older (still
 # consistent) numbers.
 #
 # Security:

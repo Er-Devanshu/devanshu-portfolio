@@ -1,4 +1,8 @@
+[← Back to the main README](../../README.md)
+
 # `src/hooks/` — small reusable behaviours
+
+> **What happens here:** small behaviours shared between pages.
 
 | Hook | What it does | Used by |
 |---|---|---|

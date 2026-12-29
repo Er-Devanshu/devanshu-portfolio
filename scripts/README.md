@@ -1,4 +1,8 @@
+[← Back to the main README](../README.md)
+
 # `scripts/` — build-time scripts
+
+> **What happens here:** `npm run build` checks the content, makes the CV, then writes the pages.
 
 Three Node scripts that run automatically as part of `npm run build`. They never run in the visitor's browser.
 
@@ -83,7 +87,6 @@ It also writes:
 
 - **`404.html`** — marked `noindex`, without canonical or `og:url`
 - **`sitemap.xml`** — every page, plus the CV PDF if it exists. `<lastmod>` is the date of the last commit that changed that page's own files (left out in a shallow clone). It also writes an `index.md` Markdown copy of every page, which `.htaccess` serves when a request asks for `text/markdown`.
-  every page changed on each push
 - **`llms.txt`** — a short summary for AI assistants: description, a **Facts** block (current role and company,
   location and work modes, availability, years of experience, certifications, CV link, contact page), all pages with
   descriptions, and profile links
@@ -97,7 +100,7 @@ The site address comes from `src/content/seo.json` → `siteUrl` (also used by `
 ## `build-cv.mjs` — the CV, generated from the content
 
 1. Reads `site.json`, `about.json`, `experience.json`, `projects.json`, `beyond.json` and `credentials.json`
-   (there is no separate CV text), and fills placeholders with the same `makeFill()` the website uses.
+   plus the CV wording in `cv.json`, and fills placeholders with the same `makeFill()` the website uses.
 2. Builds an HTML page in the resume design (fonts from `node_modules/@fontsource/charis-sil`).
 3. Prints it to PDF with headless Chrome (`CHROME_PATH`, or the usual Chrome/Chromium locations on macOS, Linux
    and Windows). If Chrome can't be found (Hostinger's own build has none), the copy in `public/cv/` is published instead; the build stops only if there is no copy either. Run `npm run build:cv:copy` after content changes and commit the result.

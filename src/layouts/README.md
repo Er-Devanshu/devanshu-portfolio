@@ -1,4 +1,8 @@
+[← Back to the main README](../../README.md)
+
 # `src/layouts/` — the frame around every page
+
+> **What happens here:** the header, footer and skip link wrap whichever page is open.
 
 `SiteLayout.jsx` wraps every route (see `App.jsx`):
 

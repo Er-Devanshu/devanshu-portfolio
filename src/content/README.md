@@ -1,6 +1,10 @@
+[← Back to the main README](../../README.md)
+
 # `src/content/` — all editable content
 
-Every word, number, date, link and image path on the website — and in the generated CV — comes from these seven JSON files. Edit them, push to
+> **What happens here:** you type facts once, and the site, the CV and the AI files all read them.
+
+Every word, number, date, link and image path on the website — and in the generated CV — comes from these nine JSON files. Edit them, push to
 `main`, and the site updates. For a step-by-step guide written for non-developers, see
 [../../CONTENT-GUIDE.md](../../CONTENT-GUIDE.md). This file is the field-by-field reference.
 
@@ -41,7 +45,7 @@ Unknown placeholders (e.g. a typo like `{rol}`) fail the build.
 | `role` | `"auto:role"` = always the current job title from `experience.json` |
 | `tagline` | The text under the role in the Home hero |
 | `statement` | The large sentence in the Home hero; its words light up one by one when the page opens |
-| `email` | Used only by "Email me" (on click) and "Copy email"; not on the page, except on Contact when the browser refuses to copy. Printed in the CV |
+| `email` | Used by "Email me" (on click); not visible on any page. Also in the structured data for AI agents and printed in the CV |
 | `location` | "Ahmedabad, India" — structured data, llms.txt and the CV |
 | `careerStart` | `YYYY-MM-DD`; drives `{years}` and the "Years of experience" stat |
 | `photo`, `photoSmall`, `photoAlt` | Home portrait (full + 640 px phone version) and its description |
@@ -131,7 +135,10 @@ Not shown on any page; used by `index.html`, the structured data, `llms.txt`, `r
 
 Availability ("Open to …") is the first sentence of `site.json` → `contact.note`; `llms.txt` and the CV read it from there.
 
+## `cv.json` — CV-only wording
+
+`summary` and `communities` (`title`, `period`, `points[]`). Placeholders work.
+
 ## The CV
 
-The CV has no file of its own: it is generated from the files above. The only CV wording is `impact[].cv` in
-`experience.json`. See [the CV section of the main README](../../README.md#14-the-cv) for what comes from where.
+The CV is generated from the files above; its own wording is `cv.json` and `impact[].cv` in `experience.json`. See [the CV section of the main README](../../README.md) for what comes from where.

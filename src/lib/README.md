@@ -1,4 +1,8 @@
+[← Back to the main README](../../README.md)
+
 # `src/lib/` — content loading and automatic facts
+
+> **What happens here:** JSON is loaded and facts such as years of experience are worked out.
 
 | File | Role |
 |---|---|
@@ -47,7 +51,7 @@ new placeholder means adding it there and to `makeFill`'s `values` object.
 
 ## `email.js`
 
-`getEmail()` returns the email address; it is called only when someone clicks **Email me** or **Copy email** (and to show the address on Contact if copying fails). The build (`vite.config.js`) removes `email` from the bundled `site.json` and passes it in reversed and base64-encoded, so the address is not in the page or in the JavaScript as plain text. It is still plain text in `site.json` (public on GitHub), and the CV prints it on purpose.
+`getEmail()` returns the email address; it is called only when someone clicks **Email me**. The build (`vite.config.js`) removes `email` from the bundled `site.json` and passes it in reversed and base64-encoded, so the address is not in the page or in the JavaScript as plain text. It is still plain text in `site.json` (public on GitHub), the CV prints it on purpose, and `prerender.mjs` adds it to the structured data for AI agents.
 
 ## `pageStamp.js`
 

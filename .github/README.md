@@ -1,4 +1,8 @@
+[← Back to the main README](../README.md)
+
 # `.github/` — automation on GitHub
+
+> **What happens here:** a push to `main` is checked, built and published to the `hostinger` branch.
 
 This folder tells GitHub what to do automatically. Nothing here runs on the website itself.
 
@@ -27,14 +31,14 @@ A newer run on the same branch cancels an older one (`concurrency`).
    - `vite build --manifest` (creates `dist/`),
    - `scripts/build-cv.mjs` (generates the CV PDF from the content with the runner's pre-installed Google Chrome),
    - `scripts/prerender.mjs` (one finished HTML file per page, 404, sitemap, llms.txt).
-6. **Upload `dist/`** as the **site** artifact (kept 30 days, hidden files like `.htaccess` included). Download it from the run page and upload it to Hostinger (root README, section 8).
+6. **Upload `dist/`** as the **site** artifact (kept 30 days, hidden files like `.htaccess` included). It can also be uploaded to Hostinger by hand.
 
 **Job 2 — `publish` (write permission, runs only if job 1 passed, never for pull requests)**
 
 1. Downloads the `dist/` artifact.
 2. Uses `peaceiris/actions-gh-pages` to commit `dist/` to the **`hostinger`** branch on top of the previous build
    (`force_orphan: false`, so older builds stay in the history for a rollback). Hidden files such as `.htaccess` are included because the artifact upload uses `include-hidden-files: true`; `enable_jekyll: true` only stops the action adding a `.nojekyll` file, which doesn't matter for Hostinger.
-3. Publishing is a manual zip upload (root README, section 8). Hostinger's Git deployment can pull this branch instead if you set it up.
+3. Hostinger's Git deployment pulls this branch (see *Publishing* in the main README).
 
 **Security choices**
 
@@ -47,7 +51,7 @@ A newer run on the same branch cancels an older one (`concurrency`).
 
 **If it fails:** open the run in the **Actions** tab. A content mistake is reported by name, e.g.
 `experience.json roles[0]: period "Feb 2026 - Now" must look like "Jan 2022 – Jan 2026" or "Jul 2026 – Present"`.
-Fix the file and push again; the live site is untouched until you upload a new build.
+Fix the file and push again; the live site is untouched until a build succeeds.
 
 ## `dependabot.yml`
 

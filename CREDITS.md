@@ -15,7 +15,6 @@ not sold on their own and the licence travels with them (it is in each package's
 | Instrument Serif | Headings | `@fontsource/instrument-serif` |
 | IBM Plex Mono | Small labels | `@fontsource/ibm-plex-mono` |
 | Charis SIL | The CV PDF (embedded in the PDF) | `@fontsource/charis-sil` |
-| Sacramento | The signature beside the About portrait: its letters were turned into SVG outlines (`src/components/ui/Signature.jsx`), so the font file itself is not shipped. Sacramento is OFL 1.1. | — |
 
 ## Icons
 
