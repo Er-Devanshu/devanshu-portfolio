@@ -1,8 +1,4 @@
-[← Back to the main README](../../README.md)
-
 # `src/lib/` — content loading and automatic facts
-
-> **What happens here:** JSON is loaded and facts such as years of experience are worked out.
 
 | File | Role |
 |---|---|

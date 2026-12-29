@@ -1,8 +1,4 @@
-[← Back to the main README](../../README.md)
-
 # `src/styles/` — design system and global styles
-
-> **What happens here:** one set of colours, type and motion for the whole site.
 
 Imported once through `global.css` (from `main.jsx`). Page and component styles live next to their files.
 

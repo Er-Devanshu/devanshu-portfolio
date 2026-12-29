@@ -1,8 +1,4 @@
-[← Back to the main README](../../README.md)
-
 # `src/content/` — all editable content
-
-> **What happens here:** you type facts once, and the site, the CV and the AI files all read them.
 
 Every word, number, date, link and image path on the website — and in the generated CV — comes from these nine JSON files. Edit them, push to
 `main`, and the site updates. For a step-by-step guide written for non-developers, see

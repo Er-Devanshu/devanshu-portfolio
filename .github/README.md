@@ -1,8 +1,4 @@
-[← Back to the main README](../README.md)
-
 # `.github/` — automation on GitHub
-
-> **What happens here:** a push to `main` is checked, built and published to the `hostinger` branch.
 
 This folder tells GitHub what to do automatically. Nothing here runs on the website itself.
 

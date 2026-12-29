@@ -1,8 +1,4 @@
-[← Back to the main README](../../README.md)
-
 # `src/pages/` — one file per page
-
-> **What happens here:** each address on the site maps to one file in this folder.
 
 Each page is a React component (`*.jsx`) with its own stylesheet (`*.css`). Pages read content only through
 `src/lib/content.js` and call `usePageTitle()` so the browser title and share tags match the prerendered HTML.

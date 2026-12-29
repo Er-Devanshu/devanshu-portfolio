@@ -14,7 +14,28 @@ This is the portfolio of **Er. Devanshu Tayal**, Senior Tech Lead, Data & AI at 
 recruiters, hiring managers and consulting clients. There is no server code, database or CMS: **the words live in JSON
 files, a script turns them into finished pages, and GitHub and Hostinger put them online.**
 
-> **Just want to change a job, a certification or a photo?** Read the [content guide](CONTENT-GUIDE.md). No coding needed.
+> **Just want to change a job, a certification or a photo?** Jump to [Editing content](#editing-content). No coding needed.
+
+**On this page:** [What the website is](#what-the-website-is) · [The tour](#the-tour) · [How it works](#how-it-works) · [AI and search](#ai-and-search) · [Run, edit, publish](#run-edit-publish) · [Quality](#quality) · [Inside the code](#inside-the-code)
+
+## What the website is
+
+**What we are doing:** giving Devanshu one address that shows what they have built, what results it had and how to reach them.
+
+**Who it is for:** recruiters and hiring managers, and clients looking for data and AI consulting. They are open to full-time,
+part-time, freelance and consulting work.
+
+**What a visitor finds:** client projects with their results, side projects with code or live dashboards, the job history,
+the six communities they lead, their certifications and degrees, a downloadable CV and a way to get in touch.
+
+**The rules we hold it to:**
+
+- Every number and claim comes from the content files, and client names stay private.
+- A visitor should get the point quickly, on a phone as well as a laptop.
+- No tracking, no cookies and nothing to log in to.
+- Anyone who can edit a text file can update it.
+
+## The tour
 
 <img src="docs/readme/t-tour.svg" width="100%" alt="Take the tour: seven pages, one story">
 
@@ -26,6 +47,8 @@ files, a script turns them into finished pages, and GitHub and Hostinger put the
 </table>
 
 There is also a [Privacy](https://www.devanshutayal.com/privacy) page and a friendly 404.
+
+## How it works
 
 <img src="docs/readme/t-how.svg" width="100%" alt="From a JSON edit to a live page">
 
@@ -65,6 +88,8 @@ There is no backend, no tracking, no cookies and no analytics (see *Analytics* b
 
 </details>
 
+## AI and search
+
 <img src="docs/readme/t-agents.svg" width="100%" alt="Readable by people and by AI">
 
 | What | How |
@@ -79,6 +104,8 @@ There is no backend, no tracking, no cookies and no analytics (see *Analytics* b
 
 The server rules live in [`public/.htaccess`](public/.htaccess) and the generated files come from
 [`scripts/prerender.mjs`](scripts/prerender.mjs). Google and Bing verification codes go in `site.json` → `seo`.
+
+## Run, edit, publish
 
 <img src="docs/readme/t-run.svg" width="100%" alt="Run it, change it, publish it">
 
@@ -97,7 +124,8 @@ Also: `npm run check:content`, `npm run lint` and `npm run build:cv:copy`.
 
 ### Editing content
 
-Everything a visitor reads lives in [`src/content/`](src/content/README.md):
+Everything a visitor reads lives in `src/content/`. Edit a file on GitHub or on your computer, keep the quotes and commas,
+save and push. If something is wrong, the build names the file and field, and the live site stays as it was.
 
 | File | What it controls |
 |---|---|
@@ -112,7 +140,19 @@ Everything a visitor reads lives in [`src/content/`](src/content/README.md):
 | `seo.json` | Site address, region, share image |
 
 Write `{years}`, `{role}`, `{company}`, `{companies}`, `{certifications}`, `{certCount}` or `{communities}` where a
-[supported field](src/content/README.md) should fill itself in. A typo stops the build instead of reaching the site.
+supported field (intros, bio, professional skills, CV sentences and SEO texts) should fill itself in. A typo stops the build instead of reaching the site.
+
+Common changes:
+
+| I want to | Do this |
+|---|---|
+| Add a job | In `experience.json`, add it at the top with a period ending in `Present`, and give the previous job its end month |
+| Add a certification | Put the badge in `public/images/badges/`, then add it to `credentials.json` with its `areas` |
+| Add a project | Add it to `items` in `projects.json` with a `title`, `summary`, `category`, `tags` and `url` |
+| Add a community | Add it to `beyond.json` → `communities`, with a cover in `public/images/covers/` |
+| Change a photo | Replace the portrait in `public/images/`, including its `-960` and `-640` copies |
+| Hide something | Give a project `"hidden": true` |
+| Change the CV | Edit the content, run `npm run build:cv:copy` and commit the new PDF |
 
 ### Publishing
 
@@ -126,6 +166,8 @@ GitHub Actions builds the site onto the `hostinger` branch. In hPanel → Websit
 deploys that branch (never `main`, which is source code). Press **Deploy** there if auto deployment is off, then purge the
 CDN cache. You can also download the **site** zip from the Actions run and extract it into `public_html`.
 The `curl` checks at the top of `public/.htaccess` confirm redirects, the 404 and the headers.
+
+## Quality
 
 <img src="docs/readme/t-care.svg" width="100%" alt="Checked before it ships">
 
@@ -198,22 +240,53 @@ same rules; the file lists the checks to run after each deploy.
 
 Tested so far: lint, content check, build, Lighthouse and a local Apache server. **Not yet tested:** Safari, Firefox and a real phone.
 
+## Inside the code
+
 <img src="docs/readme/t-map.svg" width="100%" alt="Find your way around">
 
-| Folder | What is inside |
+```text
+src/
+  main.jsx            starts React (attaches to the prebuilt HTML)
+  App.jsx             routes, lazy loading, scroll and focus on page change
+  entry-server.jsx    renders each page to HTML during the build
+  content/            every editable word and number (JSON)
+  pages/              one .jsx and .css per page
+  components/         header, footer, buttons, sliders, charts, cards
+  layouts/            the frame: skip link, header, main, footer
+  hooks/              page title and SEO tags, scroll reveal, hydration
+  lib/                content loading, self-updating facts, email, agent tool
+  styles/             colours, type, global rules and motion
+scripts/
+  validate-content.mjs  stops the build if content is wrong
+  build-cv.mjs          makes the CV PDF
+  prerender.mjs         pages, 404, sitemap, robots.txt, llms.txt, Markdown
+public/               copied to the site as it is, including .htaccess
+.github/              build and publish workflow, Dependabot
+docs/readme/          the pictures in this README
+```
+
+### How a page is made
+
+1. `lib/content.js` loads the JSON and fills in facts such as `{years}` and `{role}`.
+2. A component in `pages/` draws the page from it. Text is never typed into components, apart from the Privacy page.
+3. At build time `prerender.mjs` saves that page as HTML with its title, description and structured data.
+4. In the browser, React takes over the same HTML, and other pages load as you point at their links.
+
+**To add a page:** add it to `PAGES` in `src/lib/registry.js`, create it in `src/pages/`, and give it a title and
+description in `site.json` → `seo.pages`. Add it to `navigation.json` if it belongs in the menu.
+
+### The main building blocks
+
+| Piece | What it does |
 |---|---|
-| [`src/`](src/README.md) | The React app: entry points, routes, data flow |
-| [`src/content/`](src/content/README.md) | Every editable word and number |
-| [`src/pages/`](src/pages/README.md) | One file per page |
-| [`src/components/`](src/components/README.md) | Header, footer, sliders, charts, cards |
-| [`src/layouts/`](src/layouts/README.md) | The frame around every page |
-| [`src/hooks/`](src/hooks/README.md) | Titles, scroll reveal, hydration |
-| [`src/lib/`](src/lib/README.md) | Content loading and self-updating facts |
-| [`src/styles/`](src/styles/README.md) | Colours, type and motion |
-| [`scripts/`](scripts/README.md) | Content check, CV and prerender |
-| [`.github/`](.github/README.md) | Build, publish and dependency updates |
-| `public/` | Copied to the site as it is (documented below, since a README there would become a public page) |
-| `docs/readme/` | The pictures in this README |
+| `Header`, `Footer` | Menu (with a phone version), social icons, Privacy link |
+| `SignalField` | The moving data points behind the Home heading, with a pause button |
+| `ProofRail`, `WorkCards`, `Testimonials` | Home: headline numbers, selected work, recommendations |
+| `Journey`, `SkillsSunburst`, `SkillCards` | About: the timeline, the skills ring, professional skills |
+| `CaseStudies`, `ArchitectureDialog` | Projects: before/after sliders and architecture diagrams |
+| `CoverageMap` | Credentials: which certification covers which topic |
+| `HelpCards` | Contact: what I can help with |
+| `EmailLink`, `CvButton` | Open the mail app on click, download the CV |
 
 <details>
 <summary><b>What is in public/</b></summary>
@@ -276,7 +349,7 @@ job, number, certification or community in `src/content/` and push: the website 
 
 Dark charcoal background (`#101415`), ivory text (`#f1ebe2`), orange accent (`#ef9148`); Instrument Serif for
 headings, Inter for body text. All colours, spacing, radii and type sizes are tokens in `src/styles/tokens.css`. One
-section-heading size (`--section-title`) is used everywhere. Details: [src/styles/README.md](src/styles/README.md).
+section-heading size (`--section-title`) is used everywhere. Page motion is in `motion.css` and switches off with reduced motion.
 
 </details>
 

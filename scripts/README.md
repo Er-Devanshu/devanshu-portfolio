@@ -1,8 +1,4 @@
-[← Back to the main README](../README.md)
-
 # `scripts/` — build-time scripts
-
-> **What happens here:** `npm run build` checks the content, makes the CV, then writes the pages.
 
 Three Node scripts that run automatically as part of `npm run build`. They never run in the visitor's browser.
 

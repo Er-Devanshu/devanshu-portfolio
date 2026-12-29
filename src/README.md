@@ -1,8 +1,4 @@
-[← Back to the main README](../README.md)
-
 # `src/` — the React application
-
-> **What happens here:** content goes in, React draws it, and the build saves each page as HTML.
 
 Everything the visitor's browser runs comes from here. Vite bundles it into `dist/assets/` during `npm run build`.
 

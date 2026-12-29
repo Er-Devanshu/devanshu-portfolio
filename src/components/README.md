@@ -1,8 +1,4 @@
-[← Back to the main README](../../README.md)
-
 # `src/components/` — reusable building blocks
-
-> **What happens here:** the pieces that pages are assembled from.
 
 ## `layout/`
 
