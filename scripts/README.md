@@ -100,7 +100,7 @@ The site address comes from `src/content/seo.json` → `siteUrl` (also used by `
    (there is no separate CV text), and fills placeholders with the same `makeFill()` the website uses.
 2. Builds an HTML page in the resume design (fonts from `node_modules/@fontsource/charis-sil`).
 3. Prints it to PDF with headless Chrome (`CHROME_PATH`, or the usual Chrome/Chromium locations on macOS, Linux
-   and Windows). If Chrome can't be found, the build stops with a clear message.
+   and Windows). If Chrome can't be found (Hostinger's own build has none), the copy in `public/cv/` is published instead; the build stops only if there is no copy either. Run `npm run build:cv:copy` after content changes and commit the result.
 4. Sets Title, Author, Subject and Keywords with `pdf-lib` and writes `dist/<site.cv>`, or the file given with
    `--out=<file>`. It warns if the CV is longer than two pages.
 

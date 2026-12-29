@@ -17,6 +17,8 @@
 //
 // The PDF is printed by headless Chrome (installed on GitHub's build machines and on most computers).
 // Set CHROME_PATH if Chrome is somewhere unusual.
+// A host without Chrome (Hostinger's own build) publishes the copy kept in public/ instead, which Vite has already
+// put in dist/. Refresh that copy with `npm run build:cv:copy` after changing the content, and commit it.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -213,6 +215,10 @@ function findChrome() {
 
 const chrome = findChrome();
 if (!chrome) {
+  if (!outArg && existsSync(path.join(root, "dist", site.cv))) {
+    console.warn("• Chrome was not found, so the CV kept in public/ is published as it is (npm run build:cv:copy refreshes it).");
+    process.exit(0);
+  }
   console.error("✖ CV not built: Google Chrome or Chromium was not found. Install Chrome or set CHROME_PATH.");
   process.exit(1);
 }
