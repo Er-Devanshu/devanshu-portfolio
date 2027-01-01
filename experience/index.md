@@ -1,15 +1,15 @@
 # Experience
 8+ years, 4 companies, from fraud analyst to Senior Tech Lead – Data & AI.
-2018 2019 2020 2021 2022 2023 2024 2025 2026
+2018 2019 2020 2021 2022 2023 2024 2025 2026 2027
 
 - [TTEC Fraud Analyst , Feb 2018 – Mar 2021](#role-3-ttec)
 - [AIS Fraud Analyst , Apr 2021 – Jan 2022](#role-2-ais-business-solutions-pvt-ltd)
 - [Analytix Sr. BI Solution Analyst / AI Engineer , Jan 2022 – Jan 2026](#role-1-analytix-business-solutions-pvt-ltd)
 - [Aegis Soft Tech Senior Tech Lead – Data & AI , Feb 2026 – Present](#role-0-aegis-soft-tech-pvt-ltd)
 
-2026
+2026–27
 Aegis Soft Tech Pvt. Ltd.
-Feb 2026 – Present (11 mos)
+Feb 2026 – Present (1 yr)
 
 ## Senior Tech Lead – Data & AI
 I lead a team of 10+ across data engineering, BI, machine learning and generative AI, and own architecture and delivery for our clients.

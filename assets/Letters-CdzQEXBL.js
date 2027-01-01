@@ -1,0 +1,1 @@
+import{n as e}from"./usePageTitle-DdGkX1-M.js";var t=e();function n({text:e,from:n=0}){let r=n;return String(e).split(` `).map((e,n)=>(0,t.jsxs)(`span`,{"aria-hidden":`true`,children:[n>0&&` `,(0,t.jsx)(`span`,{className:`letters`,children:[...e].map((e,n)=>(0,t.jsx)(`span`,{style:{"--i":r++},children:e},n))})]},n))}export{n as t};
